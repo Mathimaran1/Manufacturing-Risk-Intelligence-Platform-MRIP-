@@ -1,0 +1,101 @@
+MaterialID,MaterialName,Category,Unit,UnitCost,ReorderLevel,SafetyStock
+MAT0001,Copper Wire,Electrical,Piece,214,78,67
+MAT0002,Power Cable,Electrical,Piece,2016,120,48
+MAT0003,LED Chip,Electrical,Piece,849,85,31
+MAT0004,LED Driver,Electrical,Piece,270,158,27
+MAT0005,Fuse,Electrical,Piece,1801,73,34
+MAT0006,Circuit Breaker,Electrical,Piece,4941,179,26
+MAT0007,Switch,Electrical,Piece,1638,193,186
+MAT0008,Socket,Electrical,Piece,3446,189,76
+MAT0009,Transformer Coil,Electrical,Piece,4837,164,91
+MAT0010,Power Connector,Electrical,Piece,1317,51,47
+MAT0011,PCB,Electronic,Piece,2286,137,39
+MAT0012,Capacitor,Electronic,Piece,2767,105,33
+MAT0013,Resistor,Electronic,Piece,3122,73,26
+MAT0014,Diode,Electronic,Piece,2827,141,97
+MAT0015,Transistor,Electronic,Piece,365,117,113
+MAT0016,Microcontroller,Electronic,Piece,4402,167,51
+MAT0017,IC Chip,Electronic,Piece,655,146,90
+MAT0018,Crystal Oscillator,Electronic,Piece,2972,125,93
+MAT0019,Relay,Electronic,Piece,579,99,25
+MAT0020,Voltage Regulator,Electronic,Piece,2380,108,30
+MAT0021,Steel Sheet,Metal,Piece,837,109,68
+MAT0022,Aluminium Sheet,Metal,Piece,3724,121,101
+MAT0023,Steel Rod,Metal,Piece,1342,143,67
+MAT0024,Copper Tube,Metal,Piece,1726,140,105
+MAT0025,Metal Bracket,Metal,Piece,594,118,97
+MAT0026,Heat Sink,Metal,Piece,4385,93,51
+MAT0027,Steel Plate,Metal,Piece,3796,91,68
+MAT0028,Aluminium Frame,Metal,Piece,4572,119,48
+MAT0029,Metal Cover,Metal,Piece,468,133,49
+MAT0030,Metal Clamp,Metal,Piece,2594,58,45
+MAT0031,Plastic Housing,Plastic,Piece,552,118,47
+MAT0032,Plastic Cover,Plastic,Piece,2587,195,74
+MAT0033,Plastic Frame,Plastic,Piece,3251,177,137
+MAT0034,Plastic Knob,Plastic,Piece,2179,86,37
+MAT0035,Plastic Tray,Plastic,Piece,4608,113,88
+MAT0036,Plastic Tank,Plastic,Piece,4798,117,74
+MAT0037,Plastic Pipe,Plastic,Piece,3281,199,112
+MAT0038,Plastic Clip,Plastic,Piece,1143,106,85
+MAT0039,Plastic Handle,Plastic,Piece,754,176,32
+MAT0040,Plastic Panel,Plastic,Piece,1262,78,60
+MAT0041,Screw,Fasteners,Piece,3468,90,28
+MAT0042,Bolt,Fasteners,Piece,3136,148,139
+MAT0043,Nut,Fasteners,Piece,2069,185,161
+MAT0044,Washer,Fasteners,Piece,948,52,37
+MAT0045,Rivet,Fasteners,Piece,923,137,57
+MAT0046,Anchor Bolt,Fasteners,Piece,1305,161,136
+MAT0047,Spring Washer,Fasteners,Piece,2167,50,36
+MAT0048,Hex Bolt,Fasteners,Piece,4168,95,33
+MAT0049,Machine Screw,Fasteners,Piece,4168,126,97
+MAT0050,Self Tapping Screw,Fasteners,Piece,1262,100,67
+MAT0051,Lithium Cell,Battery,Piece,4428,91,87
+MAT0052,Battery Connector,Battery,Piece,4916,50,30
+MAT0053,Battery Terminal,Battery,Piece,169,175,48
+MAT0054,BMS Board,Battery,Piece,2529,142,50
+MAT0055,Battery Case,Battery,Piece,1983,64,56
+MAT0056,Battery Fuse,Battery,Piece,711,70,66
+MAT0057,Battery Sensor,Battery,Piece,576,174,156
+MAT0058,Nickel Strip,Battery,Piece,1061,82,62
+MAT0059,Battery Wire,Battery,Piece,4513,171,62
+MAT0060,Battery Holder,Battery,Piece,4332,117,97
+MAT0061,LCD Panel,Display,Piece,1745,158,158
+MAT0062,LED Panel,Display,Piece,2563,101,71
+MAT0063,Touch Panel,Display,Piece,3598,145,135
+MAT0064,Display Cable,Display,Piece,3708,182,50
+MAT0065,Display Frame,Display,Piece,1850,113,28
+MAT0066,Backlight Unit,Display,Piece,182,136,95
+MAT0067,Display Glass,Display,Piece,1895,191,170
+MAT0068,Screen Bezel,Display,Piece,68,106,29
+MAT0069,Display Controller,Display,Piece,1885,65,24
+MAT0070,HDMI Port,Display,Piece,2716,58,24
+MAT0071,Bearing,Mechanical,Piece,1959,181,91
+MAT0072,Motor Shaft,Mechanical,Piece,1765,174,158
+MAT0073,Gear,Mechanical,Piece,4687,83,80
+MAT0074,Fan Blade,Mechanical,Piece,3884,112,72
+MAT0075,Pulley,Mechanical,Piece,782,98,32
+MAT0076,Compressor,Mechanical,Piece,2912,160,128
+MAT0077,Pump,Mechanical,Piece,3835,155,33
+MAT0078,Valve,Mechanical,Piece,506,75,45
+MAT0079,Spring,Mechanical,Piece,905,136,51
+MAT0080,Rubber Seal,Mechanical,Piece,1568,99,88
+MAT0081,Cooling Fan,Cooling,Piece,1158,164,128
+MAT0082,Thermal Paste,Cooling,Piece,2291,96,79
+MAT0083,Heat Pipe,Cooling,Piece,627,113,76
+MAT0084,Cooling Grill,Cooling,Piece,812,190,32
+MAT0085,Vent Filter,Cooling,Piece,130,188,43
+MAT0086,Fan Motor,Cooling,Piece,1372,110,72
+MAT0087,Cooling Duct,Cooling,Piece,3953,174,74
+MAT0088,Cooling Plate,Cooling,Piece,490,152,62
+MAT0089,Air Filter,Cooling,Piece,27,147,119
+MAT0090,Radiator,Cooling,Piece,3737,117,56
+MAT0091,RJ45 Connector,Networking,Piece,4562,158,144
+MAT0092,LAN Port,Networking,Piece,1565,89,57
+MAT0093,WiFi Module,Networking,Piece,489,105,94
+MAT0094,Antenna,Networking,Piece,509,188,100
+MAT0095,Network IC,Networking,Piece,420,64,57
+MAT0096,Patch Cable,Networking,Piece,4129,172,155
+MAT0097,Fiber Port,Networking,Piece,475,90,85
+MAT0098,Network PCB,Networking,Piece,1532,70,24
+MAT0099,SFP Module,Networking,Piece,1936,67,45
+MAT0100,PoE Module,Networking,Piece,4676,80,35

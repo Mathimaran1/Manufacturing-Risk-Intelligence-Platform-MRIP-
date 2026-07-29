@@ -1,0 +1,127 @@
+# ==============================================================================
+# MRIP - Suppliers Router
+# Purpose: HTTP requests related to Suppliers/Vendors.
+# ==============================================================================
+
+from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy.orm import Session
+from sqlalchemy import select
+from typing import Optional
+from pydantic import BaseModel
+
+from app.database import get_db
+from app.models import Supplier
+from app.schemas.data import SupplierCreate, SupplierUpdate, SupplierResponse, SupplierFilter
+from app.services.auth import get_current_user
+
+router = APIRouter()
+
+
+@router.post("/search", response_model=list[SupplierResponse])
+def search_suppliers(
+    filters: SupplierFilter,
+    db: Session = Depends(get_db),
+    _=Depends(get_current_user),
+):
+    stmt = select(Supplier)
+
+    if filters.name:
+        stmt = stmt.where(Supplier.supplier_name.ilike(f"%{filters.name}%"))
+    if filters.city:
+        stmt = stmt.where(Supplier.city.ilike(f"%{filters.city}%"))
+    if filters.state:
+        stmt = stmt.where(Supplier.state.ilike(f"%{filters.state}%"))
+    if filters.country:
+        stmt = stmt.where(Supplier.country == filters.country)
+    if filters.status:
+        stmt = stmt.where(Supplier.status == filters.status)
+
+    skip = (filters.page - 1) * filters.size
+    return db.scalars(stmt.offset(skip).limit(filters.size)).all()
+
+
+@router.get("/{supplierId}", response_model=SupplierResponse)
+def get_supplier(supplierId: str, db: Session = Depends(get_db), _=Depends(get_current_user)):
+    supplier = db.scalar(select(Supplier).where(Supplier.supplier_id == supplierId))
+    if not supplier:
+        raise HTTPException(status_code=404, detail="Supplier not found")
+    return supplier
+
+
+@router.post("/", response_model=SupplierResponse, status_code=201)
+def create_supplier(payload: SupplierCreate, db: Session = Depends(get_db), _=Depends(get_current_user)):
+    if db.scalar(select(Supplier).where(Supplier.supplier_id == payload.supplier_id)):
+        raise HTTPException(status_code=400, detail="Supplier ID already exists")
+        
+    supplier = Supplier(**payload.model_dump())
+    db.add(supplier)
+    db.commit()
+    db.refresh(supplier)
+    return supplier
+
+
+@router.put("/{supplierId}", response_model=SupplierResponse)
+def update_supplier(supplierId: str, payload: SupplierUpdate, db: Session = Depends(get_db), _=Depends(get_current_user)):
+    supplier = db.scalar(select(Supplier).where(Supplier.supplier_id == supplierId))
+    if not supplier:
+        raise HTTPException(status_code=404, detail="Supplier not found")
+        
+    for field, value in payload.model_dump(exclude_unset=True).items():
+        setattr(supplier, field, value)
+        
+    db.commit()
+    db.refresh(supplier)
+    return supplier
+
+
+@router.delete("/{supplierId}", status_code=204)
+def delete_supplier(supplierId: str, db: Session = Depends(get_db), _=Depends(get_current_user)):
+    supplier = db.scalar(select(Supplier).where(Supplier.supplier_id == supplierId))
+    if not supplier:
+        raise HTTPException(status_code=404, detail="Supplier not found")
+        
+    db.delete(supplier)
+    db.commit()
+    return None
+
+
+class RecommendSupplierRequest(BaseModel):
+    material_id: str
+    quantity: int
+
+@router.post("/recommend")
+def recommend_supplier(payload: RecommendSupplierRequest, db: Session = Depends(get_db), _=Depends(get_current_user)):
+    from app.models import SupplierMaterial, Supplier
+
+    candidates = db.scalars(
+        select(SupplierMaterial)
+        .join(Supplier, SupplierMaterial.supplier_id == Supplier.supplier_id)
+        .where(
+            SupplierMaterial.material_id == payload.material_id,
+            Supplier.status == "Active",
+            SupplierMaterial.maximum_capacity >= payload.quantity,
+        )
+        .order_by(SupplierMaterial.unit_price.asc())
+    ).all()
+
+    if not candidates:
+        return {"material_id": payload.material_id, "recommendations": [], "message": "No suitable suppliers found"}
+
+    recommendations_list = []
+    for idx, candidate in enumerate(candidates[:5]):
+        total_cost = round(float(candidate.unit_price) * payload.quantity, 2)
+        recommendations_list.append({
+            "rank": idx + 1,
+            "supplier_id": candidate.supplier_id,
+            "supplier_name": candidate.supplier_name,
+            "unit_price": float(candidate.unit_price),
+            "lead_time": candidate.lead_time,
+            "capacity": candidate.maximum_capacity,
+            "total_cost": total_cost,
+        })
+
+    return {
+        "material_id": payload.material_id,
+        "quantity": payload.quantity,
+        "recommendations": recommendations_list,
+    }

@@ -1,0 +1,41 @@
+ProductID,ProductName,Category,UnitPrice
+PRD0001,LED Bulb,Electrical,1012
+PRD0002,Tube Light,Electrical,304
+PRD0003,Ceiling Fan,Electrical,2353
+PRD0004,Exhaust Fan,Electrical,2106
+PRD0005,Extension Board,Electrical,1928
+PRD0006,Electric Switch,Electrical,1243
+PRD0007,Electric Socket,Electrical,939
+PRD0008,Circuit Breaker,Electrical,4567
+PRD0009,Voltage Stabilizer,Electrical,812
+PRD0010,Power Strip,Electrical,4937
+PRD0011,LED Monitor,Computers,28651
+PRD0012,Desktop Computer,Computers,3082
+PRD0013,Laptop Battery,Computers,2952
+PRD0014,Wireless Mouse,Computers,7140
+PRD0015,Computer Keyboard,Computers,15328
+PRD0016,SSD Drive,Computers,16247
+PRD0017,RAM Module,Computers,34118
+PRD0018,Graphics Card,Computers,40453
+PRD0019,CPU Cooler,Computers,2739
+PRD0020,Power Supply Unit,Computers,37781
+PRD0021,Wi-Fi Router,Network,7015
+PRD0022,Network Switch,Network,23962
+PRD0023,Network Hub,Network,21795
+PRD0024,Access Point,Network,23481
+PRD0025,Network Cable,Network,18356
+PRD0026,Patch Panel,Network,14246
+PRD0027,Network Rack,Network,7723
+PRD0028,Modem,Network,15219
+PRD0029,Firewall Appliance,Network,19809
+PRD0030,Network Adapter,Network,9615
+PRD0031,Electric Kettle,Home Appliance,2351
+PRD0032,Mixer Grinder,Home Appliance,22426
+PRD0033,Rice Cooker,Home Appliance,56892
+PRD0034,Induction Cooktop,Home Appliance,46097
+PRD0035,Microwave Oven,Home Appliance,37921
+PRD0036,Water Purifier,Home Appliance,21879
+PRD0037,Air Conditioner,Home Appliance,29721
+PRD0038,Refrigerator,Home Appliance,45618
+PRD0039,Washing Machine,Home Appliance,14896
+PRD0040,Vacuum Cleaner,Home Appliance,13656

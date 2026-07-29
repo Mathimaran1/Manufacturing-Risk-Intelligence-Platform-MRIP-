@@ -1,0 +1,733 @@
+NotificationID,RiskID,PurchaseOrderID,Message,NotificationDate,Status
+NTF0001,RSK0002,PO0002,NOTICE: PO PO0002 has moderate risk (33.65%). Keep monitoring.,2024-11-21 07:00,Read
+NTF0002,RSK0003,PO0003,INFO: Risk assessment for PO PO0003 is MEDIUM. Recommendation: Monitor Supplier.,2024-11-20 09:00,Unread
+NTF0003,RSK0004,PO0004,HIGH RISK: PO PO0004 risk score 51.0%. Review procurement strategy.,2024-11-22 09:00,Read
+NTF0004,RSK0005,PO0005,WARNING: Supply chain risk elevated for PO PO0005. Recommendation: Expedite Procurement.,2024-11-24 00:00,Read
+NTF0005,RSK0008,PO0008,INFO: Risk assessment for PO PO0008 is MEDIUM. Recommendation: Monitor Supplier.,2025-12-08 04:00,Read
+NTF0006,RSK0009,PO0009,INFO: Risk assessment for PO PO0009 is MEDIUM. Recommendation: Monitor Supplier.,2025-12-11 00:00,Read
+NTF0007,RSK0012,PO0012,INFO: Risk assessment for PO PO0012 is MEDIUM. Recommendation: Monitor Supplier.,2024-04-08 10:00,Read
+NTF0008,RSK0014,PO0014,HIGH RISK: PO PO0014 risk score 50.45%. Review procurement strategy.,2024-04-07 07:00,Read
+NTF0009,RSK0015,PO0015,WARNING: Supply chain risk elevated for PO PO0015. Recommendation: Expedite Procurement.,2024-04-09 11:00,Read
+NTF0010,RSK0017,PO0017,INFO: Risk assessment for PO PO0017 is MEDIUM. Recommendation: Monitor Supplier.,2025-07-26 05:00,Read
+NTF0011,RSK0019,PO0019,INFO: Risk assessment for PO PO0019 is MEDIUM. Recommendation: Monitor Supplier.,2025-07-24 01:00,Read
+NTF0012,RSK0021,PO0021,WARNING: Supply chain risk elevated for PO PO0021. Recommendation: Monitor Supplier.,2025-03-01 09:00,Read
+NTF0013,RSK0022,PO0022,INFO: Risk assessment for PO PO0022 is MEDIUM. Recommendation: Monitor Supplier.,2025-02-27 04:00,Unread
+NTF0014,RSK0023,PO0023,INFO: Risk assessment for PO PO0023 is MEDIUM. Recommendation: Monitor Supplier.,2025-03-03 10:00,Read
+NTF0015,RSK0024,PO0024,WARNING: Supply chain risk elevated for PO PO0024. Recommendation: Expedite Procurement.,2024-10-26 09:00,Read
+NTF0016,RSK0026,PO0026,NOTICE: PO PO0026 has moderate risk (37.5%). Keep monitoring.,2024-10-23 03:00,Read
+NTF0017,RSK0027,PO0027,HIGH RISK: PO PO0027 risk score 65.0%. Review procurement strategy.,2024-10-24 02:00,Read
+NTF0018,RSK0028,PO0028,INFO: Risk assessment for PO PO0028 is MEDIUM. Recommendation: Monitor Supplier.,2025-06-08 11:00,Unread
+NTF0019,RSK0029,PO0029,NOTICE: PO PO0029 has moderate risk (37.2%). Keep monitoring.,2025-06-06 02:00,Read
+NTF0020,RSK0030,PO0030,NOTICE: PO PO0030 has moderate risk (38.15%). Keep monitoring.,2025-06-10 11:00,Read
+NTF0021,RSK0033,PO0033,ALERT: PO PO0033 from supplier OmniPlast flagged HIGH risk. Monitor closely.,2024-12-29 00:00,Read
+NTF0022,RSK0034,PO0034,INFO: Risk assessment for PO PO0034 is MEDIUM. Recommendation: Monitor Supplier.,2024-12-27 12:00,Read
+NTF0023,RSK0035,PO0035,NOTICE: PO PO0035 has moderate risk (42.15%). Keep monitoring.,2024-12-28 00:00,Read
+NTF0024,RSK0036,PO0036,NOTICE: PO PO0036 has moderate risk (32.2%). Keep monitoring.,2025-01-01 04:00,Read
+NTF0025,RSK0038,PO0038,INFO: Risk assessment for PO PO0038 is MEDIUM. Recommendation: Monitor Supplier.,2025-08-15 04:00,Read
+NTF0026,RSK0040,PO0040,HIGH RISK: PO PO0040 risk score 57.25%. Review procurement strategy.,2025-08-18 09:00,Unread
+NTF0027,RSK0041,PO0041,HIGH RISK: PO PO0041 risk score 61.6%. Review procurement strategy.,2025-08-13 02:00,Read
+NTF0028,RSK0042,PO0042,HIGH RISK: PO PO0042 risk score 52.65%. Review procurement strategy.,2024-02-04 12:00,Unread
+NTF0029,RSK0046,PO0046,INFO: Risk assessment for PO PO0046 is MEDIUM. Recommendation: Monitor Supplier.,2024-02-06 10:00,Read
+NTF0030,RSK0047,PO0047,NOTICE: PO PO0047 has moderate risk (31.7%). Keep monitoring.,2024-12-28 09:00,Unread
+NTF0031,RSK0048,PO0048,INFO: Risk assessment for PO PO0048 is MEDIUM. Recommendation: Monitor Supplier.,2024-12-27 04:00,Read
+NTF0032,RSK0049,PO0049,INFO: Risk assessment for PO PO0049 is MEDIUM. Recommendation: Monitor Supplier.,2024-12-29 03:00,Read
+NTF0033,RSK0051,PO0051,INFO: Risk assessment for PO PO0051 is MEDIUM. Recommendation: Monitor Supplier.,2024-12-29 12:00,Read
+NTF0034,RSK0053,PO0053,ALERT: PO PO0053 from supplier Bharat Metals flagged HIGH risk. Monitor closely.,2024-03-17 01:00,Read
+NTF0035,RSK0055,PO0055,NOTICE: PO PO0055 has moderate risk (45.15%). Keep monitoring.,2024-03-14 10:00,Read
+NTF0036,RSK0056,PO0056,NOTICE: PO PO0056 has moderate risk (47.65%). Keep monitoring.,2024-03-17 01:00,Unread
+NTF0037,RSK0057,PO0057,NOTICE: PO PO0057 has moderate risk (41.25%). Keep monitoring.,2024-08-13 03:00,Read
+NTF0038,RSK0058,PO0058,ALERT: PO PO0058 from supplier IndoSteel Works flagged HIGH risk. Monitor closely.,2024-08-12 03:00,Unread
+NTF0039,RSK0059,PO0059,INFO: Risk assessment for PO PO0059 is MEDIUM. Recommendation: Monitor Supplier.,2024-08-11 03:00,Unread
+NTF0040,RSK0060,PO0060,HIGH RISK: PO PO0060 risk score 56.2%. Review procurement strategy.,2024-08-13 05:00,Read
+NTF0041,RSK0061,PO0061,INFO: Risk assessment for PO PO0061 is MEDIUM. Recommendation: Monitor Supplier.,2025-01-14 12:00,Read
+NTF0042,RSK0063,PO0063,ALERT: PO PO0063 from supplier RoyalDisplay Tech flagged HIGH risk. Monitor closely.,2025-01-15 07:00,Read
+NTF0043,RSK0064,PO0064,ALERT: PO PO0064 from supplier PrimeCell Battery flagged HIGH risk. Monitor closely.,2025-01-19 01:00,Read
+NTF0044,RSK0065,PO0065,NOTICE: PO PO0065 has moderate risk (46.9%). Keep monitoring.,2025-01-18 05:00,Unread
+NTF0045,RSK0066,PO0066,INFO: Risk assessment for PO PO0066 is MEDIUM. Recommendation: Monitor Supplier.,2025-01-17 09:00,Read
+NTF0046,RSK0068,PO0068,INFO: Risk assessment for PO PO0068 is MEDIUM. Recommendation: Monitor Supplier.,2025-09-05 03:00,Read
+NTF0047,RSK0069,PO0069,WARNING: Supply chain risk elevated for PO PO0069. Recommendation: Monitor Supplier.,2025-09-09 06:00,Read
+NTF0048,RSK0073,PO0073,ALERT: PO PO0073 from supplier Bharat Metals flagged HIGH risk. Monitor closely.,2025-09-07 04:00,Read
+NTF0049,RSK0074,PO0074,NOTICE: PO PO0074 has moderate risk (30.55%). Keep monitoring.,2024-02-25 07:00,Read
+NTF0050,RSK0075,PO0075,NOTICE: PO PO0075 has moderate risk (36.5%). Keep monitoring.,2024-02-26 03:00,Read
+NTF0051,RSK0076,PO0076,INFO: Risk assessment for PO PO0076 is MEDIUM. Recommendation: Monitor Supplier.,2024-02-26 02:00,Read
+NTF0052,RSK0077,PO0077,NOTICE: PO PO0077 has moderate risk (30.05%). Keep monitoring.,2024-02-23 07:00,Unread
+NTF0053,RSK0078,PO0078,INFO: Risk assessment for PO PO0078 is MEDIUM. Recommendation: Monitor Supplier.,2024-02-25 04:00,Read
+NTF0054,RSK0080,PO0080,NOTICE: PO PO0080 has moderate risk (42.8%). Keep monitoring.,2024-02-26 05:00,Unread
+NTF0055,RSK0081,PO0081,NOTICE: PO PO0081 has moderate risk (46.25%). Keep monitoring.,2025-05-14 02:00,Unread
+NTF0056,RSK0082,PO0082,INFO: Risk assessment for PO PO0082 is MEDIUM. Recommendation: Monitor Supplier.,2025-05-18 08:00,Read
+NTF0057,RSK0085,PO0085,HIGH RISK: PO PO0085 risk score 51.6%. Review procurement strategy.,2025-05-15 07:00,Read
+NTF0058,RSK0086,PO0086,INFO: Risk assessment for PO PO0086 is MEDIUM. Recommendation: Monitor Supplier.,2025-05-16 01:00,Read
+NTF0059,RSK0087,PO0087,ALERT: PO PO0087 from supplier OmniPlast flagged HIGH risk. Monitor closely.,2026-02-16 06:00,Unread
+NTF0060,RSK0089,PO0089,NOTICE: PO PO0089 has moderate risk (41.5%). Keep monitoring.,2026-02-17 04:00,Read
+NTF0061,RSK0091,PO0091,WARNING: Supply chain risk elevated for PO PO0091. Recommendation: Monitor Supplier.,2024-10-21 02:00,Read
+NTF0062,RSK0092,PO0092,INFO: Risk assessment for PO PO0092 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-21 08:00,Unread
+NTF0063,RSK0093,PO0093,NOTICE: PO PO0093 has moderate risk (30.25%). Keep monitoring.,2024-10-23 10:00,Read
+NTF0064,RSK0094,PO0094,ALERT: PO PO0094 from supplier Bharat Metals flagged HIGH risk. Monitor closely.,2024-10-18 03:00,Read
+NTF0065,RSK0096,PO0096,NOTICE: PO PO0096 has moderate risk (35.05%). Keep monitoring.,2024-02-21 01:00,Read
+NTF0066,RSK0098,PO0098,NOTICE: PO PO0098 has moderate risk (39.05%). Keep monitoring.,2024-02-20 09:00,Read
+NTF0067,RSK0100,PO0100,HIGH RISK: PO PO0100 risk score 57.25%. Review procurement strategy.,2024-11-11 01:00,Read
+NTF0068,RSK0103,PO0103,INFO: Risk assessment for PO PO0103 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-29 03:00,Unread
+NTF0069,RSK0104,PO0104,INFO: Risk assessment for PO PO0104 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-28 06:00,Read
+NTF0070,RSK0105,PO0105,NOTICE: PO PO0105 has moderate risk (39.5%). Keep monitoring.,2024-10-28 11:00,Read
+NTF0071,RSK0107,PO0107,WARNING: Supply chain risk elevated for PO PO0107. Recommendation: Expedite Procurement.,2024-07-03 03:00,Read
+NTF0072,RSK0108,PO0108,HIGH RISK: PO PO0108 risk score 53.0%. Review procurement strategy.,2024-07-03 05:00,Read
+NTF0073,RSK0111,PO0111,INFO: Risk assessment for PO PO0111 is MEDIUM. Recommendation: Monitor Supplier.,2024-06-30 11:00,Read
+NTF0074,RSK0114,PO0114,NOTICE: PO PO0114 has moderate risk (39.5%). Keep monitoring.,2026-05-08 02:00,Unread
+NTF0075,RSK0115,PO0115,ALERT: PO PO0115 from supplier SunPower Electric flagged HIGH risk. Monitor closely.,2026-05-05 04:00,Read
+NTF0076,RSK0116,PO0116,HIGH RISK: PO PO0116 risk score 60.45%. Review procurement strategy.,2026-05-06 05:00,Read
+NTF0077,RSK0117,PO0117,NOTICE: PO PO0117 has moderate risk (31.8%). Keep monitoring.,2026-05-07 02:00,Read
+NTF0078,RSK0119,PO0119,INFO: Risk assessment for PO PO0119 is MEDIUM. Recommendation: Monitor Supplier.,2025-03-28 02:00,Read
+NTF0079,RSK0120,PO0120,INFO: Risk assessment for PO PO0120 is MEDIUM. Recommendation: Monitor Supplier.,2025-03-29 06:00,Read
+NTF0080,RSK0121,PO0121,HIGH RISK: PO PO0121 risk score 52.55%. Review procurement strategy.,2025-03-25 02:00,Read
+NTF0081,RSK0122,PO0122,NOTICE: PO PO0122 has moderate risk (44.85%). Keep monitoring.,2025-03-26 02:00,Read
+NTF0082,RSK0123,PO0123,INFO: Risk assessment for PO PO0123 is MEDIUM. Recommendation: Monitor Supplier.,2025-08-17 07:00,Read
+NTF0083,RSK0124,PO0124,INFO: Risk assessment for PO PO0124 is MEDIUM. Recommendation: Monitor Supplier.,2025-08-14 03:00,Unread
+NTF0084,RSK0125,PO0125,NOTICE: PO PO0125 has moderate risk (39.8%). Keep monitoring.,2025-08-18 00:00,Read
+NTF0085,RSK0126,PO0126,ALERT: PO PO0126 from supplier IndoSteel Works flagged HIGH risk. Monitor closely.,2025-08-14 10:00,Read
+NTF0086,RSK0127,PO0127,NOTICE: PO PO0127 has moderate risk (41.9%). Keep monitoring.,2025-08-17 08:00,Read
+NTF0087,RSK0128,PO0128,HIGH RISK: PO PO0128 risk score 51.0%. Review procurement strategy.,2025-08-18 12:00,Read
+NTF0088,RSK0130,PO0130,HIGH RISK: PO PO0130 risk score 60.1%. Review procurement strategy.,2024-10-27 04:00,Read
+NTF0089,RSK0131,PO0131,INFO: Risk assessment for PO PO0131 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-29 07:00,Read
+NTF0090,RSK0132,PO0132,ALERT: PO PO0132 from supplier CoolAir Systems flagged HIGH risk. Monitor closely.,2024-10-29 04:00,Unread
+NTF0091,RSK0133,PO0133,WARNING: Supply chain risk elevated for PO PO0133. Recommendation: Expedite Procurement.,2024-06-29 05:00,Unread
+NTF0092,RSK0134,PO0134,HIGH RISK: PO PO0134 risk score 55.95%. Review procurement strategy.,2024-06-25 05:00,Read
+NTF0093,RSK0135,PO0135,INFO: Risk assessment for PO PO0135 is MEDIUM. Recommendation: Monitor Supplier.,2024-06-26 08:00,Unread
+NTF0094,RSK0136,PO0136,HIGH RISK: PO PO0136 risk score 59.6%. Review procurement strategy.,2024-06-30 04:00,Read
+NTF0095,RSK0137,PO0137,HIGH RISK: PO PO0137 risk score 50.95%. Review procurement strategy.,2024-06-30 06:00,Read
+NTF0096,RSK0138,PO0138,ALERT: PO PO0138 from supplier OmniPlast flagged HIGH risk. Monitor closely.,2024-04-05 02:00,Read
+NTF0097,RSK0139,PO0139,INFO: Risk assessment for PO PO0139 is MEDIUM. Recommendation: Monitor Supplier.,2024-04-02 00:00,Read
+NTF0098,RSK0140,PO0140,INFO: Risk assessment for PO PO0140 is MEDIUM. Recommendation: Monitor Supplier.,2024-04-03 05:00,Read
+NTF0099,RSK0141,PO0141,NOTICE: PO PO0141 has moderate risk (48.6%). Keep monitoring.,2024-04-03 03:00,Unread
+NTF0100,RSK0142,PO0142,NOTICE: PO PO0142 has moderate risk (48.55%). Keep monitoring.,2024-04-07 04:00,Unread
+NTF0101,RSK0145,PO0145,NOTICE: PO PO0145 has moderate risk (43.3%). Keep monitoring.,2025-02-18 04:00,Read
+NTF0102,RSK0146,PO0146,INFO: Risk assessment for PO PO0146 is MEDIUM. Recommendation: Monitor Supplier.,2025-02-19 06:00,Unread
+NTF0103,RSK0147,PO0147,INFO: Risk assessment for PO PO0147 is MEDIUM. Recommendation: Monitor Supplier.,2025-02-18 04:00,Read
+NTF0104,RSK0148,PO0148,HIGH RISK: PO PO0148 risk score 50.85%. Review procurement strategy.,2026-02-06 09:00,Read
+NTF0105,RSK0150,PO0150,NOTICE: PO PO0150 has moderate risk (38.8%). Keep monitoring.,2026-02-07 06:00,Unread
+NTF0106,RSK0151,PO0151,ALERT: PO PO0151 from supplier ABC Electronics flagged HIGH risk. Monitor closely.,2026-02-08 12:00,Read
+NTF0107,RSK0153,PO0153,WARNING: Supply chain risk elevated for PO PO0153. Recommendation: Expedite Procurement.,2024-03-24 01:00,Read
+NTF0108,RSK0154,PO0154,INFO: Risk assessment for PO PO0154 is MEDIUM. Recommendation: Monitor Supplier.,2024-03-25 10:00,Read
+NTF0109,RSK0155,PO0155,INFO: Risk assessment for PO PO0155 is MEDIUM. Recommendation: Monitor Supplier.,2024-03-21 10:00,Read
+NTF0110,RSK0156,PO0156,INFO: Risk assessment for PO PO0156 is MEDIUM. Recommendation: Monitor Supplier.,2024-03-22 09:00,Read
+NTF0111,RSK0157,PO0157,INFO: Risk assessment for PO PO0157 is MEDIUM. Recommendation: Monitor Supplier.,2024-03-23 07:00,Read
+NTF0112,RSK0158,PO0158,HIGH RISK: PO PO0158 risk score 51.85%. Review procurement strategy.,2024-07-22 12:00,Read
+NTF0113,RSK0159,PO0159,HIGH RISK: PO PO0159 risk score 55.5%. Review procurement strategy.,2024-07-23 07:00,Read
+NTF0114,RSK0161,PO0161,NOTICE: PO PO0161 has moderate risk (44.6%). Keep monitoring.,2024-07-23 04:00,Read
+NTF0115,RSK0162,PO0162,NOTICE: PO PO0162 has moderate risk (47.05%). Keep monitoring.,2024-07-21 07:00,Read
+NTF0116,RSK0163,PO0163,NOTICE: PO PO0163 has moderate risk (37.85%). Keep monitoring.,2024-09-04 06:00,Read
+NTF0117,RSK0165,PO0165,NOTICE: PO PO0165 has moderate risk (49.95%). Keep monitoring.,2024-09-05 00:00,Read
+NTF0118,RSK0166,PO0166,NOTICE: PO PO0166 has moderate risk (46.85%). Keep monitoring.,2024-09-03 05:00,Read
+NTF0119,RSK0168,PO0168,NOTICE: PO PO0168 has moderate risk (38.7%). Keep monitoring.,2025-09-14 01:00,Read
+NTF0120,RSK0169,PO0169,NOTICE: PO PO0169 has moderate risk (32.75%). Keep monitoring.,2025-09-12 11:00,Read
+NTF0121,RSK0170,PO0170,INFO: Risk assessment for PO PO0170 is MEDIUM. Recommendation: Monitor Supplier.,2025-09-12 09:00,Read
+NTF0122,RSK0171,PO0171,INFO: Risk assessment for PO PO0171 is MEDIUM. Recommendation: Monitor Supplier.,2025-09-12 03:00,Read
+NTF0123,RSK0172,PO0172,WARNING: Supply chain risk elevated for PO PO0172. Recommendation: Expedite Procurement.,2025-09-13 05:00,Read
+NTF0124,RSK0173,PO0173,INFO: Risk assessment for PO PO0173 is MEDIUM. Recommendation: Monitor Supplier.,2025-09-09 06:00,Unread
+NTF0125,RSK0174,PO0174,HIGH RISK: PO PO0174 risk score 57.95%. Review procurement strategy.,2025-04-24 04:00,Read
+NTF0126,RSK0175,PO0175,ALERT: PO PO0175 from supplier Global Plastics flagged HIGH risk. Monitor closely.,2025-04-21 04:00,Read
+NTF0127,RSK0176,PO0176,INFO: Risk assessment for PO PO0176 is MEDIUM. Recommendation: Monitor Supplier.,2025-04-26 10:00,Read
+NTF0128,RSK0177,PO0177,NOTICE: PO PO0177 has moderate risk (41.4%). Keep monitoring.,2025-04-24 10:00,Read
+NTF0129,RSK0178,PO0178,INFO: Risk assessment for PO PO0178 is MEDIUM. Recommendation: Monitor Supplier.,2025-04-26 02:00,Unread
+NTF0130,RSK0179,PO0179,NOTICE: PO PO0179 has moderate risk (41.9%). Keep monitoring.,2025-04-25 04:00,Read
+NTF0131,RSK0180,PO0180,NOTICE: PO PO0180 has moderate risk (36.8%). Keep monitoring.,2025-10-23 04:00,Unread
+NTF0132,RSK0181,PO0181,NOTICE: PO PO0181 has moderate risk (45.15%). Keep monitoring.,2025-10-26 06:00,Unread
+NTF0133,RSK0182,PO0182,NOTICE: PO PO0182 has moderate risk (47.95%). Keep monitoring.,2025-10-23 02:00,Unread
+NTF0134,RSK0183,PO0183,INFO: Risk assessment for PO PO0183 is MEDIUM. Recommendation: Monitor Supplier.,2025-10-25 08:00,Read
+NTF0135,RSK0185,PO0185,INFO: Risk assessment for PO PO0185 is MEDIUM. Recommendation: Monitor Supplier.,2025-10-26 05:00,Unread
+NTF0136,RSK0187,PO0187,INFO: Risk assessment for PO PO0187 is MEDIUM. Recommendation: Monitor Supplier.,2024-06-04 06:00,Unread
+NTF0137,RSK0188,PO0188,INFO: Risk assessment for PO PO0188 is MEDIUM. Recommendation: Monitor Supplier.,2024-06-07 00:00,Read
+NTF0138,RSK0189,PO0189,INFO: Risk assessment for PO PO0189 is MEDIUM. Recommendation: Monitor Supplier.,2024-06-08 01:00,Read
+NTF0139,RSK0190,PO0190,ALERT: PO PO0190 from supplier MicroTech Solutions flagged HIGH risk. Monitor closely.,2024-06-04 04:00,Read
+NTF0140,RSK0191,PO0191,INFO: Risk assessment for PO PO0191 is MEDIUM. Recommendation: Monitor Supplier.,2024-06-08 02:00,Read
+NTF0141,RSK0192,PO0192,NOTICE: PO PO0192 has moderate risk (35.1%). Keep monitoring.,2026-04-02 12:00,Unread
+NTF0142,RSK0193,PO0193,NOTICE: PO PO0193 has moderate risk (33.1%). Keep monitoring.,2026-04-01 06:00,Read
+NTF0143,RSK0194,PO0194,INFO: Risk assessment for PO PO0194 is MEDIUM. Recommendation: Monitor Supplier.,2026-03-28 12:00,Unread
+NTF0144,RSK0195,PO0195,NOTICE: PO PO0195 has moderate risk (39.15%). Keep monitoring.,2026-04-01 01:00,Read
+NTF0145,RSK0197,PO0197,WARNING: Supply chain risk elevated for PO PO0197. Recommendation: Expedite Procurement.,2026-04-01 10:00,Read
+NTF0146,RSK0199,PO0199,WARNING: Supply chain risk elevated for PO PO0199. Recommendation: Expedite Procurement.,2024-03-20 09:00,Read
+NTF0147,RSK0200,PO0200,WARNING: Supply chain risk elevated for PO PO0200. Recommendation: Expedite Procurement.,2024-03-22 09:00,Unread
+NTF0148,RSK0201,PO0201,INFO: Risk assessment for PO PO0201 is MEDIUM. Recommendation: Monitor Supplier.,2024-03-21 00:00,Read
+NTF0149,RSK0202,PO0202,ALERT: PO PO0202 from supplier FastFix Fasteners flagged HIGH risk. Monitor closely.,2024-03-19 09:00,Read
+NTF0150,RSK0205,PO0205,NOTICE: PO PO0205 has moderate risk (34.55%). Keep monitoring.,2025-01-15 08:00,Read
+NTF0151,RSK0206,PO0206,ALERT: PO PO0206 from supplier Bharat Metals flagged HIGH risk. Monitor closely.,2025-01-16 11:00,Unread
+NTF0152,RSK0207,PO0207,NOTICE: PO PO0207 has moderate risk (44.1%). Keep monitoring.,2025-09-26 03:00,Read
+NTF0153,RSK0208,PO0208,INFO: Risk assessment for PO PO0208 is MEDIUM. Recommendation: Monitor Supplier.,2025-09-23 10:00,Read
+NTF0154,RSK0209,PO0209,NOTICE: PO PO0209 has moderate risk (45.8%). Keep monitoring.,2025-09-28 12:00,Unread
+NTF0155,RSK0210,PO0210,ALERT: PO PO0210 from supplier Bharat Metals flagged HIGH risk. Monitor closely.,2025-09-26 11:00,Read
+NTF0156,RSK0211,PO0211,NOTICE: PO PO0211 has moderate risk (30.05%). Keep monitoring.,2025-09-28 01:00,Read
+NTF0157,RSK0212,PO0212,NOTICE: PO PO0212 has moderate risk (44.65%). Keep monitoring.,2025-09-26 09:00,Read
+NTF0158,RSK0214,PO0214,NOTICE: PO PO0214 has moderate risk (47.65%). Keep monitoring.,2025-07-25 03:00,Read
+NTF0159,RSK0215,PO0215,NOTICE: PO PO0215 has moderate risk (44.95%). Keep monitoring.,2025-07-29 07:00,Read
+NTF0160,RSK0216,PO0216,INFO: Risk assessment for PO PO0216 is MEDIUM. Recommendation: Monitor Supplier.,2025-07-27 06:00,Read
+NTF0161,RSK0217,PO0217,HIGH RISK: PO PO0217 risk score 56.6%. Review procurement strategy.,2025-07-29 04:00,Unread
+NTF0162,RSK0218,PO0218,INFO: Risk assessment for PO PO0218 is MEDIUM. Recommendation: Monitor Supplier.,2025-10-30 02:00,Read
+NTF0163,RSK0219,PO0219,ALERT: PO PO0219 from supplier CoolAir Systems flagged HIGH risk. Monitor closely.,2025-10-30 04:00,Unread
+NTF0164,RSK0220,PO0220,ALERT: PO PO0220 from supplier FastFix Fasteners flagged HIGH risk. Monitor closely.,2025-11-05 09:00,Read
+NTF0165,RSK0221,PO0221,INFO: Risk assessment for PO PO0221 is MEDIUM. Recommendation: Monitor Supplier.,2025-11-02 02:00,Read
+NTF0166,RSK0223,PO0223,NOTICE: PO PO0223 has moderate risk (41.35%). Keep monitoring.,2025-10-31 02:00,Read
+NTF0167,RSK0224,PO0224,HIGH RISK: PO PO0224 risk score 56.25%. Review procurement strategy.,2024-03-06 08:00,Read
+NTF0168,RSK0225,PO0225,INFO: Risk assessment for PO PO0225 is MEDIUM. Recommendation: Monitor Supplier.,2024-03-10 07:00,Read
+NTF0169,RSK0226,PO0226,INFO: Risk assessment for PO PO0226 is MEDIUM. Recommendation: Monitor Supplier.,2024-03-08 10:00,Read
+NTF0170,RSK0227,PO0227,INFO: Risk assessment for PO PO0227 is MEDIUM. Recommendation: Monitor Supplier.,2024-03-11 05:00,Read
+NTF0171,RSK0228,PO0228,INFO: Risk assessment for PO PO0228 is MEDIUM. Recommendation: Monitor Supplier.,2024-03-07 06:00,Read
+NTF0172,RSK0233,PO0233,INFO: Risk assessment for PO PO0233 is MEDIUM. Recommendation: Monitor Supplier.,2025-06-03 06:00,Unread
+NTF0173,RSK0234,PO0234,HIGH RISK: PO PO0234 risk score 52.65%. Review procurement strategy.,2025-03-30 00:00,Read
+NTF0174,RSK0235,PO0235,INFO: Risk assessment for PO PO0235 is MEDIUM. Recommendation: Monitor Supplier.,2025-03-30 01:00,Unread
+NTF0175,RSK0236,PO0236,HIGH RISK: PO PO0236 risk score 55.25%. Review procurement strategy.,2025-03-26 09:00,Read
+NTF0176,RSK0237,PO0237,NOTICE: PO PO0237 has moderate risk (46.7%). Keep monitoring.,2025-03-27 10:00,Unread
+NTF0177,RSK0238,PO0238,HIGH RISK: PO PO0238 risk score 52.6%. Review procurement strategy.,2025-03-28 05:00,Read
+NTF0178,RSK0239,PO0239,INFO: Risk assessment for PO PO0239 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-23 11:00,Unread
+NTF0179,RSK0241,PO0241,INFO: Risk assessment for PO PO0241 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-24 00:00,Read
+NTF0180,RSK0242,PO0242,WARNING: Supply chain risk elevated for PO PO0242. Recommendation: Expedite Procurement.,2024-10-23 08:00,Read
+NTF0181,RSK0243,PO0243,INFO: Risk assessment for PO PO0243 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-18 11:00,Unread
+NTF0182,RSK0244,PO0244,NOTICE: PO PO0244 has moderate risk (44.55%). Keep monitoring.,2024-10-20 02:00,Read
+NTF0183,RSK0245,PO0245,INFO: Risk assessment for PO PO0245 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-23 10:00,Read
+NTF0184,RSK0248,PO0248,INFO: Risk assessment for PO PO0248 is MEDIUM. Recommendation: Monitor Supplier.,2024-02-26 11:00,Read
+NTF0185,RSK0250,PO0250,WARNING: Supply chain risk elevated for PO PO0250. Recommendation: Expedite Procurement.,2024-03-01 12:00,Read
+NTF0186,RSK0251,PO0251,INFO: Risk assessment for PO PO0251 is MEDIUM. Recommendation: Monitor Supplier.,2024-02-26 01:00,Unread
+NTF0187,RSK0252,PO0252,INFO: Risk assessment for PO PO0252 is MEDIUM. Recommendation: Monitor Supplier.,2024-04-11 07:00,Read
+NTF0188,RSK0253,PO0253,ALERT: PO PO0253 from supplier ABC Electronics flagged HIGH risk. Monitor closely.,2024-04-09 11:00,Read
+NTF0189,RSK0254,PO0254,NOTICE: PO PO0254 has moderate risk (48.3%). Keep monitoring.,2024-04-12 11:00,Read
+NTF0190,RSK0255,PO0255,INFO: Risk assessment for PO PO0255 is MEDIUM. Recommendation: Monitor Supplier.,2024-04-09 09:00,Unread
+NTF0191,RSK0256,PO0256,NOTICE: PO PO0256 has moderate risk (34.6%). Keep monitoring.,2024-04-10 00:00,Read
+NTF0192,RSK0257,PO0257,NOTICE: PO PO0257 has moderate risk (35.25%). Keep monitoring.,2026-01-15 03:00,Read
+NTF0193,RSK0259,PO0259,NOTICE: PO PO0259 has moderate risk (45.35%). Keep monitoring.,2026-01-19 07:00,Unread
+NTF0194,RSK0260,PO0260,INFO: Risk assessment for PO PO0260 is MEDIUM. Recommendation: Monitor Supplier.,2026-01-19 12:00,Read
+NTF0195,RSK0261,PO0261,NOTICE: PO PO0261 has moderate risk (45.4%). Keep monitoring.,2025-08-20 01:00,Read
+NTF0196,RSK0262,PO0262,INFO: Risk assessment for PO PO0262 is MEDIUM. Recommendation: Monitor Supplier.,2025-08-25 12:00,Unread
+NTF0197,RSK0263,PO0263,NOTICE: PO PO0263 has moderate risk (42.85%). Keep monitoring.,2025-08-25 00:00,Read
+NTF0198,RSK0264,PO0264,HIGH RISK: PO PO0264 risk score 70.0%. Review procurement strategy.,2025-08-23 00:00,Read
+NTF0199,RSK0265,PO0265,INFO: Risk assessment for PO PO0265 is MEDIUM. Recommendation: Monitor Supplier.,2025-08-22 12:00,Read
+NTF0200,RSK0266,PO0266,NOTICE: PO PO0266 has moderate risk (37.2%). Keep monitoring.,2024-05-16 02:00,Read
+NTF0201,RSK0267,PO0267,HIGH RISK: PO PO0267 risk score 57.35%. Review procurement strategy.,2024-05-15 11:00,Unread
+NTF0202,RSK0268,PO0268,INFO: Risk assessment for PO PO0268 is MEDIUM. Recommendation: Monitor Supplier.,2024-05-18 02:00,Read
+NTF0203,RSK0272,PO0272,NOTICE: PO PO0272 has moderate risk (46.05%). Keep monitoring.,2025-01-27 04:00,Unread
+NTF0204,RSK0273,PO0273,INFO: Risk assessment for PO PO0273 is MEDIUM. Recommendation: Monitor Supplier.,2025-01-26 10:00,Read
+NTF0205,RSK0274,PO0274,NOTICE: PO PO0274 has moderate risk (32.85%). Keep monitoring.,2025-01-27 03:00,Read
+NTF0206,RSK0275,PO0275,INFO: Risk assessment for PO PO0275 is MEDIUM. Recommendation: Monitor Supplier.,2024-04-09 08:00,Read
+NTF0207,RSK0276,PO0276,HIGH RISK: PO PO0276 risk score 50.55%. Review procurement strategy.,2024-04-10 09:00,Read
+NTF0208,RSK0278,PO0278,NOTICE: PO PO0278 has moderate risk (30.25%). Keep monitoring.,2024-04-12 03:00,Read
+NTF0209,RSK0279,PO0279,NOTICE: PO PO0279 has moderate risk (36.75%). Keep monitoring.,2024-04-12 00:00,Read
+NTF0210,RSK0280,PO0280,INFO: Risk assessment for PO PO0280 is MEDIUM. Recommendation: Monitor Supplier.,2024-01-22 09:00,Read
+NTF0211,RSK0281,PO0281,INFO: Risk assessment for PO PO0281 is MEDIUM. Recommendation: Monitor Supplier.,2024-01-23 02:00,Unread
+NTF0212,RSK0282,PO0282,NOTICE: PO PO0282 has moderate risk (32.7%). Keep monitoring.,2024-01-22 03:00,Unread
+NTF0213,RSK0283,PO0283,INFO: Risk assessment for PO PO0283 is MEDIUM. Recommendation: Monitor Supplier.,2024-01-22 05:00,Read
+NTF0214,RSK0284,PO0284,HIGH RISK: PO PO0284 risk score 56.1%. Review procurement strategy.,2024-01-26 07:00,Unread
+NTF0215,RSK0286,PO0286,ALERT: PO PO0286 from supplier IndoSteel Works flagged HIGH risk. Monitor closely.,2024-12-18 06:00,Read
+NTF0216,RSK0288,PO0288,NOTICE: PO PO0288 has moderate risk (42.2%). Keep monitoring.,2024-12-19 02:00,Read
+NTF0217,RSK0291,PO0291,NOTICE: PO PO0291 has moderate risk (31.25%). Keep monitoring.,2024-06-09 01:00,Unread
+NTF0218,RSK0293,PO0293,HIGH RISK: PO PO0293 risk score 50.9%. Review procurement strategy.,2026-05-08 00:00,Read
+NTF0219,RSK0296,PO0296,NOTICE: PO PO0296 has moderate risk (44.55%). Keep monitoring.,2026-05-06 03:00,Read
+NTF0220,RSK0298,PO0298,INFO: Risk assessment for PO PO0298 is MEDIUM. Recommendation: Monitor Supplier.,2026-05-09 06:00,Read
+NTF0221,RSK0299,PO0299,HIGH RISK: PO PO0299 risk score 64.0%. Review procurement strategy.,2026-05-07 02:00,Read
+NTF0222,RSK0300,PO0300,NOTICE: PO PO0300 has moderate risk (40.4%). Keep monitoring.,2026-05-08 08:00,Read
+NTF0223,RSK0302,PO0302,ALERT: PO PO0302 from supplier Precision Components flagged HIGH risk. Monitor closely.,2024-06-08 09:00,Read
+NTF0224,RSK0304,PO0304,INFO: Risk assessment for PO PO0304 is MEDIUM. Recommendation: Monitor Supplier.,2024-06-10 09:00,Read
+NTF0225,RSK0307,PO0307,NOTICE: PO PO0307 has moderate risk (46.25%). Keep monitoring.,2024-02-20 09:00,Unread
+NTF0226,RSK0308,PO0308,WARNING: Supply chain risk elevated for PO PO0308. Recommendation: Expedite Procurement.,2024-02-22 10:00,Read
+NTF0227,RSK0309,PO0309,NOTICE: PO PO0309 has moderate risk (49.2%). Keep monitoring.,2024-02-18 05:00,Unread
+NTF0228,RSK0310,PO0310,WARNING: Supply chain risk elevated for PO PO0310. Recommendation: Expedite Procurement.,2024-10-21 03:00,Read
+NTF0229,RSK0311,PO0311,HIGH RISK: PO PO0311 risk score 56.65%. Review procurement strategy.,2024-10-25 02:00,Read
+NTF0230,RSK0312,PO0312,INFO: Risk assessment for PO PO0312 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-22 12:00,Read
+NTF0231,RSK0313,PO0313,HIGH RISK: PO PO0313 risk score 67.5%. Review procurement strategy.,2024-10-20 07:00,Read
+NTF0232,RSK0314,PO0314,NOTICE: PO PO0314 has moderate risk (35.65%). Keep monitoring.,2024-10-24 05:00,Read
+NTF0233,RSK0315,PO0315,INFO: Risk assessment for PO PO0315 is MEDIUM. Recommendation: Monitor Supplier.,2024-09-07 09:00,Read
+NTF0234,RSK0316,PO0316,ALERT: PO PO0316 from supplier Delta Electricals flagged HIGH risk. Monitor closely.,2024-09-06 07:00,Read
+NTF0235,RSK0317,PO0317,INFO: Risk assessment for PO PO0317 is MEDIUM. Recommendation: Monitor Supplier.,2024-09-06 11:00,Read
+NTF0236,RSK0319,PO0319,NOTICE: PO PO0319 has moderate risk (44.25%). Keep monitoring.,2024-09-06 00:00,Unread
+NTF0237,RSK0320,PO0320,ALERT: PO PO0320 from supplier MicroTech Solutions flagged HIGH risk. Monitor closely.,2024-09-05 03:00,Read
+NTF0238,RSK0321,PO0321,INFO: Risk assessment for PO PO0321 is MEDIUM. Recommendation: Monitor Supplier.,2024-09-08 07:00,Read
+NTF0239,RSK0322,PO0322,HIGH RISK: PO PO0322 risk score 52.5%. Review procurement strategy.,2025-03-28 00:00,Read
+NTF0240,RSK0325,PO0325,HIGH RISK: PO PO0325 risk score 53.95%. Review procurement strategy.,2025-04-03 12:00,Read
+NTF0241,RSK0327,PO0327,INFO: Risk assessment for PO PO0327 is MEDIUM. Recommendation: Monitor Supplier.,2025-04-01 10:00,Read
+NTF0242,RSK0328,PO0328,ALERT: PO PO0328 from supplier Bharat Metals flagged HIGH risk. Monitor closely.,2025-04-03 07:00,Read
+NTF0243,RSK0329,PO0329,INFO: Risk assessment for PO PO0329 is MEDIUM. Recommendation: Monitor Supplier.,2025-06-04 12:00,Unread
+NTF0244,RSK0330,PO0330,NOTICE: PO PO0330 has moderate risk (43.35%). Keep monitoring.,2025-06-04 06:00,Unread
+NTF0245,RSK0331,PO0331,ALERT: PO PO0331 from supplier Bharat Metals flagged HIGH risk. Monitor closely.,2025-06-02 02:00,Read
+NTF0246,RSK0332,PO0332,INFO: Risk assessment for PO PO0332 is MEDIUM. Recommendation: Monitor Supplier.,2026-04-03 01:00,Read
+NTF0247,RSK0334,PO0334,INFO: Risk assessment for PO PO0334 is MEDIUM. Recommendation: Monitor Supplier.,2026-04-06 03:00,Read
+NTF0248,RSK0335,PO0335,INFO: Risk assessment for PO PO0335 is MEDIUM. Recommendation: Monitor Supplier.,2026-04-05 00:00,Read
+NTF0249,RSK0336,PO0336,NOTICE: PO PO0336 has moderate risk (30.6%). Keep monitoring.,2026-04-05 01:00,Read
+NTF0250,RSK0338,PO0338,NOTICE: PO PO0338 has moderate risk (33.3%). Keep monitoring.,2026-04-06 06:00,Read
+NTF0251,RSK0339,PO0339,HIGH RISK: PO PO0339 risk score 61.0%. Review procurement strategy.,2024-10-10 11:00,Read
+NTF0252,RSK0340,PO0340,NOTICE: PO PO0340 has moderate risk (49.0%). Keep monitoring.,2024-10-11 01:00,Read
+NTF0253,RSK0341,PO0341,HIGH RISK: PO PO0341 risk score 58.7%. Review procurement strategy.,2024-10-08 07:00,Read
+NTF0254,RSK0342,PO0342,INFO: Risk assessment for PO PO0342 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-10 00:00,Read
+NTF0255,RSK0343,PO0343,INFO: Risk assessment for PO PO0343 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-14 09:00,Read
+NTF0256,RSK0344,PO0344,INFO: Risk assessment for PO PO0344 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-13 02:00,Unread
+NTF0257,RSK0347,PO0347,WARNING: Supply chain risk elevated for PO PO0347. Recommendation: Monitor Supplier.,2024-04-08 10:00,Read
+NTF0258,RSK0348,PO0348,ALERT: PO PO0348 from supplier Sigma Electronics flagged HIGH risk. Monitor closely.,2024-04-08 01:00,Read
+NTF0259,RSK0349,PO0349,INFO: Risk assessment for PO PO0349 is MEDIUM. Recommendation: Monitor Supplier.,2024-04-10 08:00,Read
+NTF0260,RSK0350,PO0350,INFO: Risk assessment for PO PO0350 is MEDIUM. Recommendation: Monitor Supplier.,2024-04-08 11:00,Read
+NTF0261,RSK0352,PO0352,NOTICE: PO PO0352 has moderate risk (47.65%). Keep monitoring.,2025-03-06 07:00,Read
+NTF0262,RSK0354,PO0354,INFO: Risk assessment for PO PO0354 is MEDIUM. Recommendation: Monitor Supplier.,2025-03-06 12:00,Read
+NTF0263,RSK0355,PO0355,NOTICE: PO PO0355 has moderate risk (46.5%). Keep monitoring.,2024-03-25 08:00,Read
+NTF0264,RSK0356,PO0356,INFO: Risk assessment for PO PO0356 is MEDIUM. Recommendation: Monitor Supplier.,2024-03-27 11:00,Read
+NTF0265,RSK0357,PO0357,NOTICE: PO PO0357 has moderate risk (39.75%). Keep monitoring.,2024-03-30 05:00,Unread
+NTF0266,RSK0359,PO0359,INFO: Risk assessment for PO PO0359 is MEDIUM. Recommendation: Monitor Supplier.,2026-05-10 04:00,Read
+NTF0267,RSK0360,PO0360,NOTICE: PO PO0360 has moderate risk (35.65%). Keep monitoring.,2026-05-13 02:00,Read
+NTF0268,RSK0361,PO0361,INFO: Risk assessment for PO PO0361 is MEDIUM. Recommendation: Monitor Supplier.,2026-05-14 11:00,Read
+NTF0269,RSK0362,PO0362,NOTICE: PO PO0362 has moderate risk (39.9%). Keep monitoring.,2024-05-26 05:00,Read
+NTF0270,RSK0363,PO0363,NOTICE: PO PO0363 has moderate risk (43.4%). Keep monitoring.,2024-05-23 03:00,Unread
+NTF0271,RSK0364,PO0364,INFO: Risk assessment for PO PO0364 is MEDIUM. Recommendation: Monitor Supplier.,2024-05-24 01:00,Read
+NTF0272,RSK0365,PO0365,INFO: Risk assessment for PO PO0365 is MEDIUM. Recommendation: Monitor Supplier.,2024-05-26 00:00,Read
+NTF0273,RSK0366,PO0366,WARNING: Supply chain risk elevated for PO PO0366. Recommendation: Monitor Supplier.,2024-05-24 09:00,Unread
+NTF0274,RSK0367,PO0367,WARNING: Supply chain risk elevated for PO PO0367. Recommendation: Monitor Supplier.,2024-03-30 01:00,Read
+NTF0275,RSK0369,PO0369,INFO: Risk assessment for PO PO0369 is MEDIUM. Recommendation: Monitor Supplier.,2024-03-26 09:00,Unread
+NTF0276,RSK0370,PO0370,INFO: Risk assessment for PO PO0370 is MEDIUM. Recommendation: Monitor Supplier.,2024-03-26 00:00,Unread
+NTF0277,RSK0371,PO0371,WARNING: Supply chain risk elevated for PO PO0371. Recommendation: Expedite Procurement.,2025-07-20 07:00,Read
+NTF0278,RSK0373,PO0373,HIGH RISK: PO PO0373 risk score 54.9%. Review procurement strategy.,2025-07-16 03:00,Unread
+NTF0279,RSK0374,PO0374,HIGH RISK: PO PO0374 risk score 50.8%. Review procurement strategy.,2025-07-18 10:00,Unread
+NTF0280,RSK0375,PO0375,NOTICE: PO PO0375 has moderate risk (30.25%). Keep monitoring.,2024-09-07 10:00,Read
+NTF0281,RSK0376,PO0376,HIGH RISK: PO PO0376 risk score 50.3%. Review procurement strategy.,2024-09-05 08:00,Read
+NTF0282,RSK0377,PO0377,NOTICE: PO PO0377 has moderate risk (31.95%). Keep monitoring.,2024-09-05 09:00,Read
+NTF0283,RSK0378,PO0378,INFO: Risk assessment for PO PO0378 is MEDIUM. Recommendation: Monitor Supplier.,2024-09-02 12:00,Read
+NTF0284,RSK0379,PO0379,HIGH RISK: PO PO0379 risk score 65.85%. Review procurement strategy.,2025-10-21 05:00,Unread
+NTF0285,RSK0380,PO0380,INFO: Risk assessment for PO PO0380 is MEDIUM. Recommendation: Monitor Supplier.,2025-10-18 12:00,Read
+NTF0286,RSK0382,PO0382,NOTICE: PO PO0382 has moderate risk (37.55%). Keep monitoring.,2025-10-21 08:00,Unread
+NTF0287,RSK0383,PO0383,INFO: Risk assessment for PO PO0383 is MEDIUM. Recommendation: Monitor Supplier.,2025-10-23 08:00,Unread
+NTF0288,RSK0385,PO0385,INFO: Risk assessment for PO PO0385 is MEDIUM. Recommendation: Monitor Supplier.,2026-05-10 09:00,Read
+NTF0289,RSK0386,PO0386,NOTICE: PO PO0386 has moderate risk (33.1%). Keep monitoring.,2026-05-10 06:00,Unread
+NTF0290,RSK0387,PO0387,NOTICE: PO PO0387 has moderate risk (34.1%). Keep monitoring.,2026-05-08 02:00,Read
+NTF0291,RSK0388,PO0388,WARNING: Supply chain risk elevated for PO PO0388. Recommendation: Monitor Supplier.,2025-08-13 12:00,Read
+NTF0292,RSK0389,PO0389,NOTICE: PO PO0389 has moderate risk (32.55%). Keep monitoring.,2025-08-16 03:00,Read
+NTF0293,RSK0390,PO0390,INFO: Risk assessment for PO PO0390 is MEDIUM. Recommendation: Monitor Supplier.,2025-08-14 09:00,Unread
+NTF0294,RSK0391,PO0391,NOTICE: PO PO0391 has moderate risk (37.45%). Keep monitoring.,2025-08-19 09:00,Read
+NTF0295,RSK0392,PO0392,INFO: Risk assessment for PO PO0392 is MEDIUM. Recommendation: Monitor Supplier.,2025-08-16 04:00,Read
+NTF0296,RSK0393,PO0393,NOTICE: PO PO0393 has moderate risk (48.9%). Keep monitoring.,2024-01-06 01:00,Read
+NTF0297,RSK0395,PO0395,ALERT: PO PO0395 from supplier NetConnect India flagged HIGH risk. Monitor closely.,2024-01-04 10:00,Read
+NTF0298,RSK0396,PO0396,WARNING: Supply chain risk elevated for PO PO0396. Recommendation: Expedite Procurement.,2024-01-09 02:00,Unread
+NTF0299,RSK0397,PO0397,WARNING: Supply chain risk elevated for PO PO0397. Recommendation: Expedite Procurement.,2024-01-07 00:00,Unread
+NTF0300,RSK0399,PO0399,NOTICE: PO PO0399 has moderate risk (35.95%). Keep monitoring.,2024-07-13 07:00,Read
+NTF0301,RSK0402,PO0402,INFO: Risk assessment for PO PO0402 is MEDIUM. Recommendation: Monitor Supplier.,2024-07-13 07:00,Read
+NTF0302,RSK0403,PO0403,WARNING: Supply chain risk elevated for PO PO0403. Recommendation: Expedite Procurement.,2024-07-12 00:00,Read
+NTF0303,RSK0404,PO0404,INFO: Risk assessment for PO PO0404 is MEDIUM. Recommendation: Monitor Supplier.,2024-03-14 09:00,Read
+NTF0304,RSK0406,PO0406,NOTICE: PO PO0406 has moderate risk (34.6%). Keep monitoring.,2024-03-16 07:00,Read
+NTF0305,RSK0407,PO0407,INFO: Risk assessment for PO PO0407 is MEDIUM. Recommendation: Monitor Supplier.,2024-03-16 12:00,Read
+NTF0306,RSK0408,PO0408,INFO: Risk assessment for PO PO0408 is MEDIUM. Recommendation: Monitor Supplier.,2024-03-13 07:00,Read
+NTF0307,RSK0410,PO0410,NOTICE: PO PO0410 has moderate risk (30.25%). Keep monitoring.,2024-02-20 10:00,Read
+NTF0308,RSK0412,PO0412,HIGH RISK: PO PO0412 risk score 63.55%. Review procurement strategy.,2024-02-18 09:00,Read
+NTF0309,RSK0413,PO0413,NOTICE: PO PO0413 has moderate risk (44.35%). Keep monitoring.,2024-02-20 01:00,Read
+NTF0310,RSK0414,PO0414,NOTICE: PO PO0414 has moderate risk (31.95%). Keep monitoring.,2025-01-05 10:00,Unread
+NTF0311,RSK0416,PO0416,INFO: Risk assessment for PO PO0416 is MEDIUM. Recommendation: Monitor Supplier.,2025-01-03 00:00,Read
+NTF0312,RSK0418,PO0418,HIGH RISK: PO PO0418 risk score 58.4%. Review procurement strategy.,2026-03-03 11:00,Read
+NTF0313,RSK0419,PO0419,WARNING: Supply chain risk elevated for PO PO0419. Recommendation: Monitor Supplier.,2026-03-06 00:00,Read
+NTF0314,RSK0420,PO0420,ALERT: PO PO0420 from supplier TechParts India flagged HIGH risk. Monitor closely.,2026-03-06 11:00,Read
+NTF0315,RSK0421,PO0421,NOTICE: PO PO0421 has moderate risk (40.65%). Keep monitoring.,2026-03-04 05:00,Read
+NTF0316,RSK0423,PO0423,NOTICE: PO PO0423 has moderate risk (49.95%). Keep monitoring.,2024-12-31 08:00,Unread
+NTF0317,RSK0425,PO0425,NOTICE: PO PO0425 has moderate risk (45.25%). Keep monitoring.,2025-01-01 08:00,Read
+NTF0318,RSK0426,PO0426,NOTICE: PO PO0426 has moderate risk (31.55%). Keep monitoring.,2024-12-31 03:00,Read
+NTF0319,RSK0428,PO0428,INFO: Risk assessment for PO PO0428 is MEDIUM. Recommendation: Monitor Supplier.,2025-12-16 10:00,Unread
+NTF0320,RSK0429,PO0429,HIGH RISK: PO PO0429 risk score 64.15%. Review procurement strategy.,2025-12-14 10:00,Unread
+NTF0321,RSK0430,PO0430,WARNING: Supply chain risk elevated for PO PO0430. Recommendation: Monitor Supplier.,2025-12-19 02:00,Read
+NTF0322,RSK0432,PO0432,INFO: Risk assessment for PO PO0432 is MEDIUM. Recommendation: Monitor Supplier.,2024-03-10 09:00,Read
+NTF0323,RSK0433,PO0433,INFO: Risk assessment for PO PO0433 is MEDIUM. Recommendation: Monitor Supplier.,2024-03-08 06:00,Read
+NTF0324,RSK0434,PO0434,INFO: Risk assessment for PO PO0434 is MEDIUM. Recommendation: Monitor Supplier.,2024-03-09 04:00,Read
+NTF0325,RSK0438,PO0438,NOTICE: PO PO0438 has moderate risk (43.15%). Keep monitoring.,2024-07-29 05:00,Read
+NTF0326,RSK0440,PO0440,INFO: Risk assessment for PO PO0440 is MEDIUM. Recommendation: Monitor Supplier.,2025-06-14 02:00,Read
+NTF0327,RSK0441,PO0441,NOTICE: PO PO0441 has moderate risk (32.65%). Keep monitoring.,2025-06-15 09:00,Read
+NTF0328,RSK0442,PO0442,INFO: Risk assessment for PO PO0442 is MEDIUM. Recommendation: Monitor Supplier.,2025-06-16 08:00,Read
+NTF0329,RSK0443,PO0443,HIGH RISK: PO PO0443 risk score 53.15%. Review procurement strategy.,2025-06-13 06:00,Read
+NTF0330,RSK0445,PO0445,ALERT: PO PO0445 from supplier Delta Electricals flagged HIGH risk. Monitor closely.,2026-02-12 11:00,Read
+NTF0331,RSK0447,PO0447,INFO: Risk assessment for PO PO0447 is MEDIUM. Recommendation: Monitor Supplier.,2026-02-16 12:00,Read
+NTF0332,RSK0448,PO0448,HIGH RISK: PO PO0448 risk score 58.7%. Review procurement strategy.,2026-02-17 03:00,Unread
+NTF0333,RSK0449,PO0449,NOTICE: PO PO0449 has moderate risk (38.95%). Keep monitoring.,2026-02-18 08:00,Read
+NTF0334,RSK0450,PO0450,ALERT: PO PO0450 from supplier Sigma Electronics flagged HIGH risk. Monitor closely.,2026-06-07 07:00,Read
+NTF0335,RSK0451,PO0451,INFO: Risk assessment for PO PO0451 is MEDIUM. Recommendation: Monitor Supplier.,2026-06-11 05:00,Unread
+NTF0336,RSK0453,PO0453,NOTICE: PO PO0453 has moderate risk (38.05%). Keep monitoring.,2026-06-08 09:00,Unread
+NTF0337,RSK0455,PO0455,NOTICE: PO PO0455 has moderate risk (31.45%). Keep monitoring.,2025-03-30 05:00,Read
+NTF0338,RSK0456,PO0456,WARNING: Supply chain risk elevated for PO PO0456. Recommendation: Expedite Procurement.,2025-03-29 03:00,Unread
+NTF0339,RSK0457,PO0457,INFO: Risk assessment for PO PO0457 is MEDIUM. Recommendation: Monitor Supplier.,2025-03-31 11:00,Read
+NTF0340,RSK0458,PO0458,NOTICE: PO PO0458 has moderate risk (45.8%). Keep monitoring.,2025-03-28 07:00,Unread
+NTF0341,RSK0459,PO0459,WARNING: Supply chain risk elevated for PO PO0459. Recommendation: Monitor Supplier.,2025-03-31 01:00,Read
+NTF0342,RSK0460,PO0460,NOTICE: PO PO0460 has moderate risk (44.95%). Keep monitoring.,2025-03-24 05:00,Unread
+NTF0343,RSK0461,PO0461,ALERT: PO PO0461 from supplier FastFix Fasteners flagged HIGH risk. Monitor closely.,2024-12-17 03:00,Unread
+NTF0344,RSK0462,PO0462,INFO: Risk assessment for PO PO0462 is MEDIUM. Recommendation: Monitor Supplier.,2024-12-18 03:00,Read
+NTF0345,RSK0463,PO0463,ALERT: PO PO0463 from supplier IndoSteel Works flagged HIGH risk. Monitor closely.,2024-12-17 03:00,Unread
+NTF0346,RSK0465,PO0465,NOTICE: PO PO0465 has moderate risk (31.2%). Keep monitoring.,2024-10-06 09:00,Read
+NTF0347,RSK0467,PO0467,URGENT: Risk assessment for PO PO0467 flagged CRITICAL. Recommendation: Change Supplier Immediately.,2024-10-08 05:00,Read
+NTF0348,RSK0468,PO0468,NOTICE: PO PO0468 has moderate risk (33.6%). Keep monitoring.,2024-10-03 01:00,Unread
+NTF0349,RSK0469,PO0469,WARNING: Supply chain risk elevated for PO PO0469. Recommendation: Monitor Supplier.,2025-09-14 08:00,Read
+NTF0350,RSK0470,PO0470,INFO: Risk assessment for PO PO0470 is MEDIUM. Recommendation: Monitor Supplier.,2025-09-12 10:00,Read
+NTF0351,RSK0471,PO0471,NOTICE: PO PO0471 has moderate risk (49.85%). Keep monitoring.,2025-09-15 07:00,Read
+NTF0352,RSK0472,PO0472,NOTICE: PO PO0472 has moderate risk (41.55%). Keep monitoring.,2025-09-14 01:00,Unread
+NTF0353,RSK0476,PO0476,INFO: Risk assessment for PO PO0476 is MEDIUM. Recommendation: Monitor Supplier.,2024-03-23 12:00,Unread
+NTF0354,RSK0477,PO0477,NOTICE: PO PO0477 has moderate risk (31.05%). Keep monitoring.,2025-09-14 02:00,Read
+NTF0355,RSK0478,PO0478,INFO: Risk assessment for PO PO0478 is MEDIUM. Recommendation: Monitor Supplier.,2025-09-16 00:00,Read
+NTF0356,RSK0479,PO0479,NOTICE: PO PO0479 has moderate risk (37.05%). Keep monitoring.,2025-09-14 02:00,Unread
+NTF0357,RSK0480,PO0480,INFO: Risk assessment for PO PO0480 is MEDIUM. Recommendation: Monitor Supplier.,2025-09-12 05:00,Read
+NTF0358,RSK0481,PO0481,WARNING: Supply chain risk elevated for PO PO0481. Recommendation: Expedite Procurement.,2025-09-16 11:00,Read
+NTF0359,RSK0482,PO0482,INFO: Risk assessment for PO PO0482 is MEDIUM. Recommendation: Monitor Supplier.,2025-09-13 01:00,Read
+NTF0360,RSK0483,PO0483,INFO: Risk assessment for PO PO0483 is MEDIUM. Recommendation: Monitor Supplier.,2024-12-31 09:00,Read
+NTF0361,RSK0484,PO0484,NOTICE: PO PO0484 has moderate risk (41.75%). Keep monitoring.,2025-01-02 01:00,Read
+NTF0362,RSK0485,PO0485,INFO: Risk assessment for PO PO0485 is MEDIUM. Recommendation: Monitor Supplier.,2024-12-30 06:00,Unread
+NTF0363,RSK0486,PO0486,INFO: Risk assessment for PO PO0486 is MEDIUM. Recommendation: Monitor Supplier.,2024-12-28 04:00,Unread
+NTF0364,RSK0487,PO0487,NOTICE: PO PO0487 has moderate risk (35.4%). Keep monitoring.,2024-12-29 11:00,Read
+NTF0365,RSK0489,PO0489,NOTICE: PO PO0489 has moderate risk (46.0%). Keep monitoring.,2024-10-11 02:00,Read
+NTF0366,RSK0491,PO0491,INFO: Risk assessment for PO PO0491 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-13 10:00,Unread
+NTF0367,RSK0492,PO0492,INFO: Risk assessment for PO PO0492 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-10 05:00,Unread
+NTF0368,RSK0493,PO0493,NOTICE: PO PO0493 has moderate risk (36.7%). Keep monitoring.,2024-10-12 08:00,Read
+NTF0369,RSK0494,PO0494,HIGH RISK: PO PO0494 risk score 57.75%. Review procurement strategy.,2025-01-15 03:00,Read
+NTF0370,RSK0495,PO0495,WARNING: Supply chain risk elevated for PO PO0495. Recommendation: Monitor Supplier.,2025-01-11 05:00,Read
+NTF0371,RSK0496,PO0496,INFO: Risk assessment for PO PO0496 is MEDIUM. Recommendation: Monitor Supplier.,2025-01-14 04:00,Read
+NTF0372,RSK0497,PO0497,INFO: Risk assessment for PO PO0497 is MEDIUM. Recommendation: Monitor Supplier.,2025-01-12 05:00,Read
+NTF0373,RSK0498,PO0498,NOTICE: PO PO0498 has moderate risk (39.45%). Keep monitoring.,2024-05-29 00:00,Read
+NTF0374,RSK0499,PO0499,WARNING: Supply chain risk elevated for PO PO0499. Recommendation: Monitor Supplier.,2024-06-01 08:00,Read
+NTF0375,RSK0500,PO0500,INFO: Risk assessment for PO PO0500 is MEDIUM. Recommendation: Monitor Supplier.,2024-06-02 01:00,Read
+NTF0376,RSK0501,PO0501,INFO: Risk assessment for PO PO0501 is MEDIUM. Recommendation: Monitor Supplier.,2024-06-01 02:00,Read
+NTF0377,RSK0502,PO0502,INFO: Risk assessment for PO PO0502 is MEDIUM. Recommendation: Monitor Supplier.,2024-03-15 04:00,Unread
+NTF0378,RSK0503,PO0503,WARNING: Supply chain risk elevated for PO PO0503. Recommendation: Expedite Procurement.,2024-03-12 03:00,Read
+NTF0379,RSK0504,PO0504,WARNING: Supply chain risk elevated for PO PO0504. Recommendation: Monitor Supplier.,2024-03-11 04:00,Read
+NTF0380,RSK0505,PO0505,NOTICE: PO PO0505 has moderate risk (37.7%). Keep monitoring.,2024-03-10 10:00,Read
+NTF0381,RSK0506,PO0506,NOTICE: PO PO0506 has moderate risk (37.1%). Keep monitoring.,2025-08-09 01:00,Read
+NTF0382,RSK0507,PO0507,NOTICE: PO PO0507 has moderate risk (49.0%). Keep monitoring.,2025-08-07 00:00,Read
+NTF0383,RSK0508,PO0508,NOTICE: PO PO0508 has moderate risk (37.3%). Keep monitoring.,2025-08-10 00:00,Unread
+NTF0384,RSK0509,PO0509,HIGH RISK: PO PO0509 risk score 68.6%. Review procurement strategy.,2025-01-19 05:00,Read
+NTF0385,RSK0511,PO0511,WARNING: Supply chain risk elevated for PO PO0511. Recommendation: Expedite Procurement.,2025-01-19 09:00,Unread
+NTF0386,RSK0512,PO0512,INFO: Risk assessment for PO PO0512 is MEDIUM. Recommendation: Monitor Supplier.,2025-01-17 08:00,Read
+NTF0387,RSK0513,PO0513,WARNING: Supply chain risk elevated for PO PO0513. Recommendation: Monitor Supplier.,2025-01-16 04:00,Read
+NTF0388,RSK0514,PO0514,ALERT: PO PO0514 from supplier MicroTech Solutions flagged HIGH risk. Monitor closely.,2025-06-29 11:00,Read
+NTF0389,RSK0515,PO0515,INFO: Risk assessment for PO PO0515 is MEDIUM. Recommendation: Monitor Supplier.,2025-06-30 06:00,Unread
+NTF0390,RSK0516,PO0516,INFO: Risk assessment for PO PO0516 is MEDIUM. Recommendation: Monitor Supplier.,2025-06-30 01:00,Read
+NTF0391,RSK0517,PO0517,WARNING: Supply chain risk elevated for PO PO0517. Recommendation: Monitor Supplier.,2025-07-01 11:00,Read
+NTF0392,RSK0518,PO0518,INFO: Risk assessment for PO PO0518 is MEDIUM. Recommendation: Monitor Supplier.,2024-09-15 12:00,Read
+NTF0393,RSK0519,PO0519,ALERT: PO PO0519 from supplier CoolAir Systems flagged HIGH risk. Monitor closely.,2024-09-17 12:00,Read
+NTF0394,RSK0520,PO0520,NOTICE: PO PO0520 has moderate risk (39.85%). Keep monitoring.,2024-09-17 05:00,Read
+NTF0395,RSK0521,PO0521,INFO: Risk assessment for PO PO0521 is MEDIUM. Recommendation: Monitor Supplier.,2024-09-19 04:00,Unread
+NTF0396,RSK0522,PO0522,NOTICE: PO PO0522 has moderate risk (41.7%). Keep monitoring.,2024-09-15 11:00,Read
+NTF0397,RSK0523,PO0523,HIGH RISK: PO PO0523 risk score 58.8%. Review procurement strategy.,2025-02-06 06:00,Read
+NTF0398,RSK0524,PO0524,INFO: Risk assessment for PO PO0524 is MEDIUM. Recommendation: Monitor Supplier.,2025-02-03 03:00,Read
+NTF0399,RSK0525,PO0525,NOTICE: PO PO0525 has moderate risk (39.45%). Keep monitoring.,2025-02-05 03:00,Read
+NTF0400,RSK0526,PO0526,ALERT: PO PO0526 from supplier FastFix Fasteners flagged HIGH risk. Monitor closely.,2025-02-01 06:00,Read
+NTF0401,RSK0527,PO0527,ALERT: PO PO0527 from supplier Sigma Electronics flagged HIGH risk. Monitor closely.,2025-12-26 03:00,Read
+NTF0402,RSK0528,PO0528,INFO: Risk assessment for PO PO0528 is MEDIUM. Recommendation: Monitor Supplier.,2025-12-28 02:00,Unread
+NTF0403,RSK0530,PO0530,NOTICE: PO PO0530 has moderate risk (44.3%). Keep monitoring.,2025-12-28 11:00,Unread
+NTF0404,RSK0531,PO0531,INFO: Risk assessment for PO PO0531 is MEDIUM. Recommendation: Monitor Supplier.,2024-07-28 02:00,Read
+NTF0405,RSK0532,PO0532,NOTICE: PO PO0532 has moderate risk (32.55%). Keep monitoring.,2024-07-26 08:00,Read
+NTF0406,RSK0536,PO0536,NOTICE: PO PO0536 has moderate risk (37.25%). Keep monitoring.,2025-11-20 06:00,Read
+NTF0407,RSK0537,PO0537,WARNING: Supply chain risk elevated for PO PO0537. Recommendation: Expedite Procurement.,2025-11-21 08:00,Read
+NTF0408,RSK0538,PO0538,NOTICE: PO PO0538 has moderate risk (48.7%). Keep monitoring.,2025-11-19 00:00,Unread
+NTF0409,RSK0539,PO0539,ALERT: PO PO0539 from supplier IndoSteel Works flagged HIGH risk. Monitor closely.,2025-11-18 04:00,Unread
+NTF0410,RSK0540,PO0540,ALERT: PO PO0540 from supplier Bharat Metals flagged HIGH risk. Monitor closely.,2025-11-15 09:00,Read
+NTF0411,RSK0542,PO0542,INFO: Risk assessment for PO PO0542 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-29 07:00,Read
+NTF0412,RSK0543,PO0543,WARNING: Supply chain risk elevated for PO PO0543. Recommendation: Monitor Supplier.,2024-10-31 03:00,Read
+NTF0413,RSK0544,PO0544,INFO: Risk assessment for PO PO0544 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-27 07:00,Unread
+NTF0414,RSK0546,PO0546,INFO: Risk assessment for PO PO0546 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-30 08:00,Unread
+NTF0415,RSK0547,PO0547,INFO: Risk assessment for PO PO0547 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-31 01:00,Read
+NTF0416,RSK0548,PO0548,NOTICE: PO PO0548 has moderate risk (43.75%). Keep monitoring.,2024-10-26 12:00,Read
+NTF0417,RSK0549,PO0549,WARNING: Supply chain risk elevated for PO PO0549. Recommendation: Monitor Supplier.,2025-06-09 07:00,Read
+NTF0418,RSK0551,PO0551,HIGH RISK: PO PO0551 risk score 58.05%. Review procurement strategy.,2025-06-09 10:00,Unread
+NTF0419,RSK0552,PO0552,NOTICE: PO PO0552 has moderate risk (39.45%). Keep monitoring.,2025-06-11 02:00,Unread
+NTF0420,RSK0554,PO0554,INFO: Risk assessment for PO PO0554 is MEDIUM. Recommendation: Monitor Supplier.,2025-06-07 10:00,Read
+NTF0421,RSK0555,PO0555,WARNING: Supply chain risk elevated for PO PO0555. Recommendation: Expedite Procurement.,2025-06-10 11:00,Unread
+NTF0422,RSK0556,PO0556,NOTICE: PO PO0556 has moderate risk (32.35%). Keep monitoring.,2024-09-04 12:00,Unread
+NTF0423,RSK0558,PO0558,INFO: Risk assessment for PO PO0558 is MEDIUM. Recommendation: Monitor Supplier.,2024-08-31 09:00,Unread
+NTF0424,RSK0559,PO0559,NOTICE: PO PO0559 has moderate risk (44.65%). Keep monitoring.,2024-09-04 00:00,Read
+NTF0425,RSK0560,PO0560,WARNING: Supply chain risk elevated for PO PO0560. Recommendation: Monitor Supplier.,2025-08-11 08:00,Read
+NTF0426,RSK0562,PO0562,INFO: Risk assessment for PO PO0562 is MEDIUM. Recommendation: Monitor Supplier.,2025-08-12 00:00,Read
+NTF0427,RSK0563,PO0563,INFO: Risk assessment for PO PO0563 is MEDIUM. Recommendation: Monitor Supplier.,2025-08-10 10:00,Read
+NTF0428,RSK0564,PO0564,WARNING: Supply chain risk elevated for PO PO0564. Recommendation: Monitor Supplier.,2025-08-13 06:00,Unread
+NTF0429,RSK0565,PO0565,INFO: Risk assessment for PO PO0565 is MEDIUM. Recommendation: Monitor Supplier.,2025-08-13 06:00,Read
+NTF0430,RSK0566,PO0566,NOTICE: PO PO0566 has moderate risk (45.2%). Keep monitoring.,2025-08-12 04:00,Unread
+NTF0431,RSK0568,PO0568,NOTICE: PO PO0568 has moderate risk (46.1%). Keep monitoring.,2024-03-15 05:00,Read
+NTF0432,RSK0570,PO0570,INFO: Risk assessment for PO PO0570 is MEDIUM. Recommendation: Monitor Supplier.,2024-03-13 07:00,Unread
+NTF0433,RSK0571,PO0571,NOTICE: PO PO0571 has moderate risk (33.4%). Keep monitoring.,2024-03-14 09:00,Read
+NTF0434,RSK0573,PO0573,NOTICE: PO PO0573 has moderate risk (34.95%). Keep monitoring.,2026-03-03 12:00,Read
+NTF0435,RSK0574,PO0574,ALERT: PO PO0574 from supplier Delta Electricals flagged HIGH risk. Monitor closely.,2026-03-03 09:00,Read
+NTF0436,RSK0575,PO0575,NOTICE: PO PO0575 has moderate risk (45.1%). Keep monitoring.,2026-03-05 09:00,Read
+NTF0437,RSK0578,PO0578,NOTICE: PO PO0578 has moderate risk (48.45%). Keep monitoring.,2025-10-23 12:00,Unread
+NTF0438,RSK0579,PO0579,NOTICE: PO PO0579 has moderate risk (38.8%). Keep monitoring.,2025-10-25 12:00,Read
+NTF0439,RSK0581,PO0581,WARNING: Supply chain risk elevated for PO PO0581. Recommendation: Monitor Supplier.,2025-10-20 12:00,Read
+NTF0440,RSK0583,PO0583,ALERT: PO PO0583 from supplier IndoSteel Works flagged HIGH risk. Monitor closely.,2024-12-23 00:00,Read
+NTF0441,RSK0585,PO0585,WARNING: Supply chain risk elevated for PO PO0585. Recommendation: Monitor Supplier.,2024-12-23 08:00,Read
+NTF0442,RSK0586,PO0586,NOTICE: PO PO0586 has moderate risk (49.25%). Keep monitoring.,2024-12-25 08:00,Unread
+NTF0443,RSK0587,PO0587,ALERT: PO PO0587 from supplier MicroTech Solutions flagged HIGH risk. Monitor closely.,2025-03-23 03:00,Read
+NTF0444,RSK0588,PO0588,NOTICE: PO PO0588 has moderate risk (45.95%). Keep monitoring.,2025-03-23 05:00,Read
+NTF0445,RSK0590,PO0590,INFO: Risk assessment for PO PO0590 is MEDIUM. Recommendation: Monitor Supplier.,2025-03-21 03:00,Read
+NTF0446,RSK0591,PO0591,NOTICE: PO PO0591 has moderate risk (46.05%). Keep monitoring.,2024-11-09 00:00,Read
+NTF0447,RSK0592,PO0592,NOTICE: PO PO0592 has moderate risk (37.45%). Keep monitoring.,2024-11-13 08:00,Unread
+NTF0448,RSK0593,PO0593,INFO: Risk assessment for PO PO0593 is MEDIUM. Recommendation: Monitor Supplier.,2024-11-11 00:00,Read
+NTF0449,RSK0595,PO0595,INFO: Risk assessment for PO PO0595 is MEDIUM. Recommendation: Monitor Supplier.,2024-11-11 04:00,Read
+NTF0450,RSK0597,PO0597,NOTICE: PO PO0597 has moderate risk (45.35%). Keep monitoring.,2024-12-23 10:00,Read
+NTF0451,RSK0598,PO0598,NOTICE: PO PO0598 has moderate risk (48.45%). Keep monitoring.,2024-12-25 04:00,Read
+NTF0452,RSK0599,PO0599,WARNING: Supply chain risk elevated for PO PO0599. Recommendation: Monitor Supplier.,2024-12-25 10:00,Unread
+NTF0453,RSK0600,PO0600,NOTICE: PO PO0600 has moderate risk (36.95%). Keep monitoring.,2024-12-23 11:00,Read
+NTF0454,RSK0601,PO0601,NOTICE: PO PO0601 has moderate risk (34.05%). Keep monitoring.,2025-10-15 01:00,Read
+NTF0455,RSK0602,PO0602,INFO: Risk assessment for PO PO0602 is MEDIUM. Recommendation: Monitor Supplier.,2025-10-16 00:00,Read
+NTF0456,RSK0603,PO0603,NOTICE: PO PO0603 has moderate risk (46.6%). Keep monitoring.,2025-10-17 01:00,Unread
+NTF0457,RSK0604,PO0604,HIGH RISK: PO PO0604 risk score 57.2%. Review procurement strategy.,2025-10-15 09:00,Read
+NTF0458,RSK0605,PO0605,INFO: Risk assessment for PO PO0605 is MEDIUM. Recommendation: Monitor Supplier.,2025-10-20 06:00,Read
+NTF0459,RSK0606,PO0606,INFO: Risk assessment for PO PO0606 is MEDIUM. Recommendation: Monitor Supplier.,2025-10-13 04:00,Unread
+NTF0460,RSK0607,PO0607,NOTICE: PO PO0607 has moderate risk (46.85%). Keep monitoring.,2025-10-18 01:00,Read
+NTF0461,RSK0608,PO0608,ALERT: PO PO0608 from supplier CoolAir Systems flagged HIGH risk. Monitor closely.,2025-09-23 09:00,Unread
+NTF0462,RSK0609,PO0609,WARNING: Supply chain risk elevated for PO PO0609. Recommendation: Monitor Supplier.,2025-09-24 04:00,Unread
+NTF0463,RSK0610,PO0610,NOTICE: PO PO0610 has moderate risk (49.5%). Keep monitoring.,2025-09-23 03:00,Unread
+NTF0464,RSK0612,PO0612,INFO: Risk assessment for PO PO0612 is MEDIUM. Recommendation: Monitor Supplier.,2025-09-26 07:00,Read
+NTF0465,RSK0613,PO0613,NOTICE: PO PO0613 has moderate risk (37.05%). Keep monitoring.,2025-09-28 06:00,Read
+NTF0466,RSK0616,PO0616,WARNING: Supply chain risk elevated for PO PO0616. Recommendation: Expedite Procurement.,2024-06-09 11:00,Unread
+NTF0467,RSK0617,PO0617,WARNING: Supply chain risk elevated for PO PO0617. Recommendation: Monitor Supplier.,2024-06-12 12:00,Read
+NTF0468,RSK0618,PO0618,INFO: Risk assessment for PO PO0618 is MEDIUM. Recommendation: Monitor Supplier.,2024-06-12 03:00,Read
+NTF0469,RSK0619,PO0619,INFO: Risk assessment for PO PO0619 is MEDIUM. Recommendation: Monitor Supplier.,2024-02-19 12:00,Read
+NTF0470,RSK0620,PO0620,INFO: Risk assessment for PO PO0620 is MEDIUM. Recommendation: Monitor Supplier.,2024-02-17 05:00,Unread
+NTF0471,RSK0621,PO0621,ALERT: PO PO0621 from supplier FastFix Fasteners flagged HIGH risk. Monitor closely.,2024-02-18 01:00,Read
+NTF0472,RSK0622,PO0622,WARNING: Supply chain risk elevated for PO PO0622. Recommendation: Expedite Procurement.,2024-02-14 02:00,Read
+NTF0473,RSK0623,PO0623,NOTICE: PO PO0623 has moderate risk (45.1%). Keep monitoring.,2024-02-15 08:00,Read
+NTF0474,RSK0624,PO0624,NOTICE: PO PO0624 has moderate risk (39.85%). Keep monitoring.,2024-02-17 07:00,Read
+NTF0475,RSK0625,PO0625,NOTICE: PO PO0625 has moderate risk (49.5%). Keep monitoring.,2024-02-16 02:00,Unread
+NTF0476,RSK0626,PO0626,INFO: Risk assessment for PO PO0626 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-05 08:00,Read
+NTF0477,RSK0627,PO0627,HIGH RISK: PO PO0627 risk score 58.6%. Review procurement strategy.,2024-10-03 12:00,Unread
+NTF0478,RSK0628,PO0628,WARNING: Supply chain risk elevated for PO PO0628. Recommendation: Expedite Procurement.,2024-10-04 06:00,Read
+NTF0479,RSK0630,PO0630,ALERT: PO PO0630 from supplier Global Plastics flagged HIGH risk. Monitor closely.,2024-10-03 05:00,Read
+NTF0480,RSK0631,PO0631,HIGH RISK: PO PO0631 risk score 58.25%. Review procurement strategy.,2024-10-05 05:00,Unread
+NTF0481,RSK0634,PO0634,HIGH RISK: PO PO0634 risk score 60.6%. Review procurement strategy.,2025-05-29 04:00,Read
+NTF0482,RSK0635,PO0635,INFO: Risk assessment for PO PO0635 is MEDIUM. Recommendation: Monitor Supplier.,2025-05-31 08:00,Unread
+NTF0483,RSK0636,PO0636,INFO: Risk assessment for PO PO0636 is MEDIUM. Recommendation: Monitor Supplier.,2025-05-26 10:00,Read
+NTF0484,RSK0637,PO0637,WARNING: Supply chain risk elevated for PO PO0637. Recommendation: Expedite Procurement.,2025-05-28 07:00,Unread
+NTF0485,RSK0638,PO0638,NOTICE: PO PO0638 has moderate risk (31.85%). Keep monitoring.,2025-05-14 01:00,Unread
+NTF0486,RSK0639,PO0639,NOTICE: PO PO0639 has moderate risk (43.6%). Keep monitoring.,2025-05-17 06:00,Read
+NTF0487,RSK0640,PO0640,NOTICE: PO PO0640 has moderate risk (41.65%). Keep monitoring.,2025-05-10 02:00,Read
+NTF0488,RSK0641,PO0641,HIGH RISK: PO PO0641 risk score 63.3%. Review procurement strategy.,2025-05-11 03:00,Unread
+NTF0489,RSK0642,PO0642,HIGH RISK: PO PO0642 risk score 54.85%. Review procurement strategy.,2025-05-16 00:00,Unread
+NTF0490,RSK0643,PO0643,INFO: Risk assessment for PO PO0643 is MEDIUM. Recommendation: Monitor Supplier.,2025-05-14 02:00,Unread
+NTF0491,RSK0644,PO0644,HIGH RISK: PO PO0644 risk score 54.05%. Review procurement strategy.,2024-03-22 11:00,Unread
+NTF0492,RSK0645,PO0645,INFO: Risk assessment for PO PO0645 is MEDIUM. Recommendation: Monitor Supplier.,2024-03-21 00:00,Read
+NTF0493,RSK0646,PO0646,NOTICE: PO PO0646 has moderate risk (41.5%). Keep monitoring.,2024-03-17 06:00,Read
+NTF0494,RSK0647,PO0647,ALERT: PO PO0647 from supplier Global Plastics flagged HIGH risk. Monitor closely.,2024-03-19 10:00,Read
+NTF0495,RSK0648,PO0648,ALERT: PO PO0648 from supplier Bharat Metals flagged HIGH risk. Monitor closely.,2024-03-18 05:00,Read
+NTF0496,RSK0650,PO0650,NOTICE: PO PO0650 has moderate risk (40.05%). Keep monitoring.,2025-05-12 02:00,Read
+NTF0497,RSK0651,PO0651,ALERT: PO PO0651 from supplier Global Plastics flagged HIGH risk. Monitor closely.,2025-05-18 10:00,Read
+NTF0498,RSK0652,PO0652,INFO: Risk assessment for PO PO0652 is MEDIUM. Recommendation: Monitor Supplier.,2025-05-14 08:00,Read
+NTF0499,RSK0656,PO0656,INFO: Risk assessment for PO PO0656 is MEDIUM. Recommendation: Monitor Supplier.,2024-11-21 07:00,Read
+NTF0500,RSK0657,PO0657,INFO: Risk assessment for PO PO0657 is MEDIUM. Recommendation: Monitor Supplier.,2024-11-22 11:00,Read
+NTF0501,RSK0658,PO0658,HIGH RISK: PO PO0658 risk score 61.55%. Review procurement strategy.,2026-02-18 08:00,Unread
+NTF0502,RSK0659,PO0659,NOTICE: PO PO0659 has moderate risk (46.8%). Keep monitoring.,2026-02-22 05:00,Unread
+NTF0503,RSK0660,PO0660,HIGH RISK: PO PO0660 risk score 54.3%. Review procurement strategy.,2026-02-23 02:00,Unread
+NTF0504,RSK0661,PO0661,HIGH RISK: PO PO0661 risk score 65.7%. Review procurement strategy.,2026-02-21 00:00,Read
+NTF0505,RSK0662,PO0662,NOTICE: PO PO0662 has moderate risk (36.4%). Keep monitoring.,2025-04-27 03:00,Read
+NTF0506,RSK0666,PO0666,ALERT: PO PO0666 from supplier IndoSteel Works flagged HIGH risk. Monitor closely.,2025-04-26 07:00,Read
+NTF0507,RSK0667,PO0667,NOTICE: PO PO0667 has moderate risk (40.5%). Keep monitoring.,2025-04-26 00:00,Unread
+NTF0508,RSK0668,PO0668,ALERT: PO PO0668 from supplier TechParts India flagged HIGH risk. Monitor closely.,2024-04-13 02:00,Read
+NTF0509,RSK0670,PO0670,INFO: Risk assessment for PO PO0670 is MEDIUM. Recommendation: Monitor Supplier.,2024-04-15 10:00,Read
+NTF0510,RSK0672,PO0672,INFO: Risk assessment for PO PO0672 is MEDIUM. Recommendation: Monitor Supplier.,2025-03-06 10:00,Read
+NTF0511,RSK0673,PO0673,NOTICE: PO PO0673 has moderate risk (47.8%). Keep monitoring.,2025-03-09 04:00,Read
+NTF0512,RSK0677,PO0677,INFO: Risk assessment for PO PO0677 is MEDIUM. Recommendation: Monitor Supplier.,2025-03-11 09:00,Read
+NTF0513,RSK0678,PO0678,INFO: Risk assessment for PO PO0678 is MEDIUM. Recommendation: Monitor Supplier.,2025-03-09 09:00,Unread
+NTF0514,RSK0679,PO0679,INFO: Risk assessment for PO PO0679 is MEDIUM. Recommendation: Monitor Supplier.,2026-01-15 08:00,Read
+NTF0515,RSK0682,PO0682,HIGH RISK: PO PO0682 risk score 54.1%. Review procurement strategy.,2026-01-14 09:00,Read
+NTF0516,RSK0683,PO0683,NOTICE: PO PO0683 has moderate risk (39.85%). Keep monitoring.,2026-01-10 11:00,Read
+NTF0517,RSK0685,PO0685,INFO: Risk assessment for PO PO0685 is MEDIUM. Recommendation: Monitor Supplier.,2026-01-14 02:00,Read
+NTF0518,RSK0686,PO0686,NOTICE: PO PO0686 has moderate risk (30.7%). Keep monitoring.,2026-01-11 02:00,Unread
+NTF0519,RSK0687,PO0687,WARNING: Supply chain risk elevated for PO PO0687. Recommendation: Monitor Supplier.,2025-04-27 09:00,Read
+NTF0520,RSK0689,PO0689,ALERT: PO PO0689 from supplier IndoSteel Works flagged HIGH risk. Monitor closely.,2025-04-27 09:00,Unread
+NTF0521,RSK0690,PO0690,NOTICE: PO PO0690 has moderate risk (37.45%). Keep monitoring.,2025-04-26 02:00,Read
+NTF0522,RSK0691,PO0691,HIGH RISK: PO PO0691 risk score 59.6%. Review procurement strategy.,2025-04-25 03:00,Read
+NTF0523,RSK0692,PO0692,NOTICE: PO PO0692 has moderate risk (43.1%). Keep monitoring.,2025-02-14 02:00,Read
+NTF0524,RSK0693,PO0693,INFO: Risk assessment for PO PO0693 is MEDIUM. Recommendation: Monitor Supplier.,2025-02-11 00:00,Read
+NTF0525,RSK0694,PO0694,HIGH RISK: PO PO0694 risk score 51.8%. Review procurement strategy.,2025-02-09 00:00,Read
+NTF0526,RSK0695,PO0695,INFO: Risk assessment for PO PO0695 is MEDIUM. Recommendation: Monitor Supplier.,2025-02-10 06:00,Unread
+NTF0527,RSK0696,PO0696,INFO: Risk assessment for PO PO0696 is MEDIUM. Recommendation: Monitor Supplier.,2025-02-09 04:00,Read
+NTF0528,RSK0697,PO0697,NOTICE: PO PO0697 has moderate risk (32.95%). Keep monitoring.,2025-02-13 08:00,Unread
+NTF0529,RSK0698,PO0698,WARNING: Supply chain risk elevated for PO PO0698. Recommendation: Expedite Procurement.,2024-12-31 12:00,Unread
+NTF0530,RSK0700,PO0700,INFO: Risk assessment for PO PO0700 is MEDIUM. Recommendation: Monitor Supplier.,2025-01-01 05:00,Read
+NTF0531,RSK0701,PO0701,INFO: Risk assessment for PO PO0701 is MEDIUM. Recommendation: Monitor Supplier.,2024-12-29 08:00,Read
+NTF0532,RSK0702,PO0702,NOTICE: PO PO0702 has moderate risk (32.0%). Keep monitoring.,2025-01-03 02:00,Read
+NTF0533,RSK0703,PO0703,NOTICE: PO PO0703 has moderate risk (46.75%). Keep monitoring.,2026-06-26 06:00,Read
+NTF0534,RSK0705,PO0705,INFO: Risk assessment for PO PO0705 is MEDIUM. Recommendation: Monitor Supplier.,2026-06-26 07:00,Read
+NTF0535,RSK0706,PO0706,INFO: Risk assessment for PO PO0706 is MEDIUM. Recommendation: Monitor Supplier.,2026-06-30 10:00,Unread
+NTF0536,RSK0707,PO0707,INFO: Risk assessment for PO PO0707 is MEDIUM. Recommendation: Monitor Supplier.,2026-06-24 10:00,Unread
+NTF0537,RSK0708,PO0708,NOTICE: PO PO0708 has moderate risk (39.15%). Keep monitoring.,2026-06-29 00:00,Unread
+NTF0538,RSK0709,PO0709,WARNING: Supply chain risk elevated for PO PO0709. Recommendation: Monitor Supplier.,2024-01-15 12:00,Read
+NTF0539,RSK0711,PO0711,INFO: Risk assessment for PO PO0711 is MEDIUM. Recommendation: Monitor Supplier.,2024-01-11 03:00,Read
+NTF0540,RSK0713,PO0713,INFO: Risk assessment for PO PO0713 is MEDIUM. Recommendation: Monitor Supplier.,2024-01-12 05:00,Read
+NTF0541,RSK0714,PO0714,NOTICE: PO PO0714 has moderate risk (37.7%). Keep monitoring.,2024-01-13 03:00,Unread
+NTF0542,RSK0716,PO0716,INFO: Risk assessment for PO PO0716 is MEDIUM. Recommendation: Monitor Supplier.,2025-02-18 08:00,Read
+NTF0543,RSK0717,PO0717,NOTICE: PO PO0717 has moderate risk (41.45%). Keep monitoring.,2025-02-17 09:00,Read
+NTF0544,RSK0719,PO0719,INFO: Risk assessment for PO PO0719 is MEDIUM. Recommendation: Monitor Supplier.,2025-02-19 01:00,Read
+NTF0545,RSK0720,PO0720,INFO: Risk assessment for PO PO0720 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-28 08:00,Read
+NTF0546,RSK0721,PO0721,INFO: Risk assessment for PO PO0721 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-28 00:00,Read
+NTF0547,RSK0722,PO0722,INFO: Risk assessment for PO PO0722 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-25 06:00,Read
+NTF0548,RSK0724,PO0724,INFO: Risk assessment for PO PO0724 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-26 04:00,Read
+NTF0549,RSK0725,PO0725,NOTICE: PO PO0725 has moderate risk (38.2%). Keep monitoring.,2024-10-25 11:00,Unread
+NTF0550,RSK0726,PO0726,INFO: Risk assessment for PO PO0726 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-19 07:00,Read
+NTF0551,RSK0727,PO0727,WARNING: Supply chain risk elevated for PO PO0727. Recommendation: Expedite Procurement.,2024-10-17 11:00,Read
+NTF0552,RSK0729,PO0729,NOTICE: PO PO0729 has moderate risk (37.1%). Keep monitoring.,2024-10-17 05:00,Read
+NTF0553,RSK0730,PO0730,NOTICE: PO PO0730 has moderate risk (32.9%). Keep monitoring.,2024-10-21 11:00,Read
+NTF0554,RSK0733,PO0733,HIGH RISK: PO PO0733 risk score 55.3%. Review procurement strategy.,2025-02-09 01:00,Unread
+NTF0555,RSK0734,PO0734,HIGH RISK: PO PO0734 risk score 60.6%. Review procurement strategy.,2025-02-14 00:00,Unread
+NTF0556,RSK0735,PO0735,NOTICE: PO PO0735 has moderate risk (40.75%). Keep monitoring.,2024-07-24 05:00,Read
+NTF0557,RSK0736,PO0736,INFO: Risk assessment for PO PO0736 is MEDIUM. Recommendation: Monitor Supplier.,2024-07-28 03:00,Read
+NTF0558,RSK0737,PO0737,INFO: Risk assessment for PO PO0737 is MEDIUM. Recommendation: Monitor Supplier.,2024-07-26 10:00,Read
+NTF0559,RSK0738,PO0738,NOTICE: PO PO0738 has moderate risk (46.1%). Keep monitoring.,2024-07-30 09:00,Read
+NTF0560,RSK0739,PO0739,NOTICE: PO PO0739 has moderate risk (45.5%). Keep monitoring.,2024-07-26 10:00,Unread
+NTF0561,RSK0740,PO0740,INFO: Risk assessment for PO PO0740 is MEDIUM. Recommendation: Monitor Supplier.,2024-02-22 10:00,Read
+NTF0562,RSK0741,PO0741,NOTICE: PO PO0741 has moderate risk (33.05%). Keep monitoring.,2024-02-17 03:00,Read
+NTF0563,RSK0742,PO0742,INFO: Risk assessment for PO PO0742 is MEDIUM. Recommendation: Monitor Supplier.,2024-02-19 01:00,Read
+NTF0564,RSK0743,PO0743,INFO: Risk assessment for PO PO0743 is MEDIUM. Recommendation: Monitor Supplier.,2024-02-19 00:00,Read
+NTF0565,RSK0744,PO0744,NOTICE: PO PO0744 has moderate risk (44.0%). Keep monitoring.,2024-02-20 11:00,Unread
+NTF0566,RSK0745,PO0745,NOTICE: PO PO0745 has moderate risk (47.25%). Keep monitoring.,2025-06-19 10:00,Read
+NTF0567,RSK0746,PO0746,WARNING: Supply chain risk elevated for PO PO0746. Recommendation: Monitor Supplier.,2025-06-19 04:00,Read
+NTF0568,RSK0750,PO0750,NOTICE: PO PO0750 has moderate risk (41.5%). Keep monitoring.,2024-11-23 05:00,Unread
+NTF0569,RSK0751,PO0751,NOTICE: PO PO0751 has moderate risk (37.7%). Keep monitoring.,2024-11-27 09:00,Unread
+NTF0570,RSK0752,PO0752,NOTICE: PO PO0752 has moderate risk (42.75%). Keep monitoring.,2024-11-27 01:00,Read
+NTF0571,RSK0753,PO0753,NOTICE: PO PO0753 has moderate risk (36.3%). Keep monitoring.,2024-11-27 11:00,Read
+NTF0572,RSK0755,PO0755,NOTICE: PO PO0755 has moderate risk (38.95%). Keep monitoring.,2024-11-28 05:00,Read
+NTF0573,RSK0756,PO0756,NOTICE: PO PO0756 has moderate risk (37.0%). Keep monitoring.,2025-06-11 12:00,Read
+NTF0574,RSK0757,PO0757,HIGH RISK: PO PO0757 risk score 54.1%. Review procurement strategy.,2025-06-07 10:00,Read
+NTF0575,RSK0759,PO0759,INFO: Risk assessment for PO PO0759 is MEDIUM. Recommendation: Monitor Supplier.,2025-06-10 01:00,Read
+NTF0576,RSK0760,PO0760,WARNING: Supply chain risk elevated for PO PO0760. Recommendation: Expedite Procurement.,2025-06-04 10:00,Read
+NTF0577,RSK0761,PO0761,ALERT: PO PO0761 from supplier FastFix Fasteners flagged HIGH risk. Monitor closely.,2025-06-10 12:00,Read
+NTF0578,RSK0762,PO0762,WARNING: Supply chain risk elevated for PO PO0762. Recommendation: Monitor Supplier.,2024-11-08 00:00,Unread
+NTF0579,RSK0763,PO0763,ALERT: PO PO0763 from supplier CoolAir Systems flagged HIGH risk. Monitor closely.,2024-11-09 04:00,Read
+NTF0580,RSK0764,PO0764,INFO: Risk assessment for PO PO0764 is MEDIUM. Recommendation: Monitor Supplier.,2024-11-09 02:00,Read
+NTF0581,RSK0765,PO0765,WARNING: Supply chain risk elevated for PO PO0765. Recommendation: Monitor Supplier.,2024-11-05 03:00,Read
+NTF0582,RSK0766,PO0766,WARNING: Supply chain risk elevated for PO PO0766. Recommendation: Expedite Procurement.,2024-11-05 03:00,Read
+NTF0583,RSK0767,PO0767,INFO: Risk assessment for PO PO0767 is MEDIUM. Recommendation: Monitor Supplier.,2024-11-06 04:00,Unread
+NTF0584,RSK0769,PO0769,WARNING: Supply chain risk elevated for PO PO0769. Recommendation: Monitor Supplier.,2025-03-07 01:00,Unread
+NTF0585,RSK0770,PO0770,INFO: Risk assessment for PO PO0770 is MEDIUM. Recommendation: Monitor Supplier.,2025-03-04 09:00,Read
+NTF0586,RSK0772,PO0772,INFO: Risk assessment for PO PO0772 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-04 12:00,Unread
+NTF0587,RSK0773,PO0773,ALERT: PO PO0773 from supplier Precision Components flagged HIGH risk. Monitor closely.,2024-10-04 10:00,Read
+NTF0588,RSK0774,PO0774,HIGH RISK: PO PO0774 risk score 64.35%. Review procurement strategy.,2024-10-05 09:00,Unread
+NTF0589,RSK0775,PO0775,HIGH RISK: PO PO0775 risk score 56.25%. Review procurement strategy.,2025-08-23 08:00,Read
+NTF0590,RSK0777,PO0777,INFO: Risk assessment for PO PO0777 is MEDIUM. Recommendation: Monitor Supplier.,2025-08-23 05:00,Read
+NTF0591,RSK0778,PO0778,NOTICE: PO PO0778 has moderate risk (31.55%). Keep monitoring.,2025-08-24 05:00,Read
+NTF0592,RSK0779,PO0779,NOTICE: PO PO0779 has moderate risk (42.45%). Keep monitoring.,2025-08-21 08:00,Read
+NTF0593,RSK0782,PO0782,INFO: Risk assessment for PO PO0782 is MEDIUM. Recommendation: Monitor Supplier.,2024-02-07 03:00,Unread
+NTF0594,RSK0783,PO0783,INFO: Risk assessment for PO PO0783 is MEDIUM. Recommendation: Monitor Supplier.,2024-02-07 00:00,Read
+NTF0595,RSK0784,PO0784,NOTICE: PO PO0784 has moderate risk (39.1%). Keep monitoring.,2024-02-06 07:00,Read
+NTF0596,RSK0785,PO0785,INFO: Risk assessment for PO PO0785 is MEDIUM. Recommendation: Monitor Supplier.,2024-02-06 09:00,Read
+NTF0597,RSK0786,PO0786,WARNING: Supply chain risk elevated for PO PO0786. Recommendation: Monitor Supplier.,2025-03-31 09:00,Unread
+NTF0598,RSK0787,PO0787,ALERT: PO PO0787 from supplier Bharat Metals flagged HIGH risk. Monitor closely.,2025-03-31 09:00,Read
+NTF0599,RSK0788,PO0788,WARNING: Supply chain risk elevated for PO PO0788. Recommendation: Expedite Procurement.,2025-04-03 11:00,Read
+NTF0600,RSK0789,PO0789,ALERT: PO PO0789 from supplier Delta Electricals flagged HIGH risk. Monitor closely.,2025-03-31 05:00,Read
+NTF0601,RSK0790,PO0790,NOTICE: PO PO0790 has moderate risk (31.7%). Keep monitoring.,2025-03-01 06:00,Unread
+NTF0602,RSK0792,PO0792,INFO: Risk assessment for PO PO0792 is MEDIUM. Recommendation: Monitor Supplier.,2025-03-04 05:00,Read
+NTF0603,RSK0794,PO0794,HIGH RISK: PO PO0794 risk score 51.7%. Review procurement strategy.,2025-12-28 05:00,Read
+NTF0604,RSK0795,PO0795,HIGH RISK: PO PO0795 risk score 56.1%. Review procurement strategy.,2025-12-28 07:00,Read
+NTF0605,RSK0797,PO0797,NOTICE: PO PO0797 has moderate risk (48.85%). Keep monitoring.,2025-12-25 07:00,Unread
+NTF0606,RSK0798,PO0798,INFO: Risk assessment for PO PO0798 is MEDIUM. Recommendation: Monitor Supplier.,2025-11-13 11:00,Unread
+NTF0607,RSK0799,PO0799,INFO: Risk assessment for PO PO0799 is MEDIUM. Recommendation: Monitor Supplier.,2025-11-14 03:00,Read
+NTF0608,RSK0800,PO0800,INFO: Risk assessment for PO PO0800 is MEDIUM. Recommendation: Monitor Supplier.,2025-11-12 09:00,Read
+NTF0609,RSK0801,PO0801,WARNING: Supply chain risk elevated for PO PO0801. Recommendation: Expedite Procurement.,2025-11-16 10:00,Unread
+NTF0610,RSK0802,PO0802,INFO: Risk assessment for PO PO0802 is MEDIUM. Recommendation: Monitor Supplier.,2025-11-13 00:00,Read
+NTF0611,RSK0804,PO0804,NOTICE: PO PO0804 has moderate risk (33.95%). Keep monitoring.,2025-04-19 06:00,Unread
+NTF0612,RSK0805,PO0805,INFO: Risk assessment for PO PO0805 is MEDIUM. Recommendation: Monitor Supplier.,2025-04-16 09:00,Unread
+NTF0613,RSK0806,PO0806,ALERT: PO PO0806 from supplier Bharat Metals flagged HIGH risk. Monitor closely.,2025-04-23 00:00,Read
+NTF0614,RSK0807,PO0807,NOTICE: PO PO0807 has moderate risk (35.8%). Keep monitoring.,2025-04-20 04:00,Read
+NTF0615,RSK0810,PO0810,NOTICE: PO PO0810 has moderate risk (49.55%). Keep monitoring.,2025-09-19 02:00,Read
+NTF0616,RSK0813,PO0813,HIGH RISK: PO PO0813 risk score 57.05%. Review procurement strategy.,2025-09-18 01:00,Read
+NTF0617,RSK0814,PO0814,HIGH RISK: PO PO0814 risk score 51.1%. Review procurement strategy.,2024-11-03 12:00,Read
+NTF0618,RSK0815,PO0815,INFO: Risk assessment for PO PO0815 is MEDIUM. Recommendation: Monitor Supplier.,2024-11-02 06:00,Read
+NTF0619,RSK0816,PO0816,INFO: Risk assessment for PO PO0816 is MEDIUM. Recommendation: Monitor Supplier.,2024-11-03 00:00,Read
+NTF0620,RSK0819,PO0819,NOTICE: PO PO0819 has moderate risk (38.7%). Keep monitoring.,2025-12-13 02:00,Read
+NTF0621,RSK0820,PO0820,WARNING: Supply chain risk elevated for PO PO0820. Recommendation: Expedite Procurement.,2025-12-10 01:00,Read
+NTF0622,RSK0821,PO0821,HIGH RISK: PO PO0821 risk score 55.25%. Review procurement strategy.,2025-12-11 03:00,Unread
+NTF0623,RSK0822,PO0822,NOTICE: PO PO0822 has moderate risk (37.1%). Keep monitoring.,2025-08-01 11:00,Read
+NTF0624,RSK0823,PO0823,NOTICE: PO PO0823 has moderate risk (31.65%). Keep monitoring.,2025-07-30 10:00,Read
+NTF0625,RSK0825,PO0825,NOTICE: PO PO0825 has moderate risk (44.0%). Keep monitoring.,2025-07-29 07:00,Read
+NTF0626,RSK0826,PO0826,INFO: Risk assessment for PO PO0826 is MEDIUM. Recommendation: Monitor Supplier.,2025-07-30 01:00,Unread
+NTF0627,RSK0827,PO0827,ALERT: PO PO0827 from supplier Precision Components flagged HIGH risk. Monitor closely.,2025-07-30 10:00,Unread
+NTF0628,RSK0828,PO0828,NOTICE: PO PO0828 has moderate risk (44.5%). Keep monitoring.,2025-08-16 07:00,Unread
+NTF0629,RSK0829,PO0829,INFO: Risk assessment for PO PO0829 is MEDIUM. Recommendation: Monitor Supplier.,2025-08-17 11:00,Read
+NTF0630,RSK0830,PO0830,HIGH RISK: PO PO0830 risk score 52.75%. Review procurement strategy.,2025-08-15 06:00,Read
+NTF0631,RSK0831,PO0831,INFO: Risk assessment for PO PO0831 is MEDIUM. Recommendation: Monitor Supplier.,2025-08-11 12:00,Read
+NTF0632,RSK0832,PO0832,WARNING: Supply chain risk elevated for PO PO0832. Recommendation: Monitor Supplier.,2026-04-21 12:00,Read
+NTF0633,RSK0834,PO0834,WARNING: Supply chain risk elevated for PO PO0834. Recommendation: Expedite Procurement.,2026-04-23 10:00,Unread
+NTF0634,RSK0835,PO0835,INFO: Risk assessment for PO PO0835 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-26 08:00,Read
+NTF0635,RSK0837,PO0837,INFO: Risk assessment for PO PO0837 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-24 07:00,Read
+NTF0636,RSK0840,PO0840,HIGH RISK: PO PO0840 risk score 64.45%. Review procurement strategy.,2025-11-08 09:00,Read
+NTF0637,RSK0841,PO0841,NOTICE: PO PO0841 has moderate risk (33.0%). Keep monitoring.,2025-11-08 05:00,Read
+NTF0638,RSK0843,PO0843,INFO: Risk assessment for PO PO0843 is MEDIUM. Recommendation: Monitor Supplier.,2025-11-08 08:00,Read
+NTF0639,RSK0845,PO0845,INFO: Risk assessment for PO PO0845 is MEDIUM. Recommendation: Monitor Supplier.,2026-04-28 01:00,Read
+NTF0640,RSK0846,PO0846,HIGH RISK: PO PO0846 risk score 61.5%. Review procurement strategy.,2026-04-29 07:00,Read
+NTF0641,RSK0849,PO0849,NOTICE: PO PO0849 has moderate risk (37.5%). Keep monitoring.,2026-05-04 03:00,Read
+NTF0642,RSK0850,PO0850,WARNING: Supply chain risk elevated for PO PO0850. Recommendation: Monitor Supplier.,2026-05-05 01:00,Read
+NTF0643,RSK0851,PO0851,INFO: Risk assessment for PO PO0851 is MEDIUM. Recommendation: Monitor Supplier.,2025-09-27 10:00,Read
+NTF0644,RSK0853,PO0853,INFO: Risk assessment for PO PO0853 is MEDIUM. Recommendation: Monitor Supplier.,2025-09-26 02:00,Read
+NTF0645,RSK0854,PO0854,INFO: Risk assessment for PO PO0854 is MEDIUM. Recommendation: Monitor Supplier.,2025-09-26 06:00,Unread
+NTF0646,RSK0856,PO0856,HIGH RISK: PO PO0856 risk score 53.3%. Review procurement strategy.,2025-11-23 04:00,Unread
+NTF0647,RSK0857,PO0857,NOTICE: PO PO0857 has moderate risk (34.65%). Keep monitoring.,2025-11-21 02:00,Unread
+NTF0648,RSK0860,PO0860,NOTICE: PO PO0860 has moderate risk (36.75%). Keep monitoring.,2025-03-05 07:00,Read
+NTF0649,RSK0861,PO0861,INFO: Risk assessment for PO PO0861 is MEDIUM. Recommendation: Monitor Supplier.,2025-03-01 10:00,Read
+NTF0650,RSK0862,PO0862,ALERT: PO PO0862 from supplier Delta Electricals flagged HIGH risk. Monitor closely.,2025-03-04 06:00,Read
+NTF0651,RSK0863,PO0863,NOTICE: PO PO0863 has moderate risk (40.75%). Keep monitoring.,2025-03-01 05:00,Read
+NTF0652,RSK0864,PO0864,ALERT: PO PO0864 from supplier ABC Electronics flagged HIGH risk. Monitor closely.,2024-01-07 08:00,Unread
+NTF0653,RSK0865,PO0865,ALERT: PO PO0865 from supplier OmniPlast flagged HIGH risk. Monitor closely.,2024-01-10 07:00,Read
+NTF0654,RSK0867,PO0867,WARNING: Supply chain risk elevated for PO PO0867. Recommendation: Expedite Procurement.,2024-01-12 10:00,Unread
+NTF0655,RSK0868,PO0868,WARNING: Supply chain risk elevated for PO PO0868. Recommendation: Monitor Supplier.,2025-05-09 12:00,Read
+NTF0656,RSK0869,PO0869,INFO: Risk assessment for PO PO0869 is MEDIUM. Recommendation: Monitor Supplier.,2025-05-08 06:00,Read
+NTF0657,RSK0871,PO0871,NOTICE: PO PO0871 has moderate risk (37.2%). Keep monitoring.,2025-10-31 09:00,Unread
+NTF0658,RSK0872,PO0872,INFO: Risk assessment for PO PO0872 is MEDIUM. Recommendation: Monitor Supplier.,2025-10-25 12:00,Unread
+NTF0659,RSK0873,PO0873,INFO: Risk assessment for PO PO0873 is MEDIUM. Recommendation: Monitor Supplier.,2025-10-28 08:00,Read
+NTF0660,RSK0874,PO0874,NOTICE: PO PO0874 has moderate risk (44.5%). Keep monitoring.,2024-08-30 12:00,Read
+NTF0661,RSK0877,PO0877,INFO: Risk assessment for PO PO0877 is MEDIUM. Recommendation: Monitor Supplier.,2024-09-01 08:00,Unread
+NTF0662,RSK0878,PO0878,NOTICE: PO PO0878 has moderate risk (44.95%). Keep monitoring.,2024-08-29 02:00,Read
+NTF0663,RSK0879,PO0879,INFO: Risk assessment for PO PO0879 is MEDIUM. Recommendation: Monitor Supplier.,2024-08-30 11:00,Read
+NTF0664,RSK0880,PO0880,HIGH RISK: PO PO0880 risk score 59.55%. Review procurement strategy.,2024-08-29 08:00,Unread
+NTF0665,RSK0881,PO0881,INFO: Risk assessment for PO PO0881 is MEDIUM. Recommendation: Monitor Supplier.,2024-08-29 00:00,Unread
+NTF0666,RSK0882,PO0882,INFO: Risk assessment for PO PO0882 is MEDIUM. Recommendation: Monitor Supplier.,2025-03-09 00:00,Read
+NTF0667,RSK0883,PO0883,INFO: Risk assessment for PO PO0883 is MEDIUM. Recommendation: Monitor Supplier.,2025-03-09 07:00,Read
+NTF0668,RSK0885,PO0885,NOTICE: PO PO0885 has moderate risk (40.9%). Keep monitoring.,2025-03-07 09:00,Read
+NTF0669,RSK0886,PO0886,INFO: Risk assessment for PO PO0886 is MEDIUM. Recommendation: Monitor Supplier.,2025-03-07 06:00,Read
+NTF0670,RSK0887,PO0887,ALERT: PO PO0887 from supplier Global Plastics flagged HIGH risk. Monitor closely.,2025-03-10 04:00,Read
+NTF0671,RSK0888,PO0888,ALERT: PO PO0888 from supplier Sigma Electronics flagged HIGH risk. Monitor closely.,2026-03-20 04:00,Read
+NTF0672,RSK0889,PO0889,INFO: Risk assessment for PO PO0889 is MEDIUM. Recommendation: Monitor Supplier.,2026-03-21 05:00,Unread
+NTF0673,RSK0890,PO0890,NOTICE: PO PO0890 has moderate risk (48.85%). Keep monitoring.,2026-03-21 07:00,Read
+NTF0674,RSK0891,PO0891,INFO: Risk assessment for PO PO0891 is MEDIUM. Recommendation: Monitor Supplier.,2024-01-17 10:00,Read
+NTF0675,RSK0892,PO0892,NOTICE: PO PO0892 has moderate risk (45.35%). Keep monitoring.,2024-01-14 05:00,Read
+NTF0676,RSK0893,PO0893,INFO: Risk assessment for PO PO0893 is MEDIUM. Recommendation: Monitor Supplier.,2024-01-14 03:00,Read
+NTF0677,RSK0896,PO0896,NOTICE: PO PO0896 has moderate risk (41.9%). Keep monitoring.,2024-10-23 08:00,Read
+NTF0678,RSK0897,PO0897,NOTICE: PO PO0897 has moderate risk (44.15%). Keep monitoring.,2024-10-22 11:00,Read
+NTF0679,RSK0898,PO0898,INFO: Risk assessment for PO PO0898 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-22 06:00,Read
+NTF0680,RSK0899,PO0899,INFO: Risk assessment for PO PO0899 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-24 07:00,Read
+NTF0681,RSK0900,PO0900,INFO: Risk assessment for PO PO0900 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-22 00:00,Read
+NTF0682,RSK0901,PO0901,INFO: Risk assessment for PO PO0901 is MEDIUM. Recommendation: Monitor Supplier.,2024-10-23 05:00,Read
+NTF0683,RSK0902,PO0902,HIGH RISK: PO PO0902 risk score 57.25%. Review procurement strategy.,2026-05-26 09:00,Read
+NTF0684,RSK0903,PO0903,ALERT: PO PO0903 from supplier OmniPlast flagged HIGH risk. Monitor closely.,2026-05-26 12:00,Unread
+NTF0685,RSK0904,PO0904,INFO: Risk assessment for PO PO0904 is MEDIUM. Recommendation: Monitor Supplier.,2026-05-29 08:00,Read
+NTF0686,RSK0907,PO0907,HIGH RISK: PO PO0907 risk score 54.3%. Review procurement strategy.,2024-12-08 05:00,Read
+NTF0687,RSK0908,PO0908,INFO: Risk assessment for PO PO0908 is MEDIUM. Recommendation: Monitor Supplier.,2024-12-10 06:00,Read
+NTF0688,RSK0909,PO0909,HIGH RISK: PO PO0909 risk score 51.35%. Review procurement strategy.,2024-12-11 11:00,Read
+NTF0689,RSK0910,PO0910,NOTICE: PO PO0910 has moderate risk (38.35%). Keep monitoring.,2026-01-09 06:00,Read
+NTF0690,RSK0911,PO0911,HIGH RISK: PO PO0911 risk score 53.15%. Review procurement strategy.,2026-01-08 09:00,Read
+NTF0691,RSK0914,PO0914,WARNING: Supply chain risk elevated for PO PO0914. Recommendation: Monitor Supplier.,2026-01-10 09:00,Read
+NTF0692,RSK0915,PO0915,NOTICE: PO PO0915 has moderate risk (41.35%). Keep monitoring.,2025-08-11 05:00,Unread
+NTF0693,RSK0916,PO0916,NOTICE: PO PO0916 has moderate risk (42.2%). Keep monitoring.,2025-08-09 12:00,Unread
+NTF0694,RSK0917,PO0917,INFO: Risk assessment for PO PO0917 is MEDIUM. Recommendation: Monitor Supplier.,2025-08-09 11:00,Read
+NTF0695,RSK0919,PO0919,INFO: Risk assessment for PO PO0919 is MEDIUM. Recommendation: Monitor Supplier.,2026-05-29 08:00,Read
+NTF0696,RSK0920,PO0920,NOTICE: PO PO0920 has moderate risk (48.4%). Keep monitoring.,2026-05-30 09:00,Unread
+NTF0697,RSK0921,PO0921,NOTICE: PO PO0921 has moderate risk (48.05%). Keep monitoring.,2026-05-29 10:00,Unread
+NTF0698,RSK0923,PO0923,INFO: Risk assessment for PO PO0923 is MEDIUM. Recommendation: Monitor Supplier.,2026-05-30 00:00,Unread
+NTF0699,RSK0924,PO0924,NOTICE: PO PO0924 has moderate risk (42.4%). Keep monitoring.,2026-05-29 00:00,Unread
+NTF0700,RSK0925,PO0925,ALERT: PO PO0925 from supplier OmniPlast flagged HIGH risk. Monitor closely.,2024-03-30 02:00,Read
+NTF0701,RSK0926,PO0926,INFO: Risk assessment for PO PO0926 is MEDIUM. Recommendation: Monitor Supplier.,2024-03-30 07:00,Read
+NTF0702,RSK0928,PO0928,NOTICE: PO PO0928 has moderate risk (36.1%). Keep monitoring.,2024-04-03 03:00,Read
+NTF0703,RSK0929,PO0929,NOTICE: PO PO0929 has moderate risk (36.05%). Keep monitoring.,2024-04-04 11:00,Read
+NTF0704,RSK0932,PO0932,NOTICE: PO PO0932 has moderate risk (42.55%). Keep monitoring.,2025-05-08 01:00,Read
+NTF0705,RSK0935,PO0935,ALERT: PO PO0935 from supplier Precision Components flagged HIGH risk. Monitor closely.,2024-09-01 11:00,Unread
+NTF0706,RSK0936,PO0936,ALERT: PO PO0936 from supplier IndoSteel Works flagged HIGH risk. Monitor closely.,2024-09-04 06:00,Read
+NTF0707,RSK0937,PO0937,INFO: Risk assessment for PO PO0937 is MEDIUM. Recommendation: Monitor Supplier.,2024-11-10 07:00,Read
+NTF0708,RSK0938,PO0938,INFO: Risk assessment for PO PO0938 is MEDIUM. Recommendation: Monitor Supplier.,2024-11-09 05:00,Read
+NTF0709,RSK0939,PO0939,INFO: Risk assessment for PO PO0939 is MEDIUM. Recommendation: Monitor Supplier.,2024-11-08 07:00,Read
+NTF0710,RSK0940,PO0940,INFO: Risk assessment for PO PO0940 is MEDIUM. Recommendation: Monitor Supplier.,2024-11-07 11:00,Unread
+NTF0711,RSK0941,PO0941,NOTICE: PO PO0941 has moderate risk (42.3%). Keep monitoring.,2024-11-10 08:00,Read
+NTF0712,RSK0945,PO0945,INFO: Risk assessment for PO PO0945 is MEDIUM. Recommendation: Monitor Supplier.,2025-12-16 04:00,Unread
+NTF0713,RSK0946,PO0946,NOTICE: PO PO0946 has moderate risk (49.1%). Keep monitoring.,2025-12-15 10:00,Read
+NTF0714,RSK0948,PO0948,INFO: Risk assessment for PO PO0948 is MEDIUM. Recommendation: Monitor Supplier.,2025-12-15 08:00,Read
+NTF0715,RSK0949,PO0949,NOTICE: PO PO0949 has moderate risk (38.65%). Keep monitoring.,2025-12-14 03:00,Read
+NTF0716,RSK0950,PO0950,INFO: Risk assessment for PO PO0950 is MEDIUM. Recommendation: Monitor Supplier.,2024-06-19 04:00,Read
+NTF0717,RSK0951,PO0951,INFO: Risk assessment for PO PO0951 is MEDIUM. Recommendation: Monitor Supplier.,2024-06-16 10:00,Unread
+NTF0718,RSK0952,PO0952,HIGH RISK: PO PO0952 risk score 60.6%. Review procurement strategy.,2024-06-14 02:00,Read
+NTF0719,RSK0953,PO0953,ALERT: PO PO0953 from supplier Bharat Metals flagged HIGH risk. Monitor closely.,2024-06-16 05:00,Unread
+NTF0720,RSK0954,PO0954,INFO: Risk assessment for PO PO0954 is MEDIUM. Recommendation: Monitor Supplier.,2024-06-17 12:00,Read
+NTF0721,RSK0955,PO0955,INFO: Risk assessment for PO PO0955 is MEDIUM. Recommendation: Monitor Supplier.,2024-06-15 08:00,Unread
+NTF0722,RSK0956,PO0956,NOTICE: PO PO0956 has moderate risk (43.05%). Keep monitoring.,2025-10-21 06:00,Read
+NTF0723,RSK0958,PO0958,INFO: Risk assessment for PO PO0958 is MEDIUM. Recommendation: Monitor Supplier.,2025-10-20 09:00,Read
+NTF0724,RSK0959,PO0959,HIGH RISK: PO PO0959 risk score 55.7%. Review procurement strategy.,2025-10-20 06:00,Read
+NTF0725,RSK0961,PO0961,NOTICE: PO PO0961 has moderate risk (35.8%). Keep monitoring.,2025-05-08 01:00,Read
+NTF0726,RSK0963,PO0963,NOTICE: PO PO0963 has moderate risk (47.8%). Keep monitoring.,2025-05-12 02:00,Unread
+NTF0727,RSK0964,PO0964,ALERT: PO PO0964 from supplier Bharat Metals flagged HIGH risk. Monitor closely.,2025-04-28 06:00,Read
+NTF0728,RSK0965,PO0965,NOTICE: PO PO0965 has moderate risk (32.9%). Keep monitoring.,2025-05-01 06:00,Read
+NTF0729,RSK0966,PO0966,WARNING: Supply chain risk elevated for PO PO0966. Recommendation: Monitor Supplier.,2025-05-02 12:00,Read
+NTF0730,RSK0967,PO0967,NOTICE: PO PO0967 has moderate risk (40.65%). Keep monitoring.,2025-05-02 10:00,Read
+NTF0731,RSK0968,PO0968,ALERT: PO PO0968 from supplier SunPower Electric flagged HIGH risk. Monitor closely.,2025-05-03 08:00,Unread
+NTF0732,RSK0970,PO0970,HIGH RISK: PO PO0970 risk score 50.45%. Review procurement strategy.,2025-04-30 06:00,Unread

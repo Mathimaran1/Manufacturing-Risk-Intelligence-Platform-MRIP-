@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+psycopg2-binary
+pymongo<4.8
+python-dotenv
+PyJWT
+bcrypt
+python-multipart
+python-dateutil
+sqlalchemy
+beanie
+asyncpg
+neo4j==5.28.1
+certifi==2026.5.20
+duckdb==1.5.5
+xgboost==3.3.0

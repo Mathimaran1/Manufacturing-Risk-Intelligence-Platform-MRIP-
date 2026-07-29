@@ -1,0 +1,42 @@
+# ── Python ────────────────────────────────────────────────────────
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+# Trained ML models exceed GitHub's 100MB per-file limit — distributed separately
+*.joblib
+
+# ── Environment ───────────────────────────────────────────────────
+.env
+.env.local
+.env.production
+
+# ── Node / React ──────────────────────────────────────────────────
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# ── IDE ───────────────────────────────────────────────────────────
+.vscode/
+.idea/
+.kiro/
+*.swp
+*.swo
+*~
+
+# ── OS ────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Docker ────────────────────────────────────────────────────────
+*.log
+docker-compose.override.yml
+
+# ── Database ──────────────────────────────────────────────────────
+*.db
+*.sqlite3

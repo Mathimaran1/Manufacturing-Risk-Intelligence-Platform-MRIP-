@@ -1,0 +1,201 @@
+SalesOrderID,CustomerName,CustomerEmail,ProductID,ProductName,OrderQuantity,OrderDate,RequiredDeliveryDate,Status
+SO0001,Manoj Tiwari,manoj.tiwari@email.com,PRD0028,Modem,493,2024-11-16,2025-01-04,Completed
+SO0002,Vikram Reddy,vikram.reddy@email.com,PRD0010,Power Strip,430,2025-12-04,2026-01-10,Completed
+SO0003,Arjun Nair,arjun.nair@email.com,PRD0006,Electric Switch,420,2024-04-05,2024-05-09,Completed
+SO0004,SkyNet Services,skynet.services@email.com,PRD0009,Voltage Stabilizer,348,2025-07-23,2025-08-02,In Production
+SO0005,Vivek Srinivasan,vivek.srinivasan@email.com,PRD0008,Circuit Breaker,449,2025-02-24,2025-03-25,In Production
+SO0006,Renu Bhatia,renu.bhatia@email.com,PRD0004,Exhaust Fan,58,2024-10-21,2024-12-05,Completed
+SO0007,Neha Agarwal,neha.agarwal@email.com,PRD0037,Air Conditioner,119,2025-06-03,2025-06-23,In Production
+SO0008,Pallavi Jain,pallavi.jain@email.com,PRD0007,Electric Socket,395,2024-12-24,2025-02-04,Completed
+SO0009,Tanvi Kulkarni,tanvi.kulkarni@email.com,PRD0018,Graphics Card,316,2025-08-10,2025-08-31,Completed
+SO0010,Divya Saxena,divya.saxena@email.com,PRD0018,Graphics Card,476,2024-01-30,2024-02-17,Completed
+SO0011,Lakshmi Iyer,lakshmi.iyer@email.com,PRD0022,Network Switch,294,2024-12-25,2025-01-01,Completed
+SO0012,Usha Subramaniam,usha.subramaniam@email.com,PRD0026,Patch Panel,51,2024-03-12,2024-03-28,Completed
+SO0013,Sachin Pillai,sachin.pillai@email.com,PRD0034,Induction Cooktop,179,2024-08-08,2024-09-08,In Production
+SO0014,Sanjay Kapoor,sanjay.kapoor@email.com,PRD0011,LED Monitor,402,2025-01-13,2025-02-08,Completed
+SO0015,Meera Patel,meera.patel@email.com,PRD0037,Air Conditioner,85,2025-09-02,2025-09-14,In Production
+SO0016,Shalini Gupta,shalini.gupta@email.com,PRD0040,Vacuum Cleaner,231,2024-02-20,2024-04-10,Completed
+SO0017,Nikhil Pandey,nikhil.pandey@email.com,PRD0028,Modem,144,2025-05-12,2025-06-26,In Production
+SO0018,Kavita Menon,kavita.menon@email.com,PRD0014,Wireless Mouse,225,2026-02-12,2026-03-23,Approved
+SO0019,Rekha Narayan,rekha.narayan@email.com,PRD0008,Circuit Breaker,274,2024-10-17,2024-12-06,In Production
+SO0020,Anjali Mishra,anjali.mishra@email.com,PRD0020,Power Supply Unit,8,2024-02-16,2024-03-08,Completed
+SO0021,Nithya Ranganathan,nithya.ranganathan@email.com,PRD0014,Wireless Mouse,396,2024-11-04,2024-11-24,Completed
+SO0022,Kavita Menon,kavita.menon@email.com,PRD0017,RAM Module,259,2024-10-23,2024-11-19,Completed
+SO0023,Rohan Malhotra,rohan.malhotra@email.com,PRD0028,Modem,261,2024-06-28,2024-07-13,Completed
+SO0024,Harish Hegde,harish.hegde@email.com,PRD0036,Water Purifier,208,2026-05-03,2026-06-21,In Production
+SO0025,Shreya Das,shreya.das@email.com,PRD0003,Ceiling Fan,446,2025-03-22,2025-03-30,Completed
+SO0026,UrbanTech Labs,urbantech.labs@email.com,PRD0021,Wi-Fi Router,368,2025-08-12,2025-09-15,Approved
+SO0027,Anjali Mishra,anjali.mishra@email.com,PRD0027,Network Rack,499,2024-10-23,2024-11-06,Completed
+SO0028,PrimeTech Solutions,primetech.solutions@email.com,PRD0021,Wi-Fi Router,430,2024-06-24,2024-08-21,In Production
+SO0029,Arjun Nair,arjun.nair@email.com,PRD0024,Access Point,228,2024-03-31,2024-05-04,Completed
+SO0030,Shalini Gupta,shalini.gupta@email.com,PRD0038,Refrigerator,450,2025-02-14,2025-03-26,In Production
+SO0031,Karthik Rajan,karthik.rajan@email.com,PRD0020,Power Supply Unit,403,2026-02-02,2026-03-02,Approved
+SO0032,Arun Mehta,arun.mehta@email.com,PRD0011,LED Monitor,276,2024-03-19,2024-04-27,Completed
+SO0033,Harish Hegde,harish.hegde@email.com,PRD0033,Rice Cooker,377,2024-07-17,2024-09-11,Completed
+SO0034,Neha Agarwal,neha.agarwal@email.com,PRD0010,Power Strip,106,2024-08-29,2024-09-11,Completed
+SO0035,Prasad Kulkarni,prasad.kulkarni@email.com,PRD0012,Desktop Computer,95,2025-09-08,2025-09-24,Completed
+SO0036,UrbanTech Labs,urbantech.labs@email.com,PRD0032,Mixer Grinder,353,2025-04-20,2025-06-14,In Production
+SO0037,PrimeTech Solutions,primetech.solutions@email.com,PRD0037,Air Conditioner,447,2025-10-20,2025-12-06,In Production
+SO0038,Vikram Reddy,vikram.reddy@email.com,PRD0021,Wi-Fi Router,231,2024-06-03,2024-07-08,In Production
+SO0039,SkyNet Services,skynet.services@email.com,PRD0020,Power Supply Unit,185,2026-03-26,2026-04-19,In Production
+SO0040,Shreya Das,shreya.das@email.com,PRD0033,Rice Cooker,24,2024-03-16,2024-04-11,In Production
+SO0041,Amit Chaudhary,amit.chaudhary@email.com,PRD0004,Exhaust Fan,335,2025-01-12,2025-03-13,Completed
+SO0042,SmartBuild Corp,smartbuild.corp@email.com,PRD0006,Electric Switch,241,2025-09-21,2025-11-05,Approved
+SO0043,Usha Subramaniam,usha.subramaniam@email.com,PRD0038,Refrigerator,235,2025-07-21,2025-09-16,Completed
+SO0044,Ganesh Rao,ganesh.rao@email.com,PRD0037,Air Conditioner,261,2025-10-29,2025-11-17,Approved
+SO0045,Arjun Nair,arjun.nair@email.com,PRD0010,Power Strip,370,2024-03-04,2024-04-08,Completed
+SO0046,Lakshmi Iyer,lakshmi.iyer@email.com,PRD0006,Electric Switch,131,2025-05-31,2025-07-18,Completed
+SO0047,GreenLeaf Enterprises,greenleaf.enterprises@email.com,PRD0029,Firewall Appliance,191,2025-03-25,2025-05-04,Completed
+SO0048,Sachin Pillai,sachin.pillai@email.com,PRD0024,Access Point,352,2024-10-16,2024-11-16,Completed
+SO0049,Arun Mehta,arun.mehta@email.com,PRD0039,Washing Machine,38,2024-02-23,2024-04-20,Completed
+SO0050,Rekha Narayan,rekha.narayan@email.com,PRD0022,Network Switch,150,2024-04-06,2024-05-18,In Production
+SO0051,NovaBuild Industries,novabuild.industries@email.com,PRD0017,RAM Module,175,2026-01-11,2026-03-01,Approved
+SO0052,Neha Agarwal,neha.agarwal@email.com,PRD0006,Electric Switch,163,2025-08-19,2025-10-07,In Production
+SO0053,Megha Bhatt,megha.bhatt@email.com,PRD0026,Patch Panel,163,2024-05-12,2024-06-26,Completed
+SO0054,Sunita Yadav,sunita.yadav@email.com,PRD0036,Water Purifier,348,2025-01-20,2025-03-09,Completed
+SO0055,Vivek Srinivasan,vivek.srinivasan@email.com,PRD0034,Induction Cooktop,265,2024-04-05,2024-05-23,In Production
+SO0056,Renu Bhatia,renu.bhatia@email.com,PRD0024,Access Point,491,2024-01-19,2024-02-18,Completed
+SO0057,DigiMart India,digimart.india@email.com,PRD0014,Wireless Mouse,120,2024-12-15,2025-02-09,Completed
+SO0058,Amit Chaudhary,amit.chaudhary@email.com,PRD0009,Voltage Stabilizer,264,2024-06-07,2024-06-18,Completed
+SO0059,GreenLeaf Enterprises,greenleaf.enterprises@email.com,PRD0035,Microwave Oven,343,2026-05-05,2026-06-28,In Production
+SO0060,PrimeTech Solutions,primetech.solutions@email.com,PRD0022,Network Switch,310,2026-06-16,2026-08-11,Pending
+SO0061,Lakshmi Iyer,lakshmi.iyer@email.com,PRD0025,Network Cable,374,2024-06-06,2024-06-23,Completed
+SO0062,Pallavi Jain,pallavi.jain@email.com,PRD0029,Firewall Appliance,232,2024-02-14,2024-03-18,Completed
+SO0063,Usha Subramaniam,usha.subramaniam@email.com,PRD0040,Vacuum Cleaner,124,2024-10-18,2024-12-12,In Production
+SO0064,TechZone Solutions,techzone.solutions@email.com,PRD0035,Microwave Oven,193,2024-09-01,2024-09-27,Completed
+SO0065,Nithya Ranganathan,nithya.ranganathan@email.com,PRD0037,Air Conditioner,403,2025-03-27,2025-05-02,Completed
+SO0066,Sachin Pillai,sachin.pillai@email.com,PRD0025,Network Cable,423,2025-05-29,2025-07-08,Completed
+SO0067,Deepak Joshi,deepak.joshi@email.com,PRD0013,Laptop Battery,31,2026-03-31,2026-05-15,Approved
+SO0068,InfoCore Pvt Ltd,infocore.pvt.ltd@email.com,PRD0031,Electric Kettle,369,2026-06-14,2026-07-14,Pending
+SO0069,Amit Chaudhary,amit.chaudhary@email.com,PRD0034,Induction Cooktop,395,2026-05-21,2026-06-04,Pending
+SO0070,SmartBuild Corp,smartbuild.corp@email.com,PRD0011,LED Monitor,430,2024-10-06,2024-11-10,Completed
+SO0071,Nikhil Pandey,nikhil.pandey@email.com,PRD0028,Modem,481,2024-04-03,2024-04-24,Completed
+SO0072,Anjali Mishra,anjali.mishra@email.com,PRD0002,Tube Light,125,2025-02-28,2025-03-10,Completed
+SO0073,Karthik Rajan,karthik.rajan@email.com,PRD0025,Network Cable,168,2024-03-24,2024-04-23,Completed
+SO0074,Sneha Chatterjee,sneha.chatterjee@email.com,PRD0007,Electric Socket,410,2026-05-09,2026-06-30,Approved
+SO0075,Amit Chaudhary,amit.chaudhary@email.com,PRD0010,Power Strip,361,2024-05-20,2024-05-29,In Production
+SO0076,TechZone Solutions,techzone.solutions@email.com,PRD0009,Voltage Stabilizer,320,2026-02-16,2026-04-09,Pending
+SO0077,Manoj Tiwari,manoj.tiwari@email.com,PRD0001,LED Bulb,432,2024-03-22,2024-03-30,Completed
+SO0078,NovaBuild Industries,novabuild.industries@email.com,PRD0010,Power Strip,61,2025-07-15,2025-09-06,Approved
+SO0079,Kavita Menon,kavita.menon@email.com,PRD0019,CPU Cooler,127,2024-08-31,2024-09-26,Completed
+SO0080,PrimeTech Solutions,primetech.solutions@email.com,PRD0027,Network Rack,37,2025-10-16,2025-12-12,Approved
+SO0081,NovaBuild Industries,novabuild.industries@email.com,PRD0008,Circuit Breaker,328,2026-05-06,2026-06-13,In Production
+SO0082,Megha Bhatt,megha.bhatt@email.com,PRD0033,Rice Cooker,154,2025-08-11,2025-09-02,In Production
+SO0083,Harish Hegde,harish.hegde@email.com,PRD0028,Modem,297,2024-01-02,2024-02-17,Completed
+SO0084,Vivek Srinivasan,vivek.srinivasan@email.com,PRD0027,Network Rack,273,2024-07-10,2024-08-28,Completed
+SO0085,BlueStar Systems,bluestar.systems@email.com,PRD0024,Access Point,204,2024-03-10,2024-04-19,Completed
+SO0086,Rohan Malhotra,rohan.malhotra@email.com,PRD0031,Electric Kettle,134,2024-02-14,2024-04-01,Completed
+SO0087,Vikram Reddy,vikram.reddy@email.com,PRD0002,Tube Light,128,2024-12-31,2025-02-26,Completed
+SO0088,Usha Subramaniam,usha.subramaniam@email.com,PRD0007,Electric Socket,73,2026-03-01,2026-04-14,Approved
+SO0089,Sunita Yadav,sunita.yadav@email.com,PRD0003,Ceiling Fan,430,2024-12-26,2025-02-05,Completed
+SO0090,Arun Mehta,arun.mehta@email.com,PRD0030,Network Adapter,420,2025-12-13,2026-01-19,In Production
+SO0091,Nithya Ranganathan,nithya.ranganathan@email.com,PRD0009,Voltage Stabilizer,23,2024-03-05,2024-04-26,In Production
+SO0092,Rahul Verma,rahul.verma@email.com,PRD0019,CPU Cooler,166,2024-07-25,2024-08-03,Completed
+SO0093,BlueStar Systems,bluestar.systems@email.com,PRD0020,Power Supply Unit,134,2025-06-11,2025-07-13,Approved
+SO0094,Rahul Verma,rahul.verma@email.com,PRD0003,Ceiling Fan,187,2026-02-10,2026-03-30,Approved
+SO0095,Sunita Yadav,sunita.yadav@email.com,PRD0004,Exhaust Fan,68,2026-06-05,2026-07-23,Approved
+SO0096,Usha Subramaniam,usha.subramaniam@email.com,PRD0024,Access Point,463,2025-03-23,2025-04-24,In Production
+SO0097,DigiMart India,digimart.india@email.com,PRD0025,Network Cable,193,2024-12-13,2024-12-31,In Production
+SO0098,Shalini Gupta,shalini.gupta@email.com,PRD0034,Induction Cooktop,45,2024-09-30,2024-11-27,In Production
+SO0099,Lakshmi Iyer,lakshmi.iyer@email.com,PRD0028,Modem,169,2025-09-08,2025-11-06,In Production
+SO0100,Vivek Srinivasan,vivek.srinivasan@email.com,PRD0007,Electric Socket,161,2024-03-22,2024-04-18,Completed
+SO0101,Tanvi Kulkarni,tanvi.kulkarni@email.com,PRD0029,Firewall Appliance,358,2025-09-09,2025-10-31,In Production
+SO0102,Anand Singh,anand.singh@email.com,PRD0029,Firewall Appliance,319,2024-12-25,2025-01-29,Completed
+SO0103,Meera Patel,meera.patel@email.com,PRD0028,Modem,348,2024-10-08,2024-11-24,Completed
+SO0104,Usha Subramaniam,usha.subramaniam@email.com,PRD0026,Patch Panel,492,2025-01-07,2025-02-15,Completed
+SO0105,Rekha Narayan,rekha.narayan@email.com,PRD0002,Tube Light,22,2024-05-26,2024-07-10,In Production
+SO0106,Nithya Ranganathan,nithya.ranganathan@email.com,PRD0009,Voltage Stabilizer,190,2024-03-09,2024-03-31,Completed
+SO0107,NovaBuild Industries,novabuild.industries@email.com,PRD0025,Network Cable,352,2025-08-03,2025-08-12,In Production
+SO0108,Nikhil Pandey,nikhil.pandey@email.com,PRD0029,Firewall Appliance,298,2025-01-14,2025-02-13,Completed
+SO0109,Anjali Mishra,anjali.mishra@email.com,PRD0009,Voltage Stabilizer,337,2025-06-26,2025-07-26,In Production
+SO0110,Priya Sharma,priya.sharma@email.com,PRD0018,Graphics Card,260,2024-09-12,2024-09-26,Completed
+SO0111,Kavita Menon,kavita.menon@email.com,PRD0034,Induction Cooktop,401,2025-01-31,2025-03-14,Completed
+SO0112,Pooja Deshmukh,pooja.deshmukh@email.com,PRD0017,RAM Module,360,2025-12-21,2026-01-25,In Production
+SO0113,Deepak Joshi,deepak.joshi@email.com,PRD0032,Mixer Grinder,236,2024-07-23,2024-08-06,Completed
+SO0114,Nikhil Pandey,nikhil.pandey@email.com,PRD0012,Desktop Computer,419,2026-07-09,2026-08-30,Pending
+SO0115,Megha Bhatt,megha.bhatt@email.com,PRD0021,Wi-Fi Router,286,2025-11-14,2025-12-13,Completed
+SO0116,Suresh Babu,suresh.babu@email.com,PRD0035,Microwave Oven,411,2024-10-24,2024-11-19,Completed
+SO0117,Kavita Menon,kavita.menon@email.com,PRD0024,Access Point,410,2025-06-04,2025-06-25,Completed
+SO0118,DigiMart India,digimart.india@email.com,PRD0009,Voltage Stabilizer,189,2024-08-30,2024-10-26,Completed
+SO0119,Shreya Das,shreya.das@email.com,PRD0036,Water Purifier,318,2025-08-09,2025-09-08,In Production
+SO0120,Anjali Mishra,anjali.mishra@email.com,PRD0006,Electric Switch,274,2024-03-08,2024-04-03,In Production
+SO0121,UrbanTech Labs,urbantech.labs@email.com,PRD0027,Network Rack,69,2026-02-26,2026-03-31,In Production
+SO0122,Nikhil Pandey,nikhil.pandey@email.com,PRD0021,Wi-Fi Router,353,2025-10-19,2025-10-30,Approved
+SO0123,Nithya Ranganathan,nithya.ranganathan@email.com,PRD0034,Induction Cooktop,398,2024-12-18,2025-01-02,Completed
+SO0124,Meera Patel,meera.patel@email.com,PRD0009,Voltage Stabilizer,270,2025-03-19,2025-04-27,Completed
+SO0125,Suresh Babu,suresh.babu@email.com,PRD0010,Power Strip,483,2024-11-07,2024-11-24,Completed
+SO0126,Amit Chaudhary,amit.chaudhary@email.com,PRD0015,Computer Keyboard,133,2024-12-20,2025-01-29,Completed
+SO0127,Divya Saxena,divya.saxena@email.com,PRD0013,Laptop Battery,325,2025-10-12,2025-11-23,In Production
+SO0128,Shalini Gupta,shalini.gupta@email.com,PRD0020,Power Supply Unit,308,2025-09-21,2025-11-01,In Production
+SO0129,Vivek Srinivasan,vivek.srinivasan@email.com,PRD0038,Refrigerator,436,2024-06-06,2024-06-23,Completed
+SO0130,Priya Sharma,priya.sharma@email.com,PRD0037,Air Conditioner,28,2024-02-12,2024-04-11,Completed
+SO0131,Pooja Deshmukh,pooja.deshmukh@email.com,PRD0037,Air Conditioner,321,2024-09-28,2024-11-15,In Production
+SO0132,BlueStar Systems,bluestar.systems@email.com,PRD0002,Tube Light,333,2025-05-24,2025-07-10,Completed
+SO0133,Rekha Narayan,rekha.narayan@email.com,PRD0020,Power Supply Unit,157,2025-05-09,2025-05-31,In Production
+SO0134,Meera Patel,meera.patel@email.com,PRD0030,Network Adapter,230,2024-03-15,2024-05-05,Completed
+SO0135,Pooja Deshmukh,pooja.deshmukh@email.com,PRD0027,Network Rack,315,2025-05-10,2025-06-15,Completed
+SO0136,Ganesh Rao,ganesh.rao@email.com,PRD0010,Power Strip,209,2024-11-16,2025-01-07,Completed
+SO0137,SmartBuild Corp,smartbuild.corp@email.com,PRD0009,Voltage Stabilizer,168,2026-02-17,2026-03-19,In Production
+SO0138,Divya Saxena,divya.saxena@email.com,PRD0016,SSD Drive,131,2025-04-22,2025-05-06,In Production
+SO0139,Amit Chaudhary,amit.chaudhary@email.com,PRD0010,Power Strip,447,2024-04-09,2024-04-19,In Production
+SO0140,Suresh Babu,suresh.babu@email.com,PRD0040,Vacuum Cleaner,483,2025-03-04,2025-03-26,Completed
+SO0141,Rahul Verma,rahul.verma@email.com,PRD0037,Air Conditioner,260,2026-01-08,2026-02-04,Approved
+SO0142,Renu Bhatia,renu.bhatia@email.com,PRD0033,Rice Cooker,16,2025-04-23,2025-05-31,In Production
+SO0143,Shreya Das,shreya.das@email.com,PRD0006,Electric Switch,115,2025-02-06,2025-03-17,Completed
+SO0144,Meera Patel,meera.patel@email.com,PRD0038,Refrigerator,258,2024-12-27,2025-01-06,Completed
+SO0145,Sneha Chatterjee,sneha.chatterjee@email.com,PRD0039,Washing Machine,151,2026-06-22,2026-08-21,Approved
+SO0146,Tanvi Kulkarni,tanvi.kulkarni@email.com,PRD0035,Microwave Oven,456,2024-01-09,2024-01-22,Completed
+SO0147,Prasad Kulkarni,prasad.kulkarni@email.com,PRD0017,RAM Module,192,2026-01-14,2026-02-13,Pending
+SO0148,UrbanTech Labs,urbantech.labs@email.com,PRD0003,Ceiling Fan,190,2025-02-14,2025-02-24,Completed
+SO0149,Rohan Malhotra,rohan.malhotra@email.com,PRD0036,Water Purifier,396,2024-10-22,2024-11-02,In Production
+SO0150,PrimeTech Solutions,primetech.solutions@email.com,PRD0036,Water Purifier,70,2024-10-13,2024-12-11,Completed
+SO0151,Sunita Yadav,sunita.yadav@email.com,PRD0007,Electric Socket,391,2025-02-07,2025-03-09,Completed
+SO0152,SmartBuild Corp,smartbuild.corp@email.com,PRD0010,Power Strip,261,2024-07-22,2024-09-05,In Production
+SO0153,Deepak Joshi,deepak.joshi@email.com,PRD0003,Ceiling Fan,416,2024-02-16,2024-02-25,Completed
+SO0154,Neha Agarwal,neha.agarwal@email.com,PRD0031,Electric Kettle,172,2025-06-15,2025-07-21,In Production
+SO0155,Anjali Mishra,anjali.mishra@email.com,PRD0040,Vacuum Cleaner,308,2024-11-22,2024-12-09,Completed
+SO0156,SmartBuild Corp,smartbuild.corp@email.com,PRD0022,Network Switch,367,2025-06-03,2025-08-02,In Production
+SO0157,Priya Sharma,priya.sharma@email.com,PRD0037,Air Conditioner,174,2024-11-02,2024-12-09,Completed
+SO0158,Renu Bhatia,renu.bhatia@email.com,PRD0008,Circuit Breaker,310,2025-03-02,2025-04-15,Completed
+SO0159,Nithya Ranganathan,nithya.ranganathan@email.com,PRD0031,Electric Kettle,374,2024-09-28,2024-11-15,Completed
+SO0160,Suresh Babu,suresh.babu@email.com,PRD0004,Exhaust Fan,80,2025-08-20,2025-09-26,Approved
+SO0161,Ashok Patil,ashok.patil@email.com,PRD0016,SSD Drive,102,2024-02-02,2024-03-16,Completed
+SO0162,Sachin Pillai,sachin.pillai@email.com,PRD0002,Tube Light,216,2025-03-27,2025-04-23,Completed
+SO0163,Nithya Ranganathan,nithya.ranganathan@email.com,PRD0014,Wireless Mouse,451,2025-02-24,2025-04-04,In Production
+SO0164,GreenLeaf Enterprises,greenleaf.enterprises@email.com,PRD0004,Exhaust Fan,292,2025-12-23,2026-01-07,In Production
+SO0165,GreenLeaf Enterprises,greenleaf.enterprises@email.com,PRD0021,Wi-Fi Router,165,2025-11-09,2025-12-16,Approved
+SO0166,Sunita Yadav,sunita.yadav@email.com,PRD0012,Desktop Computer,351,2025-04-15,2025-05-26,Completed
+SO0167,Rahul Verma,rahul.verma@email.com,PRD0017,RAM Module,147,2025-09-16,2025-10-23,In Production
+SO0168,Renu Bhatia,renu.bhatia@email.com,PRD0036,Water Purifier,365,2024-11-01,2024-11-22,Completed
+SO0169,DigiMart India,digimart.india@email.com,PRD0014,Wireless Mouse,250,2025-12-07,2026-01-28,In Production
+SO0170,Sanjay Kapoor,sanjay.kapoor@email.com,PRD0023,Network Hub,152,2025-07-27,2025-09-22,In Production
+SO0171,BlueStar Systems,bluestar.systems@email.com,PRD0008,Circuit Breaker,463,2025-08-10,2025-09-29,Approved
+SO0172,Nithya Ranganathan,nithya.ranganathan@email.com,PRD0026,Patch Panel,153,2026-04-18,2026-05-17,Approved
+SO0173,Shalini Gupta,shalini.gupta@email.com,PRD0003,Ceiling Fan,478,2024-10-21,2024-12-12,Completed
+SO0174,Usha Subramaniam,usha.subramaniam@email.com,PRD0029,Firewall Appliance,114,2025-11-02,2025-11-25,Approved
+SO0175,Divya Saxena,divya.saxena@email.com,PRD0013,Laptop Battery,75,2026-04-27,2026-06-07,Approved
+SO0176,SkyNet Services,skynet.services@email.com,PRD0007,Electric Socket,129,2025-09-22,2025-11-15,In Production
+SO0177,Karthik Rajan,karthik.rajan@email.com,PRD0004,Exhaust Fan,31,2025-11-16,2025-12-26,In Production
+SO0178,Megha Bhatt,megha.bhatt@email.com,PRD0007,Electric Socket,56,2025-02-27,2025-03-27,In Production
+SO0179,Suresh Babu,suresh.babu@email.com,PRD0009,Voltage Stabilizer,339,2024-01-06,2024-02-17,In Production
+SO0180,Rahul Verma,rahul.verma@email.com,PRD0031,Electric Kettle,169,2025-05-03,2025-06-20,Completed
+SO0181,Nithya Ranganathan,nithya.ranganathan@email.com,PRD0019,CPU Cooler,338,2025-10-23,2025-11-02,Completed
+SO0182,Usha Subramaniam,usha.subramaniam@email.com,PRD0037,Air Conditioner,472,2024-08-25,2024-10-05,Completed
+SO0183,Lakshmi Iyer,lakshmi.iyer@email.com,PRD0012,Desktop Computer,433,2025-03-03,2025-05-02,Completed
+SO0184,Lakshmi Iyer,lakshmi.iyer@email.com,PRD0026,Patch Panel,453,2026-03-17,2026-04-24,Approved
+SO0185,UrbanTech Labs,urbantech.labs@email.com,PRD0003,Ceiling Fan,480,2024-01-10,2024-02-05,Completed
+SO0186,Sneha Chatterjee,sneha.chatterjee@email.com,PRD0022,Network Switch,460,2024-10-18,2024-11-23,In Production
+SO0187,Shreya Das,shreya.das@email.com,PRD0009,Voltage Stabilizer,103,2026-05-21,2026-06-29,Approved
+SO0188,Sanjay Kapoor,sanjay.kapoor@email.com,PRD0008,Circuit Breaker,336,2024-12-04,2024-12-21,In Production
+SO0189,Rajesh Kumar,rajesh.kumar@email.com,PRD0017,RAM Module,409,2026-01-05,2026-01-23,Approved
+SO0190,Prasad Kulkarni,prasad.kulkarni@email.com,PRD0019,CPU Cooler,94,2025-08-04,2025-09-23,In Production
+SO0191,Anjali Mishra,anjali.mishra@email.com,PRD0040,Vacuum Cleaner,268,2026-05-26,2026-07-12,Approved
+SO0192,Vivek Srinivasan,vivek.srinivasan@email.com,PRD0021,Wi-Fi Router,99,2024-03-29,2024-04-30,Completed
+SO0193,Swathi Krishnan,swathi.krishnan@email.com,PRD0009,Voltage Stabilizer,138,2025-05-03,2025-05-30,Completed
+SO0194,Prasad Kulkarni,prasad.kulkarni@email.com,PRD0025,Network Cable,493,2024-08-29,2024-10-03,Completed
+SO0195,Sanjay Kapoor,sanjay.kapoor@email.com,PRD0022,Network Switch,138,2024-11-05,2024-12-19,Completed
+SO0196,Meera Patel,meera.patel@email.com,PRD0024,Access Point,243,2025-12-10,2026-01-01,Completed
+SO0197,Rekha Narayan,rekha.narayan@email.com,PRD0020,Power Supply Unit,358,2024-06-12,2024-07-14,Completed
+SO0198,Pallavi Jain,pallavi.jain@email.com,PRD0008,Circuit Breaker,117,2025-10-16,2025-11-10,In Production
+SO0199,Shreya Das,shreya.das@email.com,PRD0009,Voltage Stabilizer,217,2025-05-04,2025-05-20,Completed
+SO0200,BlueStar Systems,bluestar.systems@email.com,PRD0036,Water Purifier,395,2025-04-27,2025-06-21,Completed

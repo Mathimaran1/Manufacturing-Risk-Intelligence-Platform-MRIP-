@@ -1,0 +1,21 @@
+SupplierID,SupplierName,Email,PhoneNumber,City,State,Country,Status
+SUP0001,ABC Electronics,abc@electronics.com,9876543210,Chennai,Tamil Nadu,India,Active
+SUP0002,Bharat Metals,info@bharatmetals.in,9823456789,Coimbatore,Tamil Nadu,India,Active
+SUP0003,Global Plastics,sales@globalplast.com,9812345678,Mumbai,Maharashtra,India,Active
+SUP0004,Precision Components,contact@precisioncomp.in,9845671234,Bangalore,Karnataka,India,Active
+SUP0005,Delta Electricals,delta@electricals.in,9834567812,Hyderabad,Telangana,India,Active
+SUP0006,MicroTech Solutions,info@microtech.com,9856781234,Pune,Maharashtra,India,Active
+SUP0007,FastFix Fasteners,sales@fastfix.in,9867812345,Delhi,Delhi,India,Active
+SUP0008,CoolAir Systems,cool@airsys.com,9878123456,Ahmedabad,Gujarat,India,Active
+SUP0009,NetConnect India,support@netconnect.in,9889234567,Noida,Uttar Pradesh,India,Active
+SUP0010,BatteryHub,order@batteryhub.com,9890345678,Kolkata,West Bengal,India,Active
+SUP0011,RoyalDisplay Tech,royal@displaytech.in,9801456789,Jaipur,Rajasthan,India,Active
+SUP0012,IndoSteel Works,indosteel@works.com,9812567890,Raipur,Chhattisgarh,India,Active
+SUP0013,SunPower Electric,sun@powerelectric.in,9823678901,Lucknow,Uttar Pradesh,India,Active
+SUP0014,Nexus Networks,nexus@networks.com,9834789012,Chandigarh,Punjab,India,Active
+SUP0015,TechParts India,tech@partsindia.in,9845890123,Thiruvananthapuram,Kerala,India,Active
+SUP0016,Phoenix Metal Corp,phoenix@metalcorp.com,9856901234,Bhopal,Madhya Pradesh,India,Suspended
+SUP0017,Sigma Electronics,sigma@electro.in,9867012345,Visakhapatnam,Andhra Pradesh,India,Active
+SUP0018,OmniPlast,omni@plast.com,9878123456,Surat,Gujarat,India,Active
+SUP0019,TrustBuild Fasteners,trust@buildfasteners.in,9889234567,Nagpur,Maharashtra,India,Suspended
+SUP0020,PrimeCell Battery,primecell@battery.com,9890345678,Gurgaon,Haryana,India,Active
