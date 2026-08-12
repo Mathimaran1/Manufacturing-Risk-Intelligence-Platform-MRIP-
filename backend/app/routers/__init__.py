@@ -6,6 +6,7 @@ from app.routers.orders import sales_orders, purchase_orders, purchase_order_ite
 from app.routers.risk import risk_assessments, notifications
 from app.routers.analytics import dashboard, reports
 from app.routers.graph import graph_sync
+from app.routers.audit import audit_logs
 from app.routers import sap
 
 __all__ = [
@@ -13,5 +14,5 @@ __all__ = [
     "suppliers", "supplier_materials", "supplier_interaction",
     "sales_orders", "purchase_orders", "purchase_order_items",
     "risk_assessments", "notifications", "dashboard",
-    "reports", "sap", "graph_sync",
+    "reports", "sap", "graph_sync", "audit_logs",
 ]

@@ -27,7 +27,8 @@ def get_cached_kpis_from_duckdb() -> Optional[Dict[str, Any]]:
         conn = get_duckdb_connection()
         try:
             row = conn.execute(
-                "SELECT llm_answer FROM llm_response_cache WHERE prompt_hash = 'kpi_scorecard_cache'"
+                "SELECT llm_answer FROM llm_response_cache "
+                "WHERE prompt_hash = 'kpi_scorecard_cache' AND created_at > now() - INTERVAL 5 MINUTE"
             ).fetchone()
             if row:
                 data = json.loads(row[0])

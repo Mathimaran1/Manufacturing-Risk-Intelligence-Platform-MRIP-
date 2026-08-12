@@ -58,6 +58,27 @@ def generate_llm_transparent_explanation(
     return f"${order_value:,.2f} (100% of order value) at risk due to {article} {delay_days}-day supply chain delay."
 
 
+def calculate_fmea_occurrence(delay_days: int) -> int:
+    """
+    FMEA Occurrence Rating Criteria (Traceable Methodology):
+    - 0 days delay    -> Occurrence Score = 1
+    - 1-2 days delay  -> Occurrence Score = 2
+    - 3-5 days delay  -> Occurrence Score = 3
+    - 6-10 days delay -> Occurrence Score = 4
+    - >10 days delay  -> Occurrence Score = 5
+    """
+    if delay_days <= 0:
+        return 1
+    elif delay_days <= 2:
+        return 2
+    elif delay_days <= 5:
+        return 3
+    elif delay_days <= 10:
+        return 4
+    else:
+        return 5
+
+
 def calculate_business_impact(
     order_value: float,
     delay_days: int,
@@ -65,11 +86,11 @@ def calculate_business_impact(
     root_cause_summary: Optional[str] = None
 ) -> Tuple[int, float, str]:
     """
-    Calculates the B4 Business Impact Analysis for a given sales order.
+    Calculates the B4 Business Impact Analysis using traceable FMEA Occurrence methodology.
 
     Parameters:
         order_value (float): Total monetary value of the sales order (e.g., 2200.00).
-        delay_days (int): Estimated delivery delay in days (e.g., 5 days).
+        delay_days (int): Calculated delivery delay days (Actual - Expected).
         has_bottleneck (bool): True if there is a supply chain bottleneck or delay.
         root_cause_summary (Optional[str]): Graph root cause bottlenecks string.
 
@@ -82,23 +103,28 @@ def calculate_business_impact(
     # -------------------------------------------------------------------------
     # STEP 1: Handle Smooth / On-Time Orders (No Bottleneck or Zero Delay)
     # -------------------------------------------------------------------------
-    if not has_bottleneck or delay_days == 0:
+    if not has_bottleneck or delay_days <= 0:
         impact_score = 10  # Minimal baseline impact score for on-time orders
         revenue_at_risk = 0.0  # Zero dollars at risk because production is on schedule
         explanation = "$0.00 at risk because all materials are in warehouse stock and production is on schedule (No delay penalties)."
         return impact_score, revenue_at_risk, explanation
 
     # -------------------------------------------------------------------------
-    # STEP 2: Handle Delayed / Bottleneck Orders
+    # STEP 2: Handle Delayed / Bottleneck Orders with FMEA Occurrence Mapping
     # -------------------------------------------------------------------------
     revenue_at_risk = round(order_value, 2)
 
-    # Calculate impact score (10+ days delay = 100% max impact)
-    impact_factor = min(1.0, (delay_days / 10.0))
-    business_impact_score = int(min(100, max(10, impact_factor * 100)))
+    # Calculate FMEA Occurrence score (1 to 5)
+    occurrence_score = calculate_fmea_occurrence(delay_days)
+    severity_score = 4 if order_value >= 5000.0 else 3
+
+    # Independent Financial Exposure Normalization (0 to 100 Scale)
+    r_max = 10000.0  # Max revenue-at-risk evaluation cap
+    business_impact_score = int(min(100, max(10, (revenue_at_risk / r_max) * 100)))
 
     # Generate LLM-assisted transparent explanation using the graph root cause summary
-    summary_text = root_cause_summary or f"Supply chain delay of {delay_days} days"
+    summary_text = root_cause_summary or f"Supply chain delay of {delay_days} days (FMEA Occurrence Score: {occurrence_score}/5)"
     explanation = generate_llm_transparent_explanation(order_value, delay_days, summary_text)
 
     return business_impact_score, revenue_at_risk, explanation
+

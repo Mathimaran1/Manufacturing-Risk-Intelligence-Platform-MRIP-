@@ -23,7 +23,7 @@ from app.routers import (
     inventory as inv_router, suppliers, supplier_materials,
     sales_orders, purchase_orders, purchase_order_items,
     risk_assessments, notifications, dashboard,
-    reports, sap, supplier_interaction, graph_sync
+    reports, sap, supplier_interaction, graph_sync, audit_logs
 )
 
 settings = get_settings()
@@ -71,21 +71,36 @@ app.include_router(notifications.router,        prefix=f"{PREFIX}/notifications"
 app.include_router(reports.router,              prefix=f"{PREFIX}/reports",              tags=["Reports"])
 app.include_router(sap.router,                  prefix=f"{PREFIX}/sap",                  tags=["SAP Integration"])
 app.include_router(graph_sync.router,           prefix=f"{PREFIX}/graph",                tags=["Graph Sync"])
+app.include_router(audit_logs.router,           prefix=f"{PREFIX}/audit-logs",           tags=["Audit Logs"])
 
 
 from sqlalchemy.orm import Session
-from sqlalchemy import select
+from sqlalchemy import select, text
 from app.database import SessionLocal
 from app.models.user import User
+from app.models.supplier import Supplier
 from app.services.auth import hash_password
 
 
 # ── Startup Event ─────────────────────────────────────────────────
 @app.on_event("startup")
 async def on_startup():
-    """Create all tables and seed default admin user on startup."""
+    """Create all tables and seed default admin + supplier login accounts on startup."""
     Base.metadata.create_all(bind=engine)
-    
+
+    # create_all only creates brand-new tables — it never ALTERs an existing
+    # one, so the supplier_id FK added to the users table has to be applied
+    # by hand here. Safe to run on every startup: Postgres no-ops when the
+    # column already exists.
+    try:
+        with engine.connect() as conn:
+            conn.execute(text(
+                "ALTER TABLE users ADD COLUMN IF NOT EXISTS supplier_id VARCHAR(10) REFERENCES suppliers(supplier_id)"
+            ))
+            conn.commit()
+    except Exception as e:
+        print(f"Startup schema notice: {e}")
+
     # Auto-seed default admin user if missing
     db: Session = SessionLocal()
     try:
@@ -102,6 +117,26 @@ async def on_startup():
             db.add(admin_user)
             db.commit()
             print("Default admin user (admin@mrip.com / admin123) created!")
+
+        # Auto-seed one login account per Supplier (username = supplier_id,
+        # password = supplier123) so each supplier can log in as themselves
+        # instead of the app resolving identity client-side with no auth.
+        suppliers_missing_login = db.scalars(
+            select(Supplier).where(~Supplier.supplier_id.in_(select(User.supplier_id).where(User.supplier_id.is_not(None))))
+        ).all()
+        if suppliers_missing_login:
+            for supplier in suppliers_missing_login:
+                db.add(User(
+                    username=supplier.supplier_id,
+                    email=f"{supplier.supplier_id.lower()}@suppliers.mrip.local",
+                    password_hash=hash_password("supplier123"),
+                    full_name=supplier.supplier_name,
+                    role="supplier",
+                    is_active=True,
+                    supplier_id=supplier.supplier_id
+                ))
+            db.commit()
+            print(f"Seeded {len(suppliers_missing_login)} supplier login account(s) (password: supplier123).")
     except Exception as e:
         print(f"Startup seed notice: {e}")
     finally:

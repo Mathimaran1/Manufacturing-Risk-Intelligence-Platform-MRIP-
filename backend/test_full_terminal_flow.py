@@ -57,24 +57,24 @@ def setup_master_demo_data(db: Session):
         db.add(p2)
 
     # 2. Materials & BOMs
-    m1 = db.query(Material).filter_by(material_id="MAT-W201").first()
+    m1 = db.query(Material).filter_by(material_id="MAT-1").first()
     if not m1:
-        m1 = Material(material_id="MAT-W201", material_name="Oak Wood Planks", category="Raw Wood", unit="Plank", unit_cost=15.00, reorder_level=20, safety_stock=10)
+        m1 = Material(material_id="MAT-1", material_name="Oak Wood", category="Raw Wood", unit="Plank", unit_cost=15.00, reorder_level=20, safety_stock=10)
         db.add(m1)
 
     m2 = db.query(Material).filter_by(material_id="MAT0097").first()
     if not m2:
-        m2 = Material(material_id="MAT0097", material_name="Steel Sheet", category="Hardware", unit="Sheet", unit_cost=20.00, reorder_level=20, safety_stock=10)
+        m2 = Material(material_id="MAT0097", material_name="Fiber Port", category="Hardware", unit="Sheet", unit_cost=20.00, reorder_level=20, safety_stock=10)
         db.add(m2)
 
     b1 = db.query(BOM).filter_by(bom_id="BOM-200-1").first()
     if not b1:
-        b1 = BOM(bom_id="BOM-200-1", product_id="PROD-P200", material_id="MAT-W201", quantity_required=2, product_name="Smart Executive Desk", material_name="Oak Wood Planks")
+        b1 = BOM(bom_id="BOM-200-1", product_id="PROD-P200", material_id="MAT-1", quantity_required=2, product_name="Smart Executive Desk", material_name="Oak Wood")
         db.add(b1)
 
     b2 = db.query(BOM).filter_by(bom_id="BOM-27-1").first()
     if not b2:
-        b2 = BOM(bom_id="BOM-27-1", product_id="PRD0027", material_id="MAT0097", quantity_required=1, product_name="Network Rack", material_name="Steel Sheet")
+        b2 = BOM(bom_id="BOM-27-1", product_id="PRD0027", material_id="MAT0097", quantity_required=1, product_name="Network Rack", material_name="Fiber Port")
         db.add(b2)
 
     # 3. Suppliers
@@ -166,9 +166,9 @@ def run_master_7_stages():
         print("  [STAGE 2] SUPPLIER ALLOCATION (WITH PO vs WITHOUT PO vs SPLIT ALLOCATION)")
         print("======================================================================")
 
-        inv = db.query(Inventory).filter_by(material_id="MAT-W201").first()
+        inv = db.query(Inventory).filter_by(material_id="MAT-1").first()
         if not inv:
-            inv = Inventory(inventory_id="INV-I201", material_id="MAT-W201", material_name="Oak Wood Planks", current_stock=100, reserved_stock=0, available_stock=100, inventory_status="Normal")
+            inv = Inventory(inventory_id="INV-I201", material_id="MAT-1", material_name="Oak Wood", current_stock=100, reserved_stock=0, available_stock=100, inventory_status="Normal")
             db.add(inv)
         else:
             inv.available_stock = 100
@@ -178,14 +178,12 @@ def run_master_7_stages():
         db.refresh(so1)
         print(f"  [2A - Stock Available] Order '{so1_id}': {res1.get('message')} (Status: '{so1.status}')")
 
-        inv.available_stock = 0
-        db.commit()
-        process_sales_order_logic(so2_id, db)
-
+        # Scenario 2B: PO issued to Single Supplier (TimberCraft Co)
         po2_id = "PO-5001"
         po2 = PurchaseOrder(purchase_order_id=po2_id, sales_order_id=so2_id, supplier_id="SUP-S201", supplier_name="TimberCraft Co", order_date=date.today(), expected_delivery_date=date.today(), status="Pending")
         db.add(po2)
-        poi2 = PurchaseOrderItem(purchase_order_item_id="POI-5001", purchase_order_id=po2_id, material_id="MAT-W201", material_name="Oak Wood Planks", product_id="PROD-P200", product_name="Smart Executive Desk", quantity=20, unit_price=18.00, total_price=360.00)
+        db.flush()
+        poi2 = PurchaseOrderItem(purchase_order_item_id="POI-5001", purchase_order_id=po2_id, material_id="MAT-1", material_name="Oak Wood", product_id="PROD-P200", product_name="Smart Executive Desk", quantity=20, unit_price=18.00, total_price=360.00)
         db.add(poi2)
         db.commit()
         supplier_accept_po(db=db, purchase_order_id=po2_id)

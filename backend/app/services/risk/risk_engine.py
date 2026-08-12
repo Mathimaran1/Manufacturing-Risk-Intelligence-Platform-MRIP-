@@ -121,7 +121,8 @@ def evaluate_order_risk(sales_order_id: str, db: Session) -> RiskAssessment:
     # -------------------------------------------------------------------------
     # STEP 4: Calculate B1 Supply Risk Score
     # -------------------------------------------------------------------------
-    supply_risk = int(round(calculate_supply_risk(purchase_orders, db)))
+    total_shortage = sum(m.get("shortage", 0) for m in supply_graph.get("materials", []))
+    supply_risk = int(round(calculate_supply_risk(purchase_orders, db, has_shortage=total_shortage > 0)))
 
     # If any PO has a counter-proposal or machine breakdown delay, boost supply risk
     has_counter_proposal = any(

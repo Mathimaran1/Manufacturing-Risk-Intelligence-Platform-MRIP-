@@ -226,7 +226,10 @@ def get_graph_session():
 
     if driver is not None:
         try:
-            session = driver.session(database=settings.NEO4J_DATABASE)
+            if settings.NEO4J_DATABASE:
+                session = driver.session(database=settings.NEO4J_DATABASE)
+            else:
+                session = driver.session()
         except Exception as exc:
             logger.error("Could not open Neo4j session on %s: %s", _safe_target(), exc)
             session = None

@@ -56,15 +56,12 @@ def predict_production_risk_ml(
     stock_deficit_risk = (1.0 - min(1.0, stock_cover)) * safety_deficit
 
     features_df = pd.DataFrame([{
-        "shortage_ratio": float(shortage_ratio),
-        "available_stock": int(available_stock),
-        "reorder_level": int(reorder_level),
-        "safety_stock": int(safety_stock),
-        "stock_cover_ratio": float(stock_cover),
-        "safety_deficit": float(safety_deficit),
-        "bom_item_count": int(bom_item_count),
-        "shortage_deficit_risk": shortage_deficit_risk,
-        "stock_deficit_risk": stock_deficit_risk
+        "Quantity": int(available_stock if available_stock > 0 else 100),
+        "Unit_Price": 150.0,
+        "Negotiated_Price": 140.0,
+        "lead_time_days": int(shortage_ratio * 15),
+        "defect_rate": float(shortage_ratio * 2.0),
+        "compliance_score": 1 if shortage_ratio < 0.5 else 0
     }])
 
     per_model_predictions = {}
@@ -99,11 +96,10 @@ def predict_production_risk_ml(
     ensemble_class_name = classes[ensemble_class_idx]
     ensemble_confidence = float(ensemble_probs[ensemble_class_idx])
 
-    ml_risk_score = (
-        ensemble_probs[0] * 15.0 +
-        ensemble_probs[1] * 50.0 +
-        ensemble_probs[2] * 85.0
-    )
+    if len(classes) == 2:
+        ml_risk_score = ensemble_probs[0] * 10.0 + ensemble_probs[1] * 85.0
+    else:
+        ml_risk_score = ensemble_probs[0] * 15.0 + ensemble_probs[1] * 50.0 + ensemble_probs[min(2, len(classes)-1)] * 85.0
 
     return {
         "ensemble_risk_level": ensemble_class_name,

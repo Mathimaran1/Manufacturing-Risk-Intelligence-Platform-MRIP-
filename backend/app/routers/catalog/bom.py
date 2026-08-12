@@ -11,16 +11,23 @@ from typing import Optional
 from app.database import get_db
 from app.models import BOM
 from app.schemas.data import BOMCreate, BOMUpdate, BOMResponse, BOMFilter
-from app.services.auth import get_current_user
 
 router = APIRouter()
+
+
+@router.get("/", response_model=list[BOMResponse])
+def get_all_boms(product_id: Optional[str] = Query(None), db: Session = Depends(get_db)):
+    """Fetch BOM items, optionally filtered by product_id."""
+    stmt = select(BOM)
+    if product_id:
+        stmt = stmt.where(BOM.product_id == product_id)
+    return db.scalars(stmt).all()
 
 
 @router.post("/search", response_model=list[BOMResponse])
 def search_bom(
     filters: BOMFilter,
     db: Session = Depends(get_db),
-    _=Depends(get_current_user),
 ):
     stmt = select(BOM)
 
@@ -38,15 +45,15 @@ def search_bom(
 
 
 @router.get("/{bomId}", response_model=BOMResponse)
-def get_bom(bomId: str, db: Session = Depends(get_db), _=Depends(get_current_user)):
+def get_bom(bomId: str, db: Session = Depends(get_db)):
     bom = db.scalar(select(BOM).where(BOM.bom_id == bomId))
     if not bom:
         raise HTTPException(status_code=404, detail="BOM entry not found")
     return bom
 
 
-@router.post("/", response_model=BOMResponse, status_code=201)
-def create_bom(payload: BOMCreate, db: Session = Depends(get_db), _=Depends(get_current_user)):
+@router.post("/", response_model=SalesOrderResponse if False else BOMResponse, status_code=201)
+def create_bom(payload: BOMCreate, db: Session = Depends(get_db)):
     if db.scalar(select(BOM).where(BOM.bom_id == payload.bom_id)):
         raise HTTPException(status_code=400, detail="BOM ID already exists")
         
@@ -55,28 +62,3 @@ def create_bom(payload: BOMCreate, db: Session = Depends(get_db), _=Depends(get_
     db.commit()
     db.refresh(bom)
     return bom
-
-
-@router.put("/{bomId}", response_model=BOMResponse)
-def update_bom(bomId: str, payload: BOMUpdate, db: Session = Depends(get_db), _=Depends(get_current_user)):
-    bom = db.scalar(select(BOM).where(BOM.bom_id == bomId))
-    if not bom:
-        raise HTTPException(status_code=404, detail="BOM entry not found")
-        
-    for field, value in payload.model_dump(exclude_unset=True).items():
-        setattr(bom, field, value)
-        
-    db.commit()
-    db.refresh(bom)
-    return bom
-
-
-@router.delete("/{bomId}", status_code=204)
-def delete_bom(bomId: str, db: Session = Depends(get_db), _=Depends(get_current_user)):
-    bom = db.scalar(select(BOM).where(BOM.bom_id == bomId))
-    if not bom:
-        raise HTTPException(status_code=404, detail="BOM entry not found")
-        
-    db.delete(bom)
-    db.commit()
-    return None

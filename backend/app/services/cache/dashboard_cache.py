@@ -15,7 +15,9 @@ def get_cached_dashboard_summary_from_duckdb() -> Optional[Dict[str, Any]]:
     conn = get_duckdb_connection()
     try:
         row = conn.execute(
-            "SELECT total_orders, avg_risk_score, high_risk_count, revenue_at_risk, updated_at FROM dashboard_summary_cache WHERE cache_key = 'main_summary'"
+            "SELECT total_orders, avg_risk_score, high_risk_count, revenue_at_risk, updated_at "
+            "FROM dashboard_summary_cache "
+            "WHERE cache_key = 'main_summary' AND updated_at > now() - INTERVAL 5 MINUTE"
         ).fetchone()
 
         if row:

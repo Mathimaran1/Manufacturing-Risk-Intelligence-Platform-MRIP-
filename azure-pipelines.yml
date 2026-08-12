@@ -1,0 +1,162 @@
+# MRIP CI Pipeline
+# Runs on every PR into main and every push to main/v1:
+#   1. Guardrails  — .env is never tracked, .gitignore stays intact
+#   2. Backend     — installs requirements.txt, verifies the FastAPI app imports cleanly,
+#                    runs backend/tests/ (pure-function unit tests, e.g. trust score & FMEA formulas)
+#   3. Frontend    — npm ci, oxlint, vite build
+#
+# No live Postgres/Neo4j/Groq credentials are required — the backend checks only
+# import the app and exercise pure functions (SQLAlchemy/Neo4j connections in
+# this codebase are lazy, so nothing actually dials out).
+
+trigger:
+  branches:
+    include:
+      - main
+      - v1
+
+pr:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+stages:
+  # ──────────────────────────────────────────────────────────────────
+  - stage: Guardrails
+    displayName: 'Repo Safety Checks'
+    jobs:
+      - job: SecretsAndGitignore
+        displayName: 'Secrets & .gitignore'
+        steps:
+          - checkout: self
+            fetchDepth: 0
+
+          - bash: |
+              set -e
+              echo "Checking that no .env file is tracked by git..."
+              LEAKED=$(git ls-files | grep -E '(^|/)\.env(\..+)?$' | grep -vE '\.env\.(example|sample|template)$' || true)
+              if [ -n "$LEAKED" ]; then
+                echo "##vso[task.logissue type=error]The following .env file(s) are tracked by git and must never be committed:"
+                echo "$LEAKED"
+                echo "##vso[task.logissue type=error]Remove them with: git rm --cached <file>, then confirm .gitignore covers them."
+                exit 1
+              fi
+              echo "OK — no .env file is tracked."
+            displayName: 'Fail if .env is committed'
+
+          - bash: |
+              set -e
+              echo "Checking .gitignore exists and actually ignores .env..."
+              if [ ! -f .gitignore ]; then
+                echo "##vso[task.logissue type=error].gitignore is missing from the repo root."
+                exit 1
+              fi
+              if ! git check-ignore -q .env; then
+                echo "##vso[task.logissue type=error].gitignore does not ignore .env — add a '.env' line to .gitignore."
+                exit 1
+              fi
+              echo "OK — .gitignore exists and git confirms .env is ignored."
+            displayName: 'Verify .gitignore ignores .env'
+
+          - bash: |
+              set -e
+              echo "Scanning staged-for-history diff for likely secrets (API keys, private keys, DB URLs with passwords)..."
+              # Compares against the PR's target branch when available, otherwise the previous commit.
+              BASE_REF="origin/$(System.PullRequest.TargetBranch)"
+              if ! git rev-parse --verify "$BASE_REF" >/dev/null 2>&1; then
+                BASE_REF="HEAD~1"
+              fi
+              if ! git rev-parse --verify "$BASE_REF" >/dev/null 2>&1; then
+                echo "No previous commit to diff against (first commit) — skipping."
+                exit 0
+              fi
+              PATTERN='(GROQ_API_KEY|SECRET_KEY|SAP_API_KEY|NEO4J_PASSWORD|DB_PASSWORD|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)\s*[:=]\s*["\x27]?[A-Za-z0-9/+_\-]{8,}'
+              HITS=$(git diff "$BASE_REF"...HEAD -- . ':!*.md' | grep -E "^\+" | grep -viE '^\+\+\+' | grep -E "$PATTERN" || true)
+              if [ -n "$HITS" ]; then
+                echo "##vso[task.logissue type=error]Possible secret literal added in this change:"
+                echo "$HITS"
+                exit 1
+              fi
+              echo "OK — no obvious secret literals found in the diff."
+            displayName: 'Scan diff for hardcoded secrets'
+
+  # ──────────────────────────────────────────────────────────────────
+  - stage: Backend
+    displayName: 'Backend (FastAPI)'
+    dependsOn: Guardrails
+    jobs:
+      - job: BackendBuild
+        displayName: 'Install deps & verify app imports'
+        steps:
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: '3.12'
+            displayName: 'Use Python 3.12'
+
+          - bash: |
+              set -e
+              python -m pip install --upgrade pip
+              pip install -r requirements.txt
+            displayName: 'Install backend dependencies'
+
+          - bash: |
+              set -e
+              cd backend
+              python -c "import app.main; print('app.main imported OK')"
+            displayName: 'Verify backend imports cleanly'
+            env:
+              DB_HOST: localhost
+              DB_USER: ci
+              DB_PASSWORD: ci
+              DB_NAME: ci
+              SECRET_KEY: ci-pipeline-only-not-a-real-secret
+              NEO4J_ENABLED: 'False'
+              GROQ_API_KEY: ''
+
+          - bash: |
+              set -e
+              cd backend
+              python -m pytest tests/test_risk_formulas.py -v
+            displayName: 'Run simple unit tests (pure formulas, no live DB needed)'
+            env:
+              DB_HOST: localhost
+              DB_USER: ci
+              DB_PASSWORD: ci
+              DB_NAME: ci
+              SECRET_KEY: ci-pipeline-only-not-a-real-secret
+              NEO4J_ENABLED: 'False'
+              GROQ_API_KEY: ''
+
+  # ──────────────────────────────────────────────────────────────────
+  - stage: Frontend
+    displayName: 'Frontend (React/Vite)'
+    dependsOn: Guardrails
+    jobs:
+      - job: FrontendBuild
+        displayName: 'Lint & build'
+        steps:
+          - task: NodeTool@0
+            inputs:
+              versionSpec: '20.x'
+            displayName: 'Use Node 20'
+
+          - bash: |
+              set -e
+              cd frontend
+              npm ci
+            displayName: 'npm ci'
+
+          - bash: |
+              set -e
+              cd frontend
+              npm run lint
+            displayName: 'oxlint'
+
+          - bash: |
+              set -e
+              cd frontend
+              npm run build
+            displayName: 'vite build'

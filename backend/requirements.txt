@@ -14,3 +14,11 @@ neo4j==5.28.1
 certifi==2026.5.20
 duckdb==1.5.5
 xgboost==3.3.0
+scikit-learn
+pandas
+numpy
+joblib
+groq
+kagglehub
+pydantic
+pytest

@@ -32,6 +32,14 @@ def dashboard_summary(db: Session = Depends(get_db), _=Depends(get_current_user)
     cached_summary = get_cached_dashboard_summary_from_duckdb()
     if cached_summary:
         # Include full dashboard counts alongside cached summary
+        high_count = cached_summary["high_risk_orders_count"]
+        # Average across every order that actually carries revenue at risk, not just
+        # High/Critical-labeled ones — the total in the numerator was already summed
+        # across all orders, so dividing by the High/Critical count alone was a
+        # scope mismatch (and always undefined whenever there are 0 High-risk orders,
+        # even while real revenue is genuinely at risk elsewhere).
+        at_risk_count = db.scalar(select(func.count(RiskAssessment.risk_id)).where(RiskAssessment.revenue_at_risk > 0)) or 0
+        avg_revenue_at_risk = round(cached_summary["total_revenue_at_risk"] / at_risk_count, 2) if at_risk_count else None
         cached_summary.update({
             "total_products": db.scalar(select(func.count(Product.product_id))),
             "total_materials": db.scalar(select(func.count(Material.material_id))),
@@ -41,10 +49,12 @@ def dashboard_summary(db: Session = Depends(get_db), _=Depends(get_current_user)
             "pending_sales_orders": db.scalar(select(func.count(SalesOrder.sales_order_id)).where(SalesOrder.status == "Pending")),
             "total_purchase_orders": db.scalar(select(func.count(PurchaseOrder.purchase_order_id))),
             "critical_customer_orders": db.scalar(select(func.count(RiskAssessment.risk_id)).where(RiskAssessment.risk_level == "Critical")),
-            "high_risk_customer_orders": cached_summary["high_risk_orders_count"],
+            "high_risk_customer_orders": high_count,
             "critical_risks": db.scalar(select(func.count(RiskAssessment.risk_id)).where(RiskAssessment.risk_level == "Critical")),
-            "high_risks": cached_summary["high_risk_orders_count"],
+            "high_risks": high_count,
             "unread_notifications": db.scalar(select(func.count(Notification.notification_id)).where(Notification.status == "Unread")),
+            # Average revenue at risk per high-risk sales order (not the raw sum)
+            "revenue_at_risk": avg_revenue_at_risk,
         })
         return cached_summary
 
@@ -53,6 +63,8 @@ def dashboard_summary(db: Session = Depends(get_db), _=Depends(get_current_user)
     avg_risk = db.scalar(select(func.avg(RiskAssessment.overall_risk))) or 0.0
     high_count = db.scalar(select(func.count(RiskAssessment.risk_id)).where(RiskAssessment.risk_level.in_(["High", "Critical"]))) or 0
     total_rev_risk = db.scalar(select(func.sum(RiskAssessment.revenue_at_risk))) or 0.0
+    at_risk_count = db.scalar(select(func.count(RiskAssessment.risk_id)).where(RiskAssessment.revenue_at_risk > 0)) or 0
+    avg_revenue_at_risk = round(total_rev_risk / at_risk_count, 2) if at_risk_count else None
 
     # Save to DuckDB Analytical Cache
     set_cached_dashboard_summary_in_duckdb(total_so, avg_risk, high_count, total_rev_risk)
@@ -70,23 +82,50 @@ def dashboard_summary(db: Session = Depends(get_db), _=Depends(get_current_user)
         "critical_risks": db.scalar(select(func.count(RiskAssessment.risk_id)).where(RiskAssessment.risk_level == "Critical")),
         "high_risks": high_count,
         "unread_notifications": db.scalar(select(func.count(Notification.notification_id)).where(Notification.status == "Unread")),
+        # Average revenue at risk per high-risk sales order (not the raw sum)
+        "revenue_at_risk": avg_revenue_at_risk,
     }
 
 
 @router.get("/kpis")
 def dashboard_kpis(db: Session = Depends(get_db), _=Depends(get_current_user)):
-    avg_risk = db.scalar(select(func.avg(RiskAssessment.overall_risk))) or 0
+    """
+    Executive KPI scorecard — merges the OTIF/trust/stockout/risk-distribution engine
+    (app.services.analytics.kpi_analytics_engine) with procurement value, lead time,
+    inventory health, and supplier reliability counts.
+    """
+    from app.services.analytics.kpi_analytics_engine import calculate_executive_kpis
+
+    kpis = calculate_executive_kpis(db)
+
     total_po_value = db.scalar(select(func.sum(PurchaseOrderItem.total_price))) or 0
+    # Subtracting two Postgres `date` columns already yields the day-count
+    # difference as an integer, so no EXTRACT() is needed (and EXTRACT on an
+    # integer is invalid syntax in Postgres — that was throwing a 500 here).
     avg_lead_time = db.scalar(select(func.avg(
-        func.extract("day", PurchaseOrder.expected_delivery_date - PurchaseOrder.order_date)
+        PurchaseOrder.expected_delivery_date - PurchaseOrder.order_date
     ))) or 0
 
-    critical_stock = db.scalar(select(func.count(Inventory.inventory_id)).where(Inventory.inventory_status == "Critical Stock"))
-    low_stock = db.scalar(select(func.count(Inventory.inventory_id)).where(Inventory.inventory_status == "Low Stock"))
-    total_inventory = db.scalar(select(func.count(Inventory.inventory_id)))
+    critical_stock = db.scalar(select(func.count(Inventory.inventory_id)).where(Inventory.inventory_status == "Critical Stock")) or 0
+    low_stock = db.scalar(select(func.count(Inventory.inventory_id)).where(Inventory.inventory_status == "Low Stock")) or 0
+    total_inventory = db.scalar(select(func.count(Inventory.inventory_id))) or 0
 
-    return {
+    dist = kpis.get("risk_distribution", {})
+    total_assessed = sum(dist.values()) if dist else 0
+    avg_risk = db.scalar(select(func.avg(RiskAssessment.overall_risk))) or 0
+    # Same fix as /summary: average across every order that actually carries
+    # revenue at risk, not just High/Critical-labeled ones — total_revenue_at_risk
+    # is already summed across all orders, so dividing by high_risk_count alone
+    # was a scope mismatch.
+    at_risk_count = db.scalar(select(func.count(RiskAssessment.risk_id)).where(RiskAssessment.revenue_at_risk > 0)) or 0
+    avg_revenue_at_risk = round(kpis["total_revenue_at_risk"] / at_risk_count, 2) if at_risk_count else None
+
+    kpis.update({
+        # Aliases the Dashboard KPI cards read directly
         "average_risk_score": round(float(avg_risk), 2),
+        "avg_revenue_at_risk": avg_revenue_at_risk,
+        "total_assessed_orders": total_assessed,
+
         "total_procurement_value": round(float(total_po_value), 2),
         "average_lead_time_days": round(float(avg_lead_time), 1),
         "inventory_health": {
@@ -99,7 +138,8 @@ def dashboard_kpis(db: Session = Depends(get_db), _=Depends(get_current_user)):
             "active": db.scalar(select(func.count(Supplier.supplier_id)).where(Supplier.status == "Active")),
             "suspended": db.scalar(select(func.count(Supplier.supplier_id)).where(Supplier.status == "Suspended")),
         },
-    }
+    })
+    return kpis
 
 
 @router.get("/charts")
@@ -205,12 +245,4 @@ def dashboard_recent_risks(db: Session = Depends(get_db), _=Depends(get_current_
     ]
 
 
-@router.get("/kpis")
-def dashboard_kpis_endpoint(db: Session = Depends(get_db), _=Depends(get_current_user)):
-    """
-    Returns top-level Executive Key Performance Indicators (KPIs):
-    OTIF %, Total Revenue at Risk $, Average Supplier Trust Score, Inventory Stockout Risk %, and ML Risk Distribution.
-    """
-    from app.services.analytics.kpi_analytics_engine import calculate_executive_kpis
-    return calculate_executive_kpis(db)
 

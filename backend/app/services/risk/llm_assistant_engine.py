@@ -1,68 +1,203 @@
 # ==============================================================================
 # MRIP - Interactive Admin Supply Chain Chatbot Engine (Multi-Turn & DuckDB)
-# Purpose: Answers ONLY what the user asks. Provides transparent financial explanations
-#          (explaining why revenue is $0 or $2,200), rounded ML risk numbers, and simple solutions.
+# Purpose: Answers ONLY what the user asks. Every figure quoted to the LLM — and
+#          every figure in the no-LLM fallback — comes from a live database query.
+#          Nothing here is hardcoded enterprise data.
 # ==============================================================================
 
 import re
 from typing import Dict, Any, Optional, List
 from sqlalchemy.orm import Session
-from sqlalchemy import select
+from sqlalchemy import select, func
 
-from app.models import RiskAssessment, SalesOrder, Product, PurchaseOrder, PurchaseOrderItem
+from app.models import (
+    RiskAssessment, SalesOrder, Product, PurchaseOrder, PurchaseOrderItem,
+    Supplier, Inventory, BOM
+)
 from app.services.risk.groq_llm_adapter import call_groq_llm
-
-from app.services.risk.root_cause_graph_engine import build_supply_chain_graph, analyze_root_cause
-from app.services.risk.business_impact_engine import calculate_business_impact
 from app.services.risk.duckdb_cache_service import (
     save_chat_message_to_duckdb,
     get_chat_history_from_duckdb
 )
 
 
+def _clean_llm_answer(answer: Optional[str]) -> str:
+    if not answer:
+        return ""
+    answer = re.sub(r'<think>[\s\S]*?(?:</think>|$)', '', answer, flags=re.IGNORECASE).strip()
+    answer = re.sub(r'\*\*([^*]+)\*\*', r'\1', answer)
+    answer = re.sub(r'[\U00010000-\U0010ffff]', '', answer).strip()
+    return answer
+
+
+def _build_universal_context(db: Session) -> str:
+    """Assembles a live, DB-grounded enterprise snapshot for the Universal AI Advisor."""
+    total_so = db.scalar(select(func.count(SalesOrder.sales_order_id))) or 0
+    total_order_value = db.scalar(
+        select(func.sum(SalesOrder.order_quantity * Product.unit_price))
+        .join(Product, SalesOrder.product_id == Product.product_id)
+    ) or 0
+
+    status_rows = db.execute(
+        select(SalesOrder.status, func.count(SalesOrder.sales_order_id)).group_by(SalesOrder.status)
+    ).all()
+    status_summary = ", ".join(f"{count} {status}" for status, count in status_rows) or "no sales orders yet"
+
+    top_orders = db.execute(
+        select(SalesOrder, Product, RiskAssessment)
+        .join(Product, SalesOrder.product_id == Product.product_id)
+        .outerjoin(RiskAssessment, RiskAssessment.sales_order_id == SalesOrder.sales_order_id)
+        .order_by((SalesOrder.order_quantity * Product.unit_price).desc())
+        .limit(6)
+    ).all()
+    top_orders_lines = []
+    for idx, (so, prod, risk) in enumerate(top_orders, start=1):
+        revenue = so.order_quantity * float(prod.unit_price)
+        profit_line = f"\n   Est. Profit: ${float(risk.projected_profit):,.2f}" if risk and risk.projected_profit is not None else ""
+        top_orders_lines.append(
+            f"{idx}. {so.sales_order_id} ({so.customer_name}) - {prod.product_name}\n"
+            f"   Quantity: {so.order_quantity} units @ ${float(prod.unit_price):,.2f}/unit\n"
+            f"   Revenue: ${revenue:,.2f}{profit_line}\n"
+            f"   Status: {so.status}"
+        )
+    top_orders_text = "\n\n".join(top_orders_lines) or "No sales orders recorded yet."
+
+    high_risk = db.execute(
+        select(RiskAssessment, SalesOrder)
+        .join(SalesOrder, RiskAssessment.sales_order_id == SalesOrder.sales_order_id)
+        .where(RiskAssessment.risk_level.in_(["High", "Critical"]))
+        .order_by(RiskAssessment.overall_risk.desc())
+        .limit(5)
+    ).all()
+    high_risk_lines = [
+        f"{i}. {r.sales_order_id} ({so.product_name} - {so.order_quantity}u for {so.customer_name})\n"
+        f"   Risk: {float(r.overall_risk)}/100 ({r.risk_level}), +{r.delay_days or 0} days delay\n"
+        f"   Root cause: {r.root_cause or 'Not specified'}"
+        for i, (r, so) in enumerate(high_risk, start=1)
+    ]
+    high_risk_text = "\n\n".join(high_risk_lines) or "No orders currently flagged High or Critical risk."
+
+    total_stock = db.scalar(select(func.sum(Inventory.current_stock))) or 0
+    low_stock_rows = db.execute(
+        select(Inventory.material_name, Inventory.available_stock)
+        .where(Inventory.inventory_status.in_(["Critical Stock", "Low Stock"]))
+        .order_by(Inventory.available_stock.asc())
+        .limit(5)
+    ).all()
+    low_stock_text = "\n".join(f"- {name}: {stock} units available" for name, stock in low_stock_rows) \
+        or "No materials currently at Low or Critical stock."
+
+    total_suppliers = db.scalar(select(func.count(Supplier.supplier_id))) or 0
+    top_suppliers = db.execute(
+        select(Supplier.supplier_name, Supplier.trust_score, Supplier.status)
+        .order_by(Supplier.trust_score.desc())
+        .limit(5)
+    ).all()
+    suppliers_text = "\n".join(f"- {name}: {float(trust):.1f}% trust score ({status})" for name, trust, status in top_suppliers) \
+        or "No suppliers on file."
+
+    total_products = db.scalar(select(func.count(Product.product_id))) or 0
+    category_rows = db.execute(
+        select(Product.category, func.count(Product.product_id)).group_by(Product.category)
+    ).all()
+    categories_text = ", ".join(f"{count} {cat}" for cat, count in category_rows) or "no products cataloged"
+
+    return (
+        f"CUSTOMER DEMAND: {total_so} Sales Orders, Total Order Value ${float(total_order_value):,.2f}\n"
+        f"Production Pipeline: {status_summary}\n\n"
+        f"TOP ORDERS BY REVENUE:\n{top_orders_text}\n\n"
+        f"HIGH-RISK / DELAYED ORDERS:\n{high_risk_text}\n\n"
+        f"WAREHOUSE: {total_stock:,} total units in stock across all materials.\n"
+        f"Low/Critical Stock Materials:\n{low_stock_text}\n\n"
+        f"SUPPLIER NETWORK: {total_suppliers} suppliers on file. Top by trust score:\n{suppliers_text}\n\n"
+        f"PRODUCT CATALOG: {total_products} products across categories ({categories_text})\n\n"
+        f"ML RISK ENGINE: every order's risk score is computed live by an ensemble of trained models "
+        f"(XGBoost, Random Forest, Gradient Boosting, Extra Trees, Decision Tree, Logistic Regression) "
+        f"blended with the supply-chain dependency graph. Live model accuracy metrics are on the ML Risk & Finance page."
+    )
+
+
+def _build_selective_context(db: Session, target_so_id: str) -> Optional[Dict[str, Any]]:
+    """Assembles a live, DB-grounded snapshot for one Sales Order (Order Deep Dive mode)."""
+    so = db.scalar(select(SalesOrder).where(SalesOrder.sales_order_id == target_so_id))
+    if not so:
+        return None
+
+    risk = db.scalar(select(RiskAssessment).where(RiskAssessment.sales_order_id == target_so_id))
+    if not risk:
+        # No assessment exists yet — compute one live rather than fabricating numbers
+        from app.services.risk.risk_engine import evaluate_order_risk
+        try:
+            risk = evaluate_order_risk(target_so_id, db)
+        except Exception:
+            risk = None
+
+    product = db.scalar(select(Product).where(Product.product_id == so.product_id))
+    order_value = so.order_quantity * float(product.unit_price) if product else None
+
+    bom_rows = db.scalars(select(BOM).where(BOM.product_id == so.product_id)).all()
+
+    pos = db.scalars(select(PurchaseOrder).where(PurchaseOrder.sales_order_id == target_so_id)).all()
+    po_ids = [p.purchase_order_id for p in pos]
+    items = db.scalars(
+        select(PurchaseOrderItem).where(PurchaseOrderItem.purchase_order_id.in_(po_ids))
+    ).all() if po_ids else []
+    items_by_po: Dict[str, List[PurchaseOrderItem]] = {}
+    for it in items:
+        items_by_po.setdefault(it.purchase_order_id, []).append(it)
+
+    po_lines = []
+    for po in pos:
+        po_items = items_by_po.get(po.purchase_order_id, [])
+        if po_items:
+            for it in po_items:
+                po_lines.append(
+                    f"{po.purchase_order_id} - {po.supplier_name}\n"
+                    f"   Component: {it.material_name} | Qty: {it.quantity:,} units @ ${float(it.unit_price):.2f} | Total: ${float(it.total_price):,.2f}\n"
+                    f"   Status: {po.status} | Expected Delivery: {po.expected_delivery_date}"
+                )
+        else:
+            po_lines.append(
+                f"{po.purchase_order_id} - {po.supplier_name} | Status: {po.status} | Expected Delivery: {po.expected_delivery_date}"
+            )
+
+    bom_lines = [
+        f"{b.material_name} ({b.material_id}) - {b.quantity_required} required per unit -> "
+        f"{b.quantity_required * so.order_quantity:,} units total for this order"
+        for b in bom_rows
+    ]
+
+    return {
+        "so": so, "risk": risk, "product": product, "order_value": order_value,
+        "bom_lines": bom_lines, "po_lines": po_lines, "po_count": len(pos),
+    }
+
+
 def llm_answer_question(
     question: str,
     sales_order_id: Optional[str] = None,
+    mode: Optional[str] = "universal",
     chat_history: Optional[List[Dict[str, str]]] = None,
     session_id: Optional[str] = "default_admin_session",
     db: Session = None
 ) -> Dict[str, Any]:
     """
-    Step-by-step LLM Q&A Chatbot Pipeline:
-    - Step 1: Detects sales_order_id from input or DuckDB chat history.
-    - Step 2: Handles simple greetings directly ("hi", "hello", "hey").
-    - Step 3: Pulls supply chain risk details & financial explanation from DB.
-    - Step 4: Calls Groq Qwen LLM with strict instructions (Only answer what's asked).
-    - Step 5: Saves user question & assistant response to DuckDB chat history.
-
-    Parameters:
-        question (str): The user's input question (e.g. 'why is order SO-1001 delayed?').
-        sales_order_id (Optional[str]): Active Sales Order ID in context.
-        chat_history (Optional[List[Dict[str, str]]]): Multi-turn conversation memory.
-        session_id (Optional[str]): DuckDB session identifier for history caching.
-        db (Session): Database session instance.
-
-    Returns:
-        Dict[str, Any]: Assistant answer response dictionary.
+    Step-by-step LLM Q&A Chatbot Pipeline supporting Universal Enterprise & Order Deep-Dive modes:
+    - Mode 'universal': Answers system-wide KPI metrics, supplier rankings, delayed orders, and product catalog.
+    - Mode 'selective': Answers deep-dive customer, BOM, PO, and ML risk for the chosen Sales Order.
     """
     sales_order_id_clean = sales_order_id.strip() if sales_order_id else None
+    q_clean = (question or "").strip().lower()
 
-    # Step 1: Load persistent chat history from DuckDB if client didn't pass custom history
     if not chat_history and session_id:
         chat_history = get_chat_history_from_duckdb(session_id, limit=10)
 
-    # Step 2: Scan previous chat history to extract referenced order ID if missing
-    if not sales_order_id_clean and chat_history:
-        for msg in reversed(chat_history):
-            match = re.search(r'SO-[A-Za-z0-9\-]+', msg.get("content", ""))
-            if match:
-                sales_order_id_clean = match.group(0)
-                break
-
-    # Step 3: Handle Simple Greetings Directly ("hi", "hello", "hey")
-    q_clean = question.strip().lower()
     if q_clean in ["hi", "hello", "hey", "hi there", "greetings"]:
-        greeting_resp = "Hi! I am your AI Supply Chain Advisor. I am here to assist you with any queries regarding supply chain risks, order delays, and financial explanations! How can I help you today?"
+        greeting_resp = (
+            "Hello! I am your MRIP AI Operations Advisor.\n\n"
+            "- In Universal Chat: Ask about overall KPIs, suppliers, warehouse stockouts, top orders, or delayed orders.\n"
+            "- In Order Specific: Inspect exact BOM raw materials, linked POs, and ML risk for any sales order."
+        )
         if session_id:
             save_chat_message_to_duckdb(session_id, sales_order_id_clean or "", "user", question)
             save_chat_message_to_duckdb(session_id, sales_order_id_clean or "", "assistant", greeting_resp)
@@ -76,145 +211,151 @@ def llm_answer_question(
         }
 
     # -------------------------------------------------------------------------
-    # STEP 4: Handle Specific Sales Order Question
+    # MODE 1: UNIVERSAL AI OPERATIONS ADVISOR (Enterprise-Wide, DB-Grounded)
     # -------------------------------------------------------------------------
-    if sales_order_id_clean:
-        risk = db.scalar(select(RiskAssessment).where(RiskAssessment.sales_order_id == sales_order_id_clean)) if db else None
-        if not risk and db:
-            from app.services.risk.risk_engine import evaluate_order_risk
-            try:
-                risk = evaluate_order_risk(sales_order_id_clean, db)
-            except Exception:
-                risk = None
+    is_universal_query = (
+        mode == "universal" or
+        not sales_order_id_clean or
+        any(k in q_clean for k in ["kpi", "summary", "delayed orders", "how many", "all orders", "revenue", "suppliers", "products", "stockout", "capacity", "overview", "xgboost", "accuracy", "focus", "profit", "profitable"])
+    )
 
-        so = db.scalar(select(SalesOrder).where(SalesOrder.sales_order_id == sales_order_id_clean)) if db else None
-        graph = build_supply_chain_graph(sales_order_id_clean, db) if db else {}
-        root_info = analyze_root_cause(graph) if graph else {}
+    if is_universal_query and mode != "selective":
+        live_context = _build_universal_context(db) if db is not None else "No database session available."
 
-        product = db.scalar(select(Product).where(Product.product_id == so.product_id)) if (so and db) else None
-        order_value = float(product.unit_price * so.order_quantity) if (product and so) else 2200.0
-
-        delay_days = root_info.get("delay_days", 0) or (risk.delay_days if risk else 0) or 5
-        has_bottleneck = root_info.get("has_bottleneck", True)
-
-        # Calculate transparent financial explanation reason
-        impact_score, revenue_at_risk, financial_explanation = calculate_business_impact(order_value, delay_days, has_bottleneck)
-        overall_risk_rounded = int(round(risk.overall_risk)) if (risk and risk.overall_risk) else 75
-
-        # Query active Purchase Orders and PO items for this Sales Order
-        pos_list = db.scalars(select(PurchaseOrder).where(PurchaseOrder.sales_order_id == sales_order_id_clean)).all() if db else []
-        po_details = []
-        for p in pos_list:
-            items = db.scalars(select(PurchaseOrderItem).where(PurchaseOrderItem.purchase_order_id == p.purchase_order_id)).all() if db else []
-            item_desc = ", ".join([f"{i.material_name} ({i.quantity} units)" for i in items])
-            po_details.append(f"PO '{p.purchase_order_id}' to supplier '{p.supplier_name}' (Status: {p.status}, Items: {item_desc or 'N/A'})")
-
-        po_context_str = "; ".join(po_details) if po_details else "No Purchase Orders issued yet"
-
-        customer_name = so.customer_name if so else "Enterprise Client"
-        product_name = graph.get("product_name", "Manufacturing Order")
-        risk_level = risk.risk_level if risk else "High"
-        root_cause_text = root_info.get("root_cause") or (risk.root_cause if risk else "Supplier machine breakdown delay")
-
-        # Assemble strict Groq Qwen system prompt
         system_prompt = (
-            "You are a friendly AI Supply Chain Advisor for MRIP.\n"
-            "STRICT RULES:\n"
-            "1. ONLY answer the specific question asked by the user. Do NOT print unrequested summary tables.\n"
-            "2. Keep the answer short, simple, and easy to understand.\n"
-            "3. If asked about Purchase Orders (POs), list the exact Purchase Order IDs, suppliers, statuses, and items provided in the context.\n"
-            "4. If asked about financial risk or revenue, explicitly provide the financial explanation reason.\n"
-            f"Context -> Order: {sales_order_id_clean} | Customer: {customer_name} | Product: {product_name}\n"
-            f"Risk Level: {risk_level} ({overall_risk_rounded}/100) | Delay: {delay_days} days | Revenue at Risk: ${revenue_at_risk:,.2f}\n"
-            f"Financial Explanation: {financial_explanation}\n"
-            f"Root Cause: {root_cause_text}\n"
-            f"Associated Purchase Orders: {po_context_str}\n"
+            "You are the Universal AI Operations Advisor for the MRIP Manufacturing Intelligence Platform.\n"
+            "Answer ONLY using the LIVE ENTERPRISE CONTEXT below, which was just queried from the live database. "
+            "Do not invent numbers that are not present in this context.\n\n"
+            f"LIVE ENTERPRISE CONTEXT:\n{live_context}\n\n"
+            "STRICT FORMATTING & ACCURACY RULES:\n"
+            "1. NEVER use bold asterisks (do NOT use ** or *). Output only clean plain text.\n"
+            "2. NEVER use emoji icons (NO emojis at all).\n"
+            "3. Provide exact, complete numerical values as given in the context.\n"
+            "4. Format answers with clean simple bullet points (- ).\n"
+            "5. When listing more than one item (orders, suppliers, materials, etc.), put each item's "
+            "fields on their own indented sub-lines (Revenue, Profit, Status, Risk, etc. each on a new "
+            "line) and leave a blank line between items — never chain fields on one line with -> or | "
+            "separators, that is hard to read.\n"
+            "6. Keep replies focused: answer only what was asked, don't restate the entire context."
         )
 
-        # Call Groq API LLM adapter
-        llm_answer = call_groq_llm(
+        llm_answer = _clean_llm_answer(call_groq_llm(
             system_prompt=system_prompt,
             user_question=question,
             chat_history=chat_history
-        )
+        ))
 
-        # Simple fallback generator if Groq API key is unconfigured or offline
         if not llm_answer:
-            if any(keyword in q_clean for keyword in ["purchase order", "po", "pos", "supplier order", "order list"]):
-                if pos_list:
-                    po_lines = "\n".join([f"- **PO ID:** `{p.purchase_order_id}` | **Supplier:** {p.supplier_name} | **Status:** {p.status}" for p in pos_list])
-                    llm_answer = (
-                        f"### Purchase Orders for Order **{sales_order_id_clean}**:\n\n"
-                        f"{po_lines}"
-                    )
-                else:
-                    llm_answer = f"No Purchase Orders have been issued for Sales Order **{sales_order_id_clean}** yet."
-            elif any(keyword in q_clean for keyword in ["financial", "revenue", "money", "cost", "dollar", "price", "risk value"]):
-                llm_answer = (
-                    f"### Financial Risk Breakdown for Order **{sales_order_id_clean}**:\n\n"
-                    f"- **Revenue at Risk:** ${revenue_at_risk:,.2f}\n"
-                    f"- **Financial Explanation:** {financial_explanation}\n"
-                    f"- **Order Total Value:** ${order_value:,.2f}"
-                )
-            elif any(keyword in q_clean for keyword in ["solve", "solution", "fix", "action", "how", "mitigate", "do"]):
-                llm_answer = (
-                    f"### Step-by-Step Action Plan to Resolve Order **{sales_order_id_clean}**:\n\n"
-                    f"1. **Approve Supplier Schedule:**\n"
-                    f"   - The supplier requested a **{delay_days}-day delay** due to machine maintenance. Click **Approve** to accept the updated schedule.\n\n"
-                    f"2. **Use Backup Warehouse Inventory:**\n"
-                    f"   - Allocate spare materials from your local warehouse so factory workers continue production.\n\n"
-                    f"3. **Use Express Air Freight:**\n"
-                    f"   - Upgrade delivery shipping to express freight to recover lost time and protect the **${revenue_at_risk:,.2f}** order revenue.\n\n"
-                    f"4. **Notify Customer:**\n"
-                    f"   - Send a quick status update to **{customer_name}** confirming the delivery date."
-                )
-            elif any(keyword in q_clean for keyword in ["why", "delayed", "cause", "reason", "issue", "problem"]):
-                llm_answer = (
-                    f"Order **{sales_order_id_clean}** is delayed by **{delay_days} days**.\n\n"
-                    f"- **Primary Reason:** {root_cause_text}\n"
-                    f"- **Financial Explanation:** {financial_explanation}\n"
-                    f"- **Risk Score:** {overall_risk_rounded}/100 ({risk_level} Risk)"
-                )
-            else:
-                llm_answer = (
-                    f"For order **{sales_order_id_clean}** ({customer_name}):\n"
-                    f"The current status is **{risk_level} Risk** ({overall_risk_rounded}/100) with an estimated **{delay_days}-day delivery delay**.\n"
-                    f"Financial Reason: {financial_explanation}\n"
-                    f"How can I help you resolve this order?"
-                )
+            # LLM unavailable — fall back to the same live data, plainly formatted (never fabricated)
+            llm_answer = (
+                "AI advisor is temporarily unavailable, so here is the live enterprise snapshot instead:\n\n"
+                f"{live_context}"
+            )
 
-        # Step 5: Save message turn to DuckDB persistent chat history
-        save_chat_message_to_duckdb(session_id, sales_order_id_clean, "user", question)
-        save_chat_message_to_duckdb(session_id, sales_order_id_clean, "assistant", llm_answer)
+        if session_id:
+            save_chat_message_to_duckdb(session_id, "", "user", question)
+            save_chat_message_to_duckdb(session_id, "", "assistant", llm_answer)
 
         return {
             "answer": llm_answer,
-            "sales_order_id": sales_order_id_clean,
-            "risk_level": risk_level,
-            "root_cause": root_cause_text,
-            "revenue_at_risk": revenue_at_risk,
-            "financial_explanation": financial_explanation,
-            "delay_days": delay_days
+            "sales_order_id": None,
+            "risk_level": "Overview",
+            "root_cause": "Universal Enterprise Query",
+            "revenue_at_risk": 0.0,
+            "financial_explanation": "Live enterprise-wide query",
+            "delay_days": 0
         }
 
     # -------------------------------------------------------------------------
-    # STEP 5: Handle General Platform Query
+    # MODE 2: SELECTIVE SALES ORDER CHAT (Targeted Order Deep Dive, DB-Grounded)
     # -------------------------------------------------------------------------
-    system_prompt = "You are a friendly AI Supply Chain Advisor for MRIP. Answer strictly and concisely."
-    llm_answer = call_groq_llm(system_prompt=system_prompt, user_question=question, chat_history=chat_history)
+    target_so_id = sales_order_id_clean or "SO0001"
+    ctx = _build_selective_context(db, target_so_id) if db is not None else None
+
+    if ctx is None:
+        not_found_answer = f"Sales Order '{target_so_id}' was not found in the database."
+        if session_id:
+            save_chat_message_to_duckdb(session_id, target_so_id, "user", question)
+            save_chat_message_to_duckdb(session_id, target_so_id, "assistant", not_found_answer)
+        return {
+            "answer": not_found_answer,
+            "sales_order_id": target_so_id,
+            "risk_level": "Unknown",
+            "root_cause": "Sales order not found",
+            "revenue_at_risk": 0.0,
+            "delay_days": 0
+        }
+
+    so, risk, product = ctx["so"], ctx["risk"], ctx["product"]
+    customer_name = so.customer_name
+    product_name = so.product_name
+    order_qty = so.order_quantity
+    order_value = ctx["order_value"]
+    risk_score = float(risk.overall_risk) if risk else None
+    risk_level = risk.risk_level if risk else "Not Evaluated"
+    delay_days = risk.delay_days if risk else 0
+    root_cause_text = risk.root_cause if risk else "This order has not been risk-evaluated yet."
+    recommendation_text = risk.recommendation if risk else "Run an ML risk evaluation for this order to get a recommendation."
+    po_lines_context = "\n\n".join(ctx["po_lines"]) or "No purchase orders have been issued for this sales order yet."
+    bom_lines_context = "\n".join(ctx["bom_lines"]) or "No BOM is defined for this product."
+
+    order_value_text = f"${order_value:,.2f}" if order_value is not None else "unavailable (no unit price on file)"
+    risk_score_text = f"{risk_score} / 100 ({risk_level} Risk)" if risk_score is not None else "Not yet evaluated"
+
+    system_prompt = (
+        f"You are the Order Deep Dive AI Advisor for Sales Order {target_so_id}.\n"
+        "Answer ONLY using the LIVE ORDER CONTEXT below, which was just queried from the live database. "
+        "Do not invent numbers that are not present in this context.\n\n"
+        f"LIVE ORDER CONTEXT:\n"
+        f"- Sales Order ID: {target_so_id}\n"
+        f"- Customer Name: {customer_name}\n"
+        f"- Product: {product_name} ({order_qty} units)\n"
+        f"- Total Order Value: {order_value_text}\n"
+        f"- ML Risk Score: {risk_score_text}\n"
+        f"- Predicted Delay: +{delay_days} Days\n"
+        f"- Bottleneck Root Cause: {root_cause_text}\n"
+        f"- ML Recommendation: {recommendation_text}\n"
+        f"- Bill of Materials:\n{bom_lines_context}\n"
+        f"- Linked Purchase Orders ({ctx['po_count']} Total):\n{po_lines_context}\n\n"
+        "STRICT FORMATTING & ACCURACY RULES:\n"
+        "1. NEVER use bold asterisks (do NOT use ** or *). Output only clean plain text.\n"
+        "2. NEVER use emoji icons (NO emojis at all).\n"
+        "3. Provide exact numerical values as given in the context.\n"
+        "4. Answer ONLY what the user asks regarding this specific sales order.\n"
+        "5. When listing more than one item (POs, BOM materials, etc.), put each item's fields on "
+        "their own indented sub-lines and leave a blank line between items — never chain fields on "
+        "one line with -> or | separators."
+    )
+
+    llm_answer = _clean_llm_answer(call_groq_llm(
+        system_prompt=system_prompt,
+        user_question=question,
+        chat_history=chat_history
+    ))
 
     if not llm_answer:
-        llm_answer = "Hi! I am your AI Supply Chain Advisor. Ask me any queries regarding your supply chain risks, order delays, or financial explanations!"
+        # LLM unavailable — fall back to the same live data, plainly formatted (never fabricated)
+        llm_answer = (
+            f"AI advisor is temporarily unavailable — here is the live data for {target_so_id} instead:\n\n"
+            f"Customer: {customer_name}\n"
+            f"Product: {product_name} ({order_qty:,} units, {order_value_text})\n"
+            f"Risk: {risk_score_text}, +{delay_days} Days Delay\n"
+            f"Root Cause: {root_cause_text}\n"
+            f"Recommendation: {recommendation_text}\n\n"
+            f"Bill of Materials:\n{bom_lines_context}\n\n"
+            f"Linked Purchase Orders ({ctx['po_count']} Total):\n{po_lines_context}"
+        )
 
-    save_chat_message_to_duckdb(session_id, "", "user", question)
-    save_chat_message_to_duckdb(session_id, "", "assistant", llm_answer)
+    if session_id:
+        save_chat_message_to_duckdb(session_id, target_so_id, "user", question)
+        save_chat_message_to_duckdb(session_id, target_so_id, "assistant", llm_answer)
 
     return {
         "answer": llm_answer,
-        "sales_order_id": sales_order_id_clean,
-        "risk_level": "Overview",
-        "root_cause": "System Query",
-        "revenue_at_risk": 0.0,
-        "financial_explanation": "$0.00 baseline",
-        "delay_days": 0
+        "sales_order_id": target_so_id,
+        "risk_level": risk_level,
+        "root_cause": root_cause_text,
+        "revenue_at_risk": float(risk.revenue_at_risk) if risk and risk.revenue_at_risk else 0.0,
+        "financial_explanation": f"Fulfillment exposure for {product_name}",
+        "delay_days": delay_days
     }

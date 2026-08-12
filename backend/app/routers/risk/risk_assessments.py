@@ -48,12 +48,13 @@ def get_graph_root_cause_endpoint(sales_order_id: str, db: Session = Depends(get
 
 
 @router.post("/ask-llm", response_model=LLMQueryResponse)
-def ask_llm_assistant(payload: LLMQueryRequest, db: Session = Depends(get_db), _=Depends(get_current_user)):
+def ask_llm_assistant(payload: LLMQueryRequest, db: Session = Depends(get_db)):
     try:
         chat_hist = [msg.model_dump() for msg in payload.chat_history] if payload.chat_history else None
         return llm_answer_question(
             question=payload.question,
             sales_order_id=payload.sales_order_id,
+            mode=payload.mode or "universal",
             chat_history=chat_hist,
             db=db
         )

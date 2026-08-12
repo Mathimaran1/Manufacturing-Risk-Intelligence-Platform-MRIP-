@@ -8,9 +8,10 @@ class PurchaseOrderCreate(BaseModel):
     sales_order_id: str
     supplier_id: str
     supplier_name: str
-    order_date: date
-    expected_delivery_date: date
-    status: str = "Draft"
+    order_date: Optional[date] = None
+    expected_delivery_date: Optional[date] = None
+    status: str = "Pending"
+    counter_proposal_notes: Optional[str] = "Awaiting supplier confirmation"
 
 class PurchaseOrderUpdate(BaseModel):
     sales_order_id: Optional[str] = None

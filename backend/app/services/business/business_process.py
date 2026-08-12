@@ -11,9 +11,61 @@ from sqlalchemy import select
 
 from app.models import (
     SalesOrder, BOM, Inventory, SupplierMaterial, Supplier,
-    PurchaseOrder, PurchaseOrderItem
+    PurchaseOrder, PurchaseOrderItem, Material
 )
 
+
+def receive_purchase_order_stock(db: Session, purchase_order_id: str) -> None:
+    """Adds a PO's ordered quantity to warehouse stock once it's Accepted —
+    materials arriving is what actually replenishes current_stock; nothing
+    else in the app increases it, so reservations only ever depleted it.
+
+    Landing in the shared available_stock pool alone isn't enough: this PO
+    exists because a specific sales order had a shortage, so that same order
+    gets first claim on the stock it caused to be ordered — otherwise the
+    newly-arrived material just sits in the general pool and any other order
+    could claim it first, leaving the original one waiting indefinitely even
+    though its own procurement already arrived.
+    """
+    items = db.scalars(select(PurchaseOrderItem).where(PurchaseOrderItem.purchase_order_id == purchase_order_id)).all()
+    for item in items:
+        inventory_record = db.scalar(select(Inventory).where(Inventory.material_id == item.material_id))
+        if not inventory_record:
+            continue
+        inventory_record.current_stock += item.quantity
+        inventory_record.available_stock += item.quantity
+
+        # This PO's own quantity belongs to whichever order caused it to be
+        # issued — claim exactly that amount back out of the pool for that
+        # order now, rather than leaving it for whichever order happens to
+        # be evaluated next. Each PO is only ever received once, so this
+        # can't double-reserve across repeated calls.
+        claim_qty = min(item.quantity, inventory_record.available_stock)
+        inventory_record.available_stock -= claim_qty
+        inventory_record.reserved_stock += claim_qty
+
+        recompute_inventory_status(inventory_record, db)
+
+    po = db.scalar(select(PurchaseOrder).where(PurchaseOrder.purchase_order_id == purchase_order_id))
+    if po and po.sales_order_id:
+        sales_order = db.scalar(select(SalesOrder).where(SalesOrder.sales_order_id == po.sales_order_id))
+        if sales_order and sales_order.status == "Pending Supplier":
+            process_sales_order_logic(po.sales_order_id, db)
+
+
+def recompute_inventory_status(inventory_record: Inventory, db: Session) -> None:
+    """Derives inventory_status from live available_stock vs. the material's
+    reorder_level, since nothing else in the app ever recomputes this field —
+    it was previously just a frozen value copied from the original seed CSV."""
+    material = db.scalar(select(Material).where(Material.material_id == inventory_record.material_id))
+    reorder_level = material.reorder_level if material else 10
+
+    if inventory_record.available_stock <= reorder_level:
+        inventory_record.inventory_status = "Critical Stock"
+    elif inventory_record.available_stock <= reorder_level * 2:
+        inventory_record.inventory_status = "Low Stock"
+    else:
+        inventory_record.inventory_status = "Normal"
 
 
 def generate_id(prefix: str) -> str:
@@ -49,10 +101,14 @@ def process_sales_order_logic(sales_order_id: str, db: Session):
             if available_stock >= total_quantity_needed:
                 inventory_record.available_stock -= total_quantity_needed
                 inventory_record.reserved_stock += total_quantity_needed
+                inventory_record.current_stock = inventory_record.available_stock + inventory_record.reserved_stock
+                recompute_inventory_status(inventory_record, db)
             else:
                 if available_stock > 0:
-                    inventory_record.available_stock -= available_stock
                     inventory_record.reserved_stock += available_stock
+                    inventory_record.available_stock = 0
+                    inventory_record.current_stock = inventory_record.available_stock + inventory_record.reserved_stock
+                    recompute_inventory_status(inventory_record, db)
                 shortages_found = True
 
         if not shortages_found:
@@ -107,6 +163,9 @@ def process_sales_order_logic(sales_order_id: str, db: Session):
             })
 
     if not shortages:
+        if sales_order.status != "In Production":
+            sales_order.status = "In Production"
+            db.commit()
         return {
             "status": "success",
             "message": f"All material requirements for Sales Order '{sales_order_id}' are fulfilled by warehouse stock & Purchase Orders.",
@@ -171,6 +230,15 @@ def recommend_suppliers(material_id: str, required_qty: int, db: Session):
             Supplier.status == "Active"
         )
     ).all()
+
+    # Deduplicate supplier entries by supplier_id (keeping the primary entry per supplier)
+    seen_sup_ids = set()
+    unique_suppliers_raw = []
+    for sm in suppliers_raw:
+        if sm.supplier_id not in seen_sup_ids:
+            seen_sup_ids.add(sm.supplier_id)
+            unique_suppliers_raw.append(sm)
+    suppliers_raw = unique_suppliers_raw
 
     if not suppliers_raw:
         # Fallback to active suppliers if unlinked

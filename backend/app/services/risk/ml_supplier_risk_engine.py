@@ -57,14 +57,18 @@ def predict_supplier_risk_ml(
     lead_counter_risk = (float(lead_time) / 30.0) * counter_rate
 
     features_df = pd.DataFrame([{
-        "trust_score": float(trust_score),
-        "total_orders": int(total_orders),
-        "rejection_rate": rejection_rate,
-        "counter_proposal_rate": counter_rate,
-        "lead_time": int(lead_time),
-        "order_quantity": int(order_quantity),
-        "trust_rejection_risk": trust_rejection_risk,
-        "lead_counter_risk": lead_counter_risk
+        "Supplier_Tier": 1 if trust_score > 80 else (2 if trust_score > 60 else 3),
+        "Financial_Stability_Score": float(trust_score),
+        "On_Time_Delivery_Rate": float(max(10.0, 100.0 - (rejection_rate * 100.0))),
+        "Defect_Rate": float(rejection_rate * 10.0),
+        "Geopolitical_Risk_Index": 20.0,
+        "Lead_Time_Days": int(lead_time),
+        "Alternative_Suppliers_Available": 2,
+        "Contract_Length_Months": 12,
+        "Environmental_Compliance": 1 if trust_score > 50 else 0,
+        "Previous_Disruptions": int(rejected_orders),
+        "Delivery_Quality_Index": float(trust_score),
+        "Supplier_Dependency_Score": float(counter_rate * 100.0)
     }])
 
     per_model_predictions = {}
@@ -99,11 +103,10 @@ def predict_supplier_risk_ml(
     ensemble_class_name = classes[ensemble_class_idx]
     ensemble_confidence = float(ensemble_probs[ensemble_class_idx])
 
-    ml_risk_score = (
-        ensemble_probs[0] * 15.0 +
-        ensemble_probs[1] * 50.0 +
-        ensemble_probs[2] * 85.0
-    )
+    if len(classes) == 2:
+        ml_risk_score = ensemble_probs[0] * 10.0 + ensemble_probs[1] * 85.0
+    else:
+        ml_risk_score = ensemble_probs[0] * 15.0 + ensemble_probs[1] * 50.0 + ensemble_probs[min(2, len(classes)-1)] * 85.0
 
     return {
         "ensemble_risk_level": ensemble_class_name,

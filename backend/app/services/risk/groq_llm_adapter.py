@@ -6,6 +6,7 @@
 # ==============================================================================
 
 import os
+import re
 from typing import Dict, Any, Optional, List
 from groq import Groq
 from app.config import get_settings
@@ -35,7 +36,7 @@ def call_groq_llm(
 
     settings = get_settings()
     api_key = settings.GROQ_API_KEY.strip()
-    selected_model = model or settings.GROQ_MODEL or "qwen/qwen3.6-27b"
+    selected_model = model or settings.GROQ_MODEL or "llama-3.3-70b-versatile"
 
     # Step B: Return fallback if Groq API Key is missing
     if not api_key:
@@ -51,12 +52,12 @@ def call_groq_llm(
         # Step E: Append past conversation history for multi-turn dialogue
         if chat_history:
             for msg in chat_history:
-                messages.append({"role": msg["role"], "content": msg["content"]})
+                messages.append({"role": msg.get("role", "user"), "content": msg.get("content", "")})
 
         # Step F: Append current user question
         messages.append({"role": "user", "content": user_question})
 
-        # Step G: Call Groq Chat Completions API with Qwen parameters
+        # Step G: Call Groq Chat Completions API
         completion = client.chat.completions.create(
             model=selected_model,
             messages=messages,
@@ -68,12 +69,8 @@ def call_groq_llm(
         answer = completion.choices[0].message.content
         if answer:
             answer = answer.strip()
-            # Clean reasoning tags if model outputs <think> sections
-            if "<think>" in answer and "</think>" in answer:
-                answer = answer.split("</think>")[-1].strip()
-
-            # Sanitize unprintable Windows Unicode / emojis for console hygiene
-            answer = answer.encode("ascii", "ignore").decode("ascii").strip()
+            # Clean reasoning tags if model outputs <think> sections (both complete and unclosed)
+            answer = re.sub(r'<think>[\s\S]*?(?:</think>|$)', '', answer, flags=re.IGNORECASE).strip()
 
             # Step H: Cache answer in DuckDB for future instant queries
             if not chat_history and answer:

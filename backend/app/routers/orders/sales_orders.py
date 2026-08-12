@@ -12,16 +12,22 @@ from datetime import date
 from app.database import get_db
 from app.models import SalesOrder
 from app.schemas.data import SalesOrderCreate, SalesOrderUpdate, SalesOrderResponse, SalesOrderFilter
-from app.services.auth import get_current_user
+from app.services.business.business_process import process_sales_order_logic
+from app.services.audit import log_audit_event
 
 router = APIRouter()
+
+
+@router.get("/", response_model=list[SalesOrderResponse])
+def get_all_sales_orders(db: Session = Depends(get_db)):
+    """Fetch all Sales Orders directly from PostgreSQL Database in Descending Order (Newest First)."""
+    return db.scalars(select(SalesOrder).order_by(SalesOrder.sales_order_id.desc())).all()
 
 
 @router.post("/search", response_model=list[SalesOrderResponse])
 def search_sales_orders(
     filters: SalesOrderFilter,
     db: Session = Depends(get_db),
-    _=Depends(get_current_user),
 ):
     stmt = select(SalesOrder)
 
@@ -39,19 +45,21 @@ def search_sales_orders(
     if filters.toDate:
         stmt = stmt.where(SalesOrder.order_date <= filters.toDate)
 
-    sort_column = getattr(SalesOrder, filters.sort, None) if filters.sort else SalesOrder.order_date
+    sort_column = getattr(SalesOrder, filters.sort, None) if filters.sort else SalesOrder.sales_order_id
     if sort_column is not None:
-        if filters.order == "desc":
-            stmt = stmt.order_by(sort_column.desc())
-        else:
+        if filters.order == "asc":
             stmt = stmt.order_by(sort_column.asc())
+        else:
+            stmt = stmt.order_by(sort_column.desc())
+    else:
+        stmt = stmt.order_by(SalesOrder.sales_order_id.desc())
 
     skip = (filters.page - 1) * filters.size
     return db.scalars(stmt.offset(skip).limit(filters.size)).all()
 
 
 @router.get("/{salesOrderId}", response_model=SalesOrderResponse)
-def get_sales_order(salesOrderId: str, db: Session = Depends(get_db), _=Depends(get_current_user)):
+def get_sales_order(salesOrderId: str, db: Session = Depends(get_db)):
     so = db.scalar(select(SalesOrder).where(SalesOrder.sales_order_id == salesOrderId))
     if not so:
         raise HTTPException(status_code=404, detail="Sales order not found")
@@ -59,7 +67,7 @@ def get_sales_order(salesOrderId: str, db: Session = Depends(get_db), _=Depends(
 
 
 @router.post("/", response_model=SalesOrderResponse, status_code=201)
-def create_sales_order(payload: SalesOrderCreate, db: Session = Depends(get_db), _=Depends(get_current_user)):
+def create_sales_order(payload: SalesOrderCreate, db: Session = Depends(get_db)):
     if db.scalar(select(SalesOrder).where(SalesOrder.sales_order_id == payload.sales_order_id)):
         raise HTTPException(status_code=400, detail="Sales order ID already exists")
         
@@ -67,40 +75,23 @@ def create_sales_order(payload: SalesOrderCreate, db: Session = Depends(get_db),
     db.add(so)
     db.commit()
     db.refresh(so)
-    return so
 
+    # Reserve available warehouse stock against this order's BOM requirements
+    # immediately, so Inventory reflects the new order right away instead of
+    # staying frozen until someone manually evaluates it. A failure here must
+    # not undo the order itself — it was already committed successfully.
+    try:
+        process_sales_order_logic(so.sales_order_id, db)
+        db.refresh(so)
+    except Exception:
+        db.rollback()
 
-@router.put("/{salesOrderId}", response_model=SalesOrderResponse)
-def update_sales_order(salesOrderId: str, payload: SalesOrderUpdate, db: Session = Depends(get_db), _=Depends(get_current_user)):
-    so = db.scalar(select(SalesOrder).where(SalesOrder.sales_order_id == salesOrderId))
-    if not so:
-        raise HTTPException(status_code=404, detail="Sales order not found")
-        
-    for field, value in payload.model_dump(exclude_unset=True).items():
-        setattr(so, field, value)
-        
+    log_audit_event(
+        db, category="Sales Orders", action="Sales Order Created",
+        performed_by=f"customer intake ({so.customer_name})",
+        details=f"Created {so.sales_order_id} for {so.product_name} x{so.order_quantity} units. Status: {so.status}.",
+        severity="Info"
+    )
     db.commit()
-    db.refresh(so)
+
     return so
-
-
-@router.delete("/{salesOrderId}", status_code=204)
-def delete_sales_order(salesOrderId: str, db: Session = Depends(get_db), _=Depends(get_current_user)):
-    so = db.scalar(select(SalesOrder).where(SalesOrder.sales_order_id == salesOrderId))
-    if not so:
-        raise HTTPException(status_code=404, detail="Sales order not found")
-        
-    db.delete(so)
-    db.commit()
-    return None
-
-
-@router.post("/{sales_order_id}/process")
-def process_sales_order(sales_order_id: str, db: Session = Depends(get_db), _=Depends(get_current_user)):
-    from app.services.business.business_process import process_sales_order_logic
-    
-    result = process_sales_order_logic(sales_order_id, db)
-    if result.get("status") == "error":
-        raise HTTPException(status_code=400, detail=result["message"])
-        
-    return result

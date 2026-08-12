@@ -15,10 +15,11 @@ from app.models.orders.purchase_order import PurchaseOrder
 from app.models.orders.purchase_order_item import PurchaseOrderItem
 from app.models.risk.risk_assessment import RiskAssessment
 from app.models.risk.notification import Notification
+from app.models.audit.audit_log import AuditLog
 
 __all__ = [
     "User", "Product", "Material", "BOM", "Inventory",
     "Supplier", "SupplierMaterial", "SalesOrder",
     "PurchaseOrder", "PurchaseOrderItem",
-    "RiskAssessment", "Notification",
+    "RiskAssessment", "Notification", "AuditLog",
 ]

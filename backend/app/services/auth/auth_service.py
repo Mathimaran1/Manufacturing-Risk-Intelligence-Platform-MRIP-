@@ -57,6 +57,7 @@ def get_current_user(
         headers={"WWW-Authenticate": "Bearer"},
     )
     token = auth_credentials.credentials
+
     try:
         payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.JWT_ALGORITHM])
         username: str = payload.get("sub")
@@ -78,5 +79,15 @@ def get_admin_user(current_user: User = Depends(get_current_user)) -> User:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Admin privileges required",
+        )
+    return current_user
+
+
+def get_supplier_user(current_user: User = Depends(get_current_user)) -> User:
+    """FastAPI dependency — require a supplier account with a linked supplier_id."""
+    if current_user.role != "supplier" or not current_user.supplier_id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Supplier account required",
         )
     return current_user

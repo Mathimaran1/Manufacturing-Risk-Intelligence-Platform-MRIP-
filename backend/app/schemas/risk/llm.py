@@ -10,6 +10,7 @@ class ChatMessage(BaseModel):
 class LLMQueryRequest(BaseModel):
     question: str
     sales_order_id: Optional[str] = None
+    mode: Optional[str] = "universal"
     chat_history: Optional[List[ChatMessage]] = None
 
 

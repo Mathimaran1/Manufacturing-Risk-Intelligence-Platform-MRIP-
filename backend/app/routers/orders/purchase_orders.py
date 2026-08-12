@@ -10,18 +10,26 @@ from typing import Optional
 from datetime import date
 
 from app.database import get_db
-from app.models import PurchaseOrder
+from app.models import PurchaseOrder, User
 from app.schemas.data import PurchaseOrderCreate, PurchaseOrderUpdate, PurchaseOrderResponse, PurchaseOrderFilter
 from app.services.auth import get_current_user
 
 router = APIRouter()
 
 
+@router.get("/", response_model=list[PurchaseOrderResponse])
+def get_all_purchase_orders(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    """Fetch Purchase Orders — suppliers only ever see their own; admins see all."""
+    stmt = select(PurchaseOrder).order_by(PurchaseOrder.purchase_order_id.asc())
+    if current_user.role == "supplier":
+        stmt = stmt.where(PurchaseOrder.supplier_id == current_user.supplier_id)
+    return db.scalars(stmt).all()
+
+
 @router.post("/search", response_model=list[PurchaseOrderResponse])
 def search_purchase_orders(
     filters: PurchaseOrderFilter,
     db: Session = Depends(get_db),
-    _=Depends(get_current_user),
 ):
     from app.models import RiskAssessment
 
@@ -48,7 +56,7 @@ def search_purchase_orders(
 
 
 @router.get("/{purchaseOrderId}", response_model=PurchaseOrderResponse)
-def get_purchase_order(purchaseOrderId: str, db: Session = Depends(get_db), _=Depends(get_current_user)):
+def get_purchase_order(purchaseOrderId: str, db: Session = Depends(get_db)):
     po = db.scalar(select(PurchaseOrder).where(PurchaseOrder.purchase_order_id == purchaseOrderId))
     if not po:
         raise HTTPException(status_code=404, detail="Purchase order not found")
@@ -56,37 +64,19 @@ def get_purchase_order(purchaseOrderId: str, db: Session = Depends(get_db), _=De
 
 
 @router.post("/", response_model=PurchaseOrderResponse, status_code=201)
-def create_purchase_order(payload: PurchaseOrderCreate, db: Session = Depends(get_db), _=Depends(get_current_user)):
+def create_purchase_order(payload: PurchaseOrderCreate, db: Session = Depends(get_db)):
     if db.scalar(select(PurchaseOrder).where(PurchaseOrder.purchase_order_id == payload.purchase_order_id)):
         raise HTTPException(status_code=400, detail="Purchase order ID already exists")
         
-    po = PurchaseOrder(**payload.model_dump())
+    po_data = payload.model_dump()
+    if not po_data.get("order_date"):
+        po_data["order_date"] = date.today()
+    if not po_data.get("expected_delivery_date"):
+        from datetime import timedelta
+        po_data["expected_delivery_date"] = date.today() + timedelta(days=14)
+
+    po = PurchaseOrder(**po_data)
     db.add(po)
     db.commit()
     db.refresh(po)
     return po
-
-
-@router.put("/{purchaseOrderId}", response_model=PurchaseOrderResponse)
-def update_purchase_order(purchaseOrderId: str, payload: PurchaseOrderUpdate, db: Session = Depends(get_db), _=Depends(get_current_user)):
-    po = db.scalar(select(PurchaseOrder).where(PurchaseOrder.purchase_order_id == purchaseOrderId))
-    if not po:
-        raise HTTPException(status_code=404, detail="Purchase order not found")
-        
-    for field, value in payload.model_dump(exclude_unset=True).items():
-        setattr(po, field, value)
-        
-    db.commit()
-    db.refresh(po)
-    return po
-
-
-@router.delete("/{purchaseOrderId}", status_code=204)
-def delete_purchase_order(purchaseOrderId: str, db: Session = Depends(get_db), _=Depends(get_current_user)):
-    po = db.scalar(select(PurchaseOrder).where(PurchaseOrder.purchase_order_id == purchaseOrderId))
-    if not po:
-        raise HTTPException(status_code=404, detail="Purchase order not found")
-        
-    db.delete(po)
-    db.commit()
-    return None
