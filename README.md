@@ -327,16 +327,5 @@ This project includes automated checks via **Azure Pipelines** (`azure-pipelines
 2. **Backend Integrity**: Validates Python dependencies, imports, and runs unit tests.
 3. **Frontend Quality**: Runs `oxlint` static code analysis and executes `vite build` production compilation.
 
----
 
-## 👥 Program & Contact Info
 
-- **Project Code**: CP06
-- **Program**: PACE26
-- **Lead / Owner**: Srimathi Maran
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
