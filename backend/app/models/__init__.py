@@ -13,6 +13,7 @@ from app.models.supplier.supplier_material import SupplierMaterial
 from app.models.orders.sales_order import SalesOrder
 from app.models.orders.purchase_order import PurchaseOrder
 from app.models.orders.purchase_order_item import PurchaseOrderItem
+from app.models.orders.sales_order_reservation import SalesOrderReservation
 from app.models.risk.risk_assessment import RiskAssessment
 from app.models.risk.notification import Notification
 from app.models.audit.audit_log import AuditLog
@@ -20,6 +21,6 @@ from app.models.audit.audit_log import AuditLog
 __all__ = [
     "User", "Product", "Material", "BOM", "Inventory",
     "Supplier", "SupplierMaterial", "SalesOrder",
-    "PurchaseOrder", "PurchaseOrderItem",
+    "PurchaseOrder", "PurchaseOrderItem", "SalesOrderReservation",
     "RiskAssessment", "Notification", "AuditLog",
 ]

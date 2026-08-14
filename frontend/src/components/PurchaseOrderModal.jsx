@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   createPurchaseOrder, createPurchaseOrderItem, getSalesOrders, getInventory, getPurchaseOrders,
-  getBOMComponentsForProduct, getSupplierRecommendation, getPurchaseOrderItemsByMaterial, getMaterials
+  getBOMComponentsForProduct, getSupplierRecommendation, getMaterials
 } from '../services/mripService';
 
 // Helper: Get available warehouse inventory stock for a BOM raw material
@@ -18,7 +18,12 @@ const getInventoryStockForMaterial = (matName, matId, invList) => {
   });
 
   if (found) {
-    const val = found.CurrentStock ?? found.current_stock ?? found.available_stock ?? found.AvailableStock ?? found.quantity;
+    // available_stock is what's actually free to allocate to a NEW order —
+    // current_stock also includes units already committed/reserved to other
+    // orders, so checking it first made materials with heavy existing
+    // commitments (available=0, current>0) look fully in-stock and silently
+    // dropped them from the shortage list a user would otherwise act on.
+    const val = found.available_stock ?? found.AvailableStock ?? found.CurrentStock ?? found.current_stock ?? found.quantity;
     if (val !== undefined && val !== null) return Math.max(0, parseInt(val, 10) || 0);
   }
   return 0;
@@ -29,7 +34,6 @@ const PurchaseOrderModal = ({ isOpen = true, onClose, activeSOId, onPOCreated, o
   const [activeTab, setActiveTab] = useState('auto');
   const [salesOrders, setSalesOrders] = useState([]);
   const [inventory, setInventory] = useState([]);
-  const [livePOs, setLivePOs] = useState([]);
   const [materials, setMaterials] = useState([]);
   const [salesOrderId, setSalesOrderId] = useState('');
   const [selectedSO, setSelectedSO] = useState(null);
@@ -45,13 +49,11 @@ const PurchaseOrderModal = ({ isOpen = true, onClose, activeSOId, onPOCreated, o
       Promise.all([
         getSalesOrders().catch(() => []),
         getInventory().catch(() => []),
-        getPurchaseOrders().catch(() => []),
         getMaterials().catch(() => [])
-      ]).then(([soList, invList, poList, matList]) => {
+      ]).then(([soList, invList, matList]) => {
         const sorted = Array.isArray(soList) ? [...soList] : [];
         setSalesOrders(sorted);
         setInventory(Array.isArray(invList) ? invList : []);
-        setLivePOs(poList || []);
         setMaterials(Array.isArray(matList) ? matList : []);
 
         if (sorted.length > 0) {
@@ -103,12 +105,18 @@ const PurchaseOrderModal = ({ isOpen = true, onClose, activeSOId, onPOCreated, o
         const warehouseStock = getInventoryStockForMaterial(bom.material_name, bom.material_id, inventory);
         const stockAllocated = Math.min(totalRequired, warehouseStock);
         const qtyNeeded = Math.max(0, totalRequired - stockAllocated);
+        // No live supplier quote applies to stock already sitting in the
+        // warehouse — fall back to the material's own catalog cost so
+        // in-stock quantities still show a real value instead of "N/A".
+        const catalogUnitCost = materials.find(m => m.material_id === bom.material_id)?.unit_cost ?? null;
 
         let recommendations = [];
+        let excludedSuppliers = [];
         if (qtyNeeded > 0) {
           try {
             const rec = await getSupplierRecommendation(bom.material_id, qtyNeeded);
             recommendations = rec?.recommendations || [];
+            excludedSuppliers = rec?.excluded_suppliers || [];
           } catch (e) {
             recommendations = [];
           }
@@ -121,9 +129,20 @@ const PurchaseOrderModal = ({ isOpen = true, onClose, activeSOId, onPOCreated, o
             material_name: bom.material_name,
             supplier: null,
             totalRequired, stockAllocated, quantity: 0,
-            unit_cost: null, totalCost: 0
+            unit_cost: catalogUnitCost,
+            // totalCost stays 0 here on purpose — this is stock already owned,
+            // not a new purchase, so it must never add to the real
+            // TOTAL PROCUREMENT AMOUNT. The catalog value is shown separately
+            // in the table as reference-only, not folded into totalAutoCost.
+            totalCost: 0
           });
         } else if (recommendations.length === 0) {
+          // Tell the admin exactly why each real supplier for this material
+          // was excluded (Suspended vs. capacity too small) instead of a
+          // bare "no suppliers" dead end.
+          const noteText = excludedSuppliers.length > 0
+            ? excludedSuppliers.map(s => `${s.supplier_name}: ${s.reason}`).join(' · ')
+            : 'No supplier currently lists this material';
           autoList.push({
             material_id: bom.material_id,
             material_name: bom.material_name,
@@ -131,25 +150,23 @@ const PurchaseOrderModal = ({ isOpen = true, onClose, activeSOId, onPOCreated, o
             totalRequired, stockAllocated, quantity: qtyNeeded,
             unit_cost: null, totalCost: 0,
             noSupplier: true,
-            splitNote: 'No qualified supplier found for this material/quantity'
+            splitNote: noteText
           });
         } else {
-          // Determine remaining live capacity per ranked candidate from real PO + item records
-          const poItemsForMaterial = await getPurchaseOrderItemsByMaterial(bom.material_id);
-          const usedBySupplier = (supplierId) => poItemsForMaterial
-            .filter(item => {
-              const po = livePOs.find(p => p.purchase_order_id === item.purchase_order_id);
-              return po && po.supplier_id === supplierId && po.status !== 'Rejected' && po.status !== 'Cancelled';
-            })
-            .reduce((sum, item) => sum + (parseInt(item.quantity, 10) || 0), 0);
-
+          // Allocate against each ranked candidate's stated capacity directly —
+          // this matches how the backend's own POST /suppliers/recommend already
+          // treats maximum_capacity (a per-request ceiling). An earlier version
+          // subtracted every historical PO ever placed with a supplier from
+          // their capacity, so any supplier with enough order history (which is
+          // most of them, after hundreds of seeded orders) looked permanently
+          // out of capacity for common materials — breaking both Auto and
+          // Manual allocation even when the supplier clearly had room for this
+          // specific order.
           let remainingNeed = qtyNeeded;
           let candidateIdx = 0;
           while (remainingNeed > 0 && candidateIdx < recommendations.length) {
             const candidate = recommendations[candidateIdx];
-            const used = usedBySupplier(candidate.supplier_id);
-            const remainingCapacity = Math.max(0, (candidate.capacity || 0) - used);
-            const allocQty = Math.min(remainingNeed, remainingCapacity);
+            const allocQty = Math.min(remainingNeed, candidate.capacity || 0);
 
             if (allocQty > 0) {
               autoList.push({
@@ -182,6 +199,18 @@ const PurchaseOrderModal = ({ isOpen = true, onClose, activeSOId, onPOCreated, o
           }
         }
 
+        // Always list the full BOM here, same as Auto Allocation Plan, so the
+        // manual table shows the complete picture — including materials fully
+        // (or partially) covered by warehouse stock. A material with stock
+        // already deducted, needing no PO (inStockOnly: true), is shown as an
+        // informational "100% In-Stock" row instead of a "No qualified
+        // suppliers found" placeholder — that was never a real supplier
+        // problem, there was just nothing left to buy. Partially-stocked
+        // materials (like Relay: 158 already in stock, 42 more needed) still
+        // only ask for the remaining shortfall — the stock portion is never
+        // put on a PO. In-stock-only rows are also excluded from the
+        // "Custom PO Table (N)" count and submit button, and are skipped when
+        // actually issuing POs, since there's nothing to submit for them.
         const topRec = recommendations[0];
         customRows.push({
           id: idx + 1,
@@ -191,7 +220,10 @@ const PurchaseOrderModal = ({ isOpen = true, onClose, activeSOId, onPOCreated, o
           supplier_id: topRec?.supplier_id || '',
           quantity: qtyNeeded,
           unit_cost: topRec?.unit_price ?? 0,
-          isStandardBOM: true
+          isStandardBOM: true,
+          inStockOnly: qtyNeeded === 0,
+          stockAllocated,
+          catalogUnitCost
         });
       }
 
@@ -205,7 +237,7 @@ const PurchaseOrderModal = ({ isOpen = true, onClose, activeSOId, onPOCreated, o
 
     computeAllocations();
     return () => { cancelled = true; };
-  }, [salesOrderId, salesOrders, inventory, livePOs]);
+  }, [salesOrderId, salesOrders, inventory, materials]);
 
   // Lazily fetch live supplier options for materials added manually (not part of the BOM)
   useEffect(() => {
@@ -233,6 +265,9 @@ const PurchaseOrderModal = ({ isOpen = true, onClose, activeSOId, onPOCreated, o
 
   const totalAutoCost = autoAllocations.reduce((acc, a) => acc + a.totalCost, 0);
   const totalManualCost = manualRows.reduce((acc, r) => acc + ((parseInt(r.quantity, 10) || 0) * (parseFloat(r.unit_cost) || 0)), 0);
+  // In-stock-only rows are informational (nothing to buy) — the tab count and
+  // the submit button should reflect only the lines that will actually issue a PO.
+  const actionableManualRows = manualRows.filter(r => !r.inStockOnly);
 
   // Compute the next PO id from the real max existing PO number (no assumed baseline)
   const getNextPOCount = async () => {
@@ -457,7 +492,7 @@ const PurchaseOrderModal = ({ isOpen = true, onClose, activeSOId, onPOCreated, o
                 }}
                 onClick={() => setActiveTab('manual')}
               >
-                Custom PO Table ({manualRows.length})
+                Custom PO Table ({actionableManualRows.length})
               </button>
             </div>
           </div>
@@ -515,13 +550,25 @@ const PurchaseOrderModal = ({ isOpen = true, onClose, activeSOId, onPOCreated, o
                     return (
                       <tr key={idx}>
                         <td style={{ fontWeight: 800, color: 'var(--black-primary)', padding: '0.4rem 0.6rem' }}>{alloc.material_name}</td>
-                        <td style={{ fontWeight: 800, color: 'var(--black-primary)', padding: '0.4rem 0.6rem' }}>{alloc.supplier ? alloc.supplier.name : '—'}</td>
                         <td style={{ padding: '0.4rem 0.6rem' }}>
+                          {alloc.supplier ? (
+                            <span style={{ fontWeight: 800, color: 'var(--black-primary)' }}>{alloc.supplier.name}</span>
+                          ) : (
+                            <span style={{ fontWeight: 800, color: 'var(--black-primary)' }}>—</span>
+                          )}
+                        </td>
+                        <td style={{ padding: '0.4rem 0.6rem' }}>
+                          {/* Full exclusion reason (Suspended / capacity shortfall) is on hover — the
+                              badge itself stays short so it doesn't blow out the table layout. */}
                           <span className={`tag-badge ${badgeClass}`} title={alloc.splitNote || ''}>
                             {statusText}
                           </span>
                         </td>
-                        <td style={{ padding: '0.4rem 0.6rem' }}>{alloc.quantity.toLocaleString()} units</td>
+                        <td style={{ padding: '0.4rem 0.6rem' }}>
+                          {poNeeded === 0
+                            ? `${(stock || alloc.totalRequired || 0).toLocaleString()} units (in stock)`
+                            : `${alloc.quantity.toLocaleString()} units`}
+                        </td>
                         <td style={{ padding: '0.4rem 0.6rem' }}>{alloc.unit_cost != null ? `$${alloc.unit_cost.toFixed(2)}` : 'N/A'}</td>
                       </tr>
                     );
@@ -572,6 +619,39 @@ const PurchaseOrderModal = ({ isOpen = true, onClose, activeSOId, onPOCreated, o
                       const cost = parseFloat(row.unit_cost) || 0;
                       const lineTotal = qty * cost;
                       const rankedSuppliers = supplierOptionsByMaterialId[row.material_id] || [];
+
+                      // Fully covered by warehouse stock — informational only,
+                      // no supplier to pick and nothing to submit for this row.
+                      // Laid out in the same columns as every other row (not a
+                      // merged colSpan banner) so the table stays one clean
+                      // grid instead of looking like a stray notice.
+                      if (row.inStockOnly) {
+                        const stockQty = row.stockAllocated || 0;
+                        const refUnitCost = row.catalogUnitCost;
+                        const refLineTotal = refUnitCost != null ? stockQty * refUnitCost : null;
+                        return (
+                          <tr key={row.id} style={{ background: '#F8FAFC' }}>
+                            <td style={{ fontWeight: 800, color: 'var(--black-primary)', padding: '0.4rem 0.6rem' }}>
+                              {row.material}
+                            </td>
+                            <td style={{ padding: '0.4rem 0.6rem' }}>
+                              <span className="tag-badge tag-success" style={{ fontSize: '0.72rem', fontWeight: 600 }}>
+                                In Stock — no PO needed
+                              </span>
+                            </td>
+                            <td style={{ padding: '0.4rem 0.6rem', color: '#475569', fontWeight: 600 }}>
+                              {stockQty.toLocaleString()} units
+                            </td>
+                            <td style={{ padding: '0.4rem 0.6rem', color: '#475569', fontWeight: 600 }}>
+                              {refUnitCost != null ? `$${refUnitCost.toFixed(2)}` : 'N/A'}
+                            </td>
+                            <td style={{ padding: '0.4rem 0.6rem', color: '#475569', fontWeight: 600 }} title="Reference value only — stock already owned, not a new purchase, so this is not counted in the total.">
+                              {refLineTotal != null ? `$${refLineTotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : 'N/A'}
+                            </td>
+                            <td style={{ padding: '0.4rem 0.6rem' }} />
+                          </tr>
+                        );
+                      }
 
                       return (
                         <tr key={row.id}>
@@ -693,9 +773,9 @@ const PurchaseOrderModal = ({ isOpen = true, onClose, activeSOId, onPOCreated, o
                 className="btn-sky"
                 style={{ padding: '0.45rem 1.25rem', fontSize: '0.82rem', fontWeight: 800 }}
                 onClick={handleBulkManualIssue}
-                disabled={loading || manualRows.length === 0}
+                disabled={loading || actionableManualRows.length === 0}
               >
-                {loading ? 'Issuing POs...' : `Confirm & Issue ${manualRows.length} Custom POs`}
+                {loading ? 'Issuing POs...' : `Confirm & Issue ${actionableManualRows.length} Custom POs`}
               </button>
             )}
           </div>

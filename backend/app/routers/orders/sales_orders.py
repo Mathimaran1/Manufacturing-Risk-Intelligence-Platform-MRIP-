@@ -95,3 +95,21 @@ def create_sales_order(payload: SalesOrderCreate, db: Session = Depends(get_db))
     db.commit()
 
     return so
+
+
+@router.post("/{salesOrderId}/recheck-shortages")
+def recheck_shortages(salesOrderId: str, db: Session = Depends(get_db)):
+    """
+    Re-runs shortage detection for an order still gathering materials
+    (Pending / Pending Supplier). The shortage list a user acts on to issue
+    POs is otherwise only ever computed once, at creation time — if a
+    material's shortage went undetected then (e.g. due to a since-fixed
+    scoring bug, or new POs/inventory changes since), there was previously
+    no way to re-surface it without recreating the order. Returns the same
+    shape as creation's shortage response, including current supplier
+    options for anything still outstanding.
+    """
+    so = db.scalar(select(SalesOrder).where(SalesOrder.sales_order_id == salesOrderId))
+    if not so:
+        raise HTTPException(status_code=404, detail="Sales order not found")
+    return process_sales_order_logic(salesOrderId, db)

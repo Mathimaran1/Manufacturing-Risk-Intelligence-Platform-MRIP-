@@ -12,7 +12,7 @@ from app.graph_database import close_driver, verify_connectivity
 from app.models import (
     User, Product, Material, BOM, Inventory,
     Supplier, SupplierMaterial, SalesOrder,
-    PurchaseOrder, PurchaseOrderItem,
+    PurchaseOrder, PurchaseOrderItem, SalesOrderReservation,
     RiskAssessment, Notification,
 )
 
@@ -80,6 +80,7 @@ from app.database import SessionLocal
 from app.models.user import User
 from app.models.supplier import Supplier
 from app.services.auth import hash_password
+from app.services.business.business_process import backfill_order_reservations
 
 
 # ── Startup Event ─────────────────────────────────────────────────
@@ -96,6 +97,12 @@ async def on_startup():
         with engine.connect() as conn:
             conn.execute(text(
                 "ALTER TABLE users ADD COLUMN IF NOT EXISTS supplier_id VARCHAR(10) REFERENCES suppliers(supplier_id)"
+            ))
+            # purchase_order_item_id was VARCHAR(10), but IDs are generated as
+            # "{purchase_order_id}-ITM1" (e.g. "PO0971-ITM1" = 11 chars), which
+            # always overflowed the column. Widen it to fit the real ID format.
+            conn.execute(text(
+                "ALTER TABLE purchase_order_items ALTER COLUMN purchase_order_item_id TYPE VARCHAR(20)"
             ))
             conn.commit()
     except Exception as e:
@@ -137,6 +144,10 @@ async def on_startup():
                 ))
             db.commit()
             print(f"Seeded {len(suppliers_missing_login)} supplier login account(s) (password: supplier123).")
+
+        # One-time reconciliation for orders reserved before the per-order
+        # reservation ledger existed — see backfill_order_reservations docstring.
+        backfill_order_reservations(db)
     except Exception as e:
         print(f"Startup seed notice: {e}")
     finally:

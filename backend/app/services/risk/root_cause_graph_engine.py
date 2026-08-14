@@ -14,6 +14,7 @@ from app.models import (
     SalesOrder, Product, BOM, Inventory, PurchaseOrder,
     PurchaseOrderItem, Supplier, SupplierMaterial
 )
+from app.services.business.business_process import _reserved_for_order
 
 
 
@@ -144,10 +145,20 @@ def build_supply_chain_graph(sales_order_id: str, db: Session) -> Dict[str, Any]
 
     materials_graph = []
 
+    # Once an order has left Pending/Pending Supplier, process_sales_order_logic
+    # already secured everything it needed to get there — re-flagging a
+    # "shortage" against it here would just be re-litigating history using
+    # today's unrelated inventory movements. Only orders still actively
+    # gathering materials should be scored on material shortage.
+    order_still_sourcing = sales_order.status in ("Pending", "Pending Supplier")
+
     for bom in bom_items:
         inventory = db.scalar(select(Inventory).where(Inventory.material_id == bom.material_id))
         total_needed = bom.quantity_required * sales_order.order_quantity
-        reserved_stock = inventory.reserved_stock if inventory else 0
+        # This order's own claim against the shared material pool — not
+        # Inventory.reserved_stock, which is a running total shared across
+        # every order ever processed and can't say who a unit belongs to.
+        reserved_stock = _reserved_for_order(db, sales_order_id, bom.material_id) if order_still_sourcing else total_needed
 
         # Supplier selection: deterministic via select_primary_supplier
         from app.services.graph.graph_root_cause import select_primary_supplier
@@ -181,8 +192,11 @@ def build_supply_chain_graph(sales_order_id: str, db: Session) -> Dict[str, Any]
                 supplier = db.scalar(select(Supplier).where(Supplier.supplier_id == po.supplier_id))
                 note_text = getattr(po, "counter_proposal_notes", None) or getattr(po, "rejection_reason", None)
 
-                # Count non-Rejected PO quantities toward coverage
-                if po.status != 'Rejected':
+                # Count still-in-flight PO quantities toward coverage — Accepted
+                # POs are excluded because receive_purchase_order_stock() already
+                # folded their quantity into this order's ledger claim above;
+                # counting them here too would double-count the same units.
+                if po.status not in ('Rejected', 'Accepted'):
                     po_covered_qty += poi.quantity
                 
                 purchase_orders_list.append({
@@ -199,11 +213,12 @@ def build_supply_chain_graph(sales_order_id: str, db: Session) -> Dict[str, Any]
                 })
 
         # Canonical shortage formula (aligned with business_process.process_sales_order_logic
-        # and the Neo4j graph engine — see design.md task 6.2):
-        #   covered = reserved_stock + SUM(non-Rejected PO quantities)
+        # — see design.md task 6.2):
+        #   covered = this order's own ledgered claim + SUM(non-Rejected PO quantities)
         #   shortage = max(0, total_needed - covered)
-        # The previous formula (total_needed - available_stock) over-reported shortages
-        # once purchase orders had been raised.
+        # reserved_stock here is per-order (via _reserved_for_order), not
+        # Inventory.reserved_stock's cross-order running total — see that
+        # function's docstring for why the distinction matters.
         shortage = max(0, total_needed - (reserved_stock + po_covered_qty))
 
         materials_graph.append({

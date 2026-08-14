@@ -200,9 +200,15 @@ if overall_score >= 85:                          "Critical"
 elif overall_score >= 75 OR has_counter_proposal: "High"
 elif overall_score >= 50:                         "Medium"
 else:                                              "Low"
+
+# Delay-severity floor — applied after the above, never downgrades:
+if delay_days > 10:  level = max(level, "High")    # Critical-severity delay (FMEA Occurrence 5)
+elif delay_days >= 6: level = max(level, "Medium")  # Severe-severity delay (FMEA Occurrence 4)
 ```
 
-Note: a counter-proposal on any PO forces the order to at least **"High"**, regardless of numeric score.
+Notes:
+- A counter-proposal on any PO forces the order to at least **"High"**, regardless of numeric score.
+- A delay of 6–10 days (Severe on the FMEA Occurrence scale) forces at least **"Medium"**; a delay of more than 10 days (Critical) forces at least **"High"** — even when the composite score itself is Low, since a healthy supply/production picture can otherwise mask a genuinely severe delivery delay. This only ever raises the level the numeric score already earned, never lowers it. Same severity buckets the delay tag on the ML Risk & Finance page uses.
 
 ### Downstream effects
 
@@ -330,9 +336,9 @@ The LLM **never computes a numeric score** — every score above is pure Python/
 | `risk_engine.generate_ai_recommendation` | 1–2 sentence action plan for the plant manager | Score-threshold templates (≥85 Critical / ≥75 High / else Moderate) |
 | `llm_assistant_engine.llm_answer_question` | Conversational Q&A over KPIs / order detail | Extensive keyword-matched static text blocks |
 
-Call parameters: `temperature=0.6`, `max_completion_tokens=2048`, `top_p=0.95`, model = `settings.GROQ_MODEL` (default `llama-3.3-70b-versatile`). Responses are cached in DuckDB (MD5 hash of `system_prompt + user_prompt`) for instant reuse on identical prompts.
+Call parameters: `temperature=0.6`, `max_completion_tokens=2048`, `top_p=0.95`, model = `settings.GROQ_MODEL` (default `deepseek-r1-distill-qwen-32b`). Responses are cached in DuckDB (MD5 hash of `system_prompt + user_prompt`) for instant reuse on identical prompts.
 
-> **Caveat:** `llm_assistant_engine.py`'s "universal" chatbot mode embeds large blocks of **hardcoded demo values** (e.g. fixed order counts, a flat 38% margin assumption, a fixed "95.2% XGBoost accuracy" claim) directly in its system prompt — these are not recomputed from the live database and should not be read as authoritative figures from the engines above.
+`llm_assistant_engine.py`'s "universal" chatbot mode builds its system prompt entirely from live queries (`_build_universal_context`) — order counts, revenue totals, top suppliers' real trust scores, low-stock materials, all computed fresh per request, with no hardcoded margin/accuracy/order-count values baked into the prompt. (An earlier draft of this doc flagged hardcoded demo values here; that's since been cleaned up — verify against the current source if in doubt.)
 
 ---
 
@@ -350,7 +356,7 @@ Call parameters: `temperature=0.6`, `max_completion_tokens=2048`, `top_p=0.95`, 
 | Overall Risk Score (B5) | 0.4·Supply + 0.3·Production + 0.3·BusinessImpact | `risk_engine.py` |
 | Business Impact score | clamp((revenue_at_risk / 10000) × 100, 10, 100) | `business_impact_engine.py` |
 | ML ensemble risk score (2-class) | probs[Low]×10 + probs[High]×85 | `ml_production_risk_engine.py`, `ml_supplier_risk_engine.py` |
-| Risk level thresholds | ≥85 Critical · ≥75 High · ≥50 Medium · else Low (+ forced High on counter-proposal) | `risk_engine.py` |
+| Risk level thresholds | ≥85 Critical · ≥75 High · ≥50 Medium · else Low (+ forced High on counter-proposal; + floor: Medium if delay 6-10 days, High if delay >10 days) | `risk_engine.py` |
 | Supply risk floor | max(75, supply_risk) if counter-proposal & (machine note or late delivery) | `risk_engine.py` |
 | Production risk floor | max(65, production_risk) if bottleneck or counter-proposal | `risk_engine.py` |
 | Shortage formula | max(0, total_needed − (reserved_stock + non-rejected PO qty)) | `root_cause_graph_engine.py` |

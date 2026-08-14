@@ -15,6 +15,7 @@ from app.services.risk.business_impact_engine import (
     calculate_fmea_occurrence,
     calculate_business_impact,
 )
+from app.services.risk.risk_engine import apply_delay_severity_floor
 
 
 def _supplier(**overrides):
@@ -101,3 +102,18 @@ def test_business_impact_is_zero_when_order_is_on_time():
     assert impact_score == 10
     assert revenue_at_risk == 0.0
     assert "on schedule" in explanation
+
+
+def test_delay_severity_floor_only_ever_raises_the_level():
+    # A Severe delay (6-10 days) floors a Low score up to Medium — this is
+    # the exact real-world case that motivated the rule: SO0208 had a
+    # healthy 35/100 composite score but a real 7-day delay that the
+    # top-level label was otherwise hiding.
+    assert apply_delay_severity_floor("Low", 7) == "Medium"
+    # A Critical delay (>10 days) floors all the way up to High.
+    assert apply_delay_severity_floor("Low", 11) == "High"
+    # A Minor/Moderate delay (<=5 days) doesn't trigger any floor.
+    assert apply_delay_severity_floor("Low", 5) == "Low"
+    # The floor never downgrades a level the numeric score already earned.
+    assert apply_delay_severity_floor("Critical", 7) == "Critical"
+    assert apply_delay_severity_floor("High", 11) == "High"

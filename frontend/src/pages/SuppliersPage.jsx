@@ -480,8 +480,14 @@ const SuppliersPage = () => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', fontSize: '0.86rem' }}>
               <div style={{ background: '#F0FDF4', padding: '0.85rem 1rem', borderRadius: '8px', border: '1px solid #86EFAC' }}>
                 <strong style={{ color: '#065F46', fontSize: '0.9rem' }}>Supplier Trust Score:</strong>
-                <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#065F46', marginTop: '0.35rem', fontFamily: 'monospace', lineHeight: 1.5 }}>
-                  Starts at 100. PO accepted: +1. Counter-proposal submitted: -2. PO rejected: -10.
+                <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#065F46', marginTop: '0.35rem', fontFamily: 'monospace', lineHeight: 1.6 }}>
+                  Promise-Keeping (40%) = 100 × (1 − counter-proposal rate)<br />
+                  Quality (35%) = 100 × (1 − rejection rate)<br />
+                  Reliability (15%) = 100 × completed orders ÷ total orders<br />
+                  Compliance (10%) = 100 if Active, 0 if Suspended
+                </div>
+                <div style={{ fontSize: '0.78rem', color: '#065F46', marginTop: '0.35rem', fontWeight: 600 }}>
+                  A new supplier with no order history yet starts at 100. Rate-based, so it can't ceiling at 100 just from a large volume of successful orders.
                 </div>
               </div>
 

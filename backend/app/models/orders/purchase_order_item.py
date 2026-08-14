@@ -5,7 +5,7 @@ from app.database import Base
 class PurchaseOrderItem(Base):
     __tablename__ = "purchase_order_items"
 
-    purchase_order_item_id = Column(String(10), primary_key=True)
+    purchase_order_item_id = Column(String(20), primary_key=True)
     purchase_order_id      = Column(String(10), ForeignKey("purchase_orders.purchase_order_id"), nullable=False)
     material_id            = Column(String(10), ForeignKey("materials.material_id"), nullable=False)
     material_name          = Column(String(100), nullable=False)

@@ -7,6 +7,7 @@ __pycache__/
 dist/
 build/
 *.egg
+.pytest_cache/
 # Trained ML models exceed GitHub's 100MB per-file limit — distributed separately
 *.joblib
 
@@ -21,10 +22,12 @@ frontend/node_modules/
 frontend/dist/
 frontend/.vite/
 
-# ── IDE ───────────────────────────────────────────────────────────
+# ── IDE & Tools ───────────────────────────────────────────────────
 .vscode/
 .idea/
 .kiro/
+.claude/
+.agents/
 *.swp
 *.swo
 *~
@@ -37,6 +40,10 @@ Thumbs.db
 *.log
 docker-compose.override.yml
 
-# ── Database ──────────────────────────────────────────────────────
+# ── Database & Cache ──────────────────────────────────────────────
 *.db
 *.sqlite3
+*.duckdb
+*.duckdb.wal
+backend/app/data/*.duckdb
+

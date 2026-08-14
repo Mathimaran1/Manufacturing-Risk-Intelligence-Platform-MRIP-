@@ -11,8 +11,44 @@ from sqlalchemy import select
 
 from app.models import (
     SalesOrder, BOM, Inventory, SupplierMaterial, Supplier,
-    PurchaseOrder, PurchaseOrderItem, Material
+    PurchaseOrder, PurchaseOrderItem, Material, SalesOrderReservation
 )
+
+
+def _claim_for_order(db: Session, sales_order_id: str, material_id: str, quantity: int) -> None:
+    """
+    Records that `quantity` units of `material_id` were claimed specifically
+    for `sales_order_id`, on top of Inventory.reserved_stock's shared total.
+    This is the only place that can answer "how much of this material does
+    THIS order actually have," since the shared counter can't.
+    """
+    if quantity <= 0:
+        return
+    rec = db.scalar(
+        select(SalesOrderReservation).where(
+            SalesOrderReservation.sales_order_id == sales_order_id,
+            SalesOrderReservation.material_id == material_id,
+        )
+    )
+    if rec:
+        rec.quantity_reserved += quantity
+    else:
+        db.add(SalesOrderReservation(
+            sales_order_id=sales_order_id,
+            material_id=material_id,
+            quantity_reserved=quantity,
+        ))
+
+
+def _reserved_for_order(db: Session, sales_order_id: str, material_id: str) -> int:
+    """Reads this order's own claim from the ledger — see _claim_for_order."""
+    rec = db.scalar(
+        select(SalesOrderReservation).where(
+            SalesOrderReservation.sales_order_id == sales_order_id,
+            SalesOrderReservation.material_id == material_id,
+        )
+    )
+    return rec.quantity_reserved if rec else 0
 
 
 def receive_purchase_order_stock(db: Session, purchase_order_id: str) -> None:
@@ -27,6 +63,8 @@ def receive_purchase_order_stock(db: Session, purchase_order_id: str) -> None:
     could claim it first, leaving the original one waiting indefinitely even
     though its own procurement already arrived.
     """
+    po = db.scalar(select(PurchaseOrder).where(PurchaseOrder.purchase_order_id == purchase_order_id))
+
     items = db.scalars(select(PurchaseOrderItem).where(PurchaseOrderItem.purchase_order_id == purchase_order_id)).all()
     for item in items:
         inventory_record = db.scalar(select(Inventory).where(Inventory.material_id == item.material_id))
@@ -43,10 +81,11 @@ def receive_purchase_order_stock(db: Session, purchase_order_id: str) -> None:
         claim_qty = min(item.quantity, inventory_record.available_stock)
         inventory_record.available_stock -= claim_qty
         inventory_record.reserved_stock += claim_qty
+        if po and po.sales_order_id:
+            _claim_for_order(db, po.sales_order_id, item.material_id, claim_qty)
 
         recompute_inventory_status(inventory_record, db)
 
-    po = db.scalar(select(PurchaseOrder).where(PurchaseOrder.purchase_order_id == purchase_order_id))
     if po and po.sales_order_id:
         sales_order = db.scalar(select(SalesOrder).where(SalesOrder.sales_order_id == po.sales_order_id))
         if sales_order and sales_order.status == "Pending Supplier":
@@ -102,12 +141,14 @@ def process_sales_order_logic(sales_order_id: str, db: Session):
                 inventory_record.available_stock -= total_quantity_needed
                 inventory_record.reserved_stock += total_quantity_needed
                 inventory_record.current_stock = inventory_record.available_stock + inventory_record.reserved_stock
+                _claim_for_order(db, sales_order_id, item.material_id, total_quantity_needed)
                 recompute_inventory_status(inventory_record, db)
             else:
                 if available_stock > 0:
                     inventory_record.reserved_stock += available_stock
                     inventory_record.available_stock = 0
                     inventory_record.current_stock = inventory_record.available_stock + inventory_record.reserved_stock
+                    _claim_for_order(db, sales_order_id, item.material_id, available_stock)
                     recompute_inventory_status(inventory_record, db)
                 shortages_found = True
 
@@ -129,21 +170,25 @@ def process_sales_order_logic(sales_order_id: str, db: Session):
     for item in bom_items:
         total_quantity_needed = item.quantity_required * sales_order.order_quantity
 
-        # Count quantity covered by active (non-rejected) POs
+        # Count quantity covered by still-in-flight POs. Accepted POs are
+        # excluded — receive_purchase_order_stock() already folded their
+        # quantity into this order's ledger claim (reserved_stock below),
+        # so counting them here too would double-count the same units.
         existing_po_items = db.scalars(
             select(PurchaseOrderItem)
             .join(PurchaseOrder, PurchaseOrderItem.purchase_order_id == PurchaseOrder.purchase_order_id)
             .where(
                 PurchaseOrder.sales_order_id == sales_order_id,
                 PurchaseOrderItem.material_id == item.material_id,
-                PurchaseOrder.status != "Rejected"
+                PurchaseOrder.status.not_in(["Rejected", "Accepted"])
             )
         ).all()
         po_covered_qty = sum(p.quantity for p in existing_po_items)
 
-        # Count inventory already reserved for this material
-        inventory_record = db.scalar(select(Inventory).where(Inventory.material_id == item.material_id))
-        reserved_stock = inventory_record.reserved_stock if inventory_record else 0
+        # Count inventory already reserved for THIS order specifically (not
+        # the material's shared Inventory.reserved_stock total, which mixes
+        # in every other order that has ever claimed the same material).
+        reserved_stock = _reserved_for_order(db, sales_order_id, item.material_id)
 
         # Remaining unfulfilled shortage
         remaining_shortage = total_quantity_needed - (reserved_stock + po_covered_qty)
@@ -215,6 +260,48 @@ def process_sales_order_logic(sales_order_id: str, db: Session):
         "action": "awaiting_supplier_selection",
         "shortages": shortages,
     }
+
+
+def backfill_order_reservations(db: Session) -> None:
+    """
+    One-time startup reconciliation for orders that were reserved against
+    Inventory.reserved_stock *before* the per-order ledger (SalesOrderReservation)
+    existed. Only orders still actively sourcing materials (Pending / Pending
+    Supplier) are affected — anything that already reached In Production or
+    beyond got everything it needed by definition and is left alone.
+
+    For each such order with no ledger rows yet, claims from today's real
+    available_stock exactly as a fresh process_sales_order_logic call would —
+    this is a genuine (re)reservation against current stock, not a guess.
+    Safe to run on every startup: an order is skipped once it has any ledger
+    rows, so this never double-claims.
+    """
+    stuck_orders = db.scalars(
+        select(SalesOrder).where(SalesOrder.status.in_(["Pending", "Pending Supplier"]))
+    ).all()
+
+    for so in stuck_orders:
+        already_ledgered = db.scalar(
+            select(SalesOrderReservation).where(SalesOrderReservation.sales_order_id == so.sales_order_id)
+        )
+        if already_ledgered:
+            continue
+
+        bom_items = db.scalars(select(BOM).where(BOM.product_id == so.product_id)).all()
+        for item in bom_items:
+            needed = item.quantity_required * so.order_quantity
+            inventory_record = db.scalar(select(Inventory).where(Inventory.material_id == item.material_id))
+            if not inventory_record or inventory_record.available_stock <= 0:
+                continue
+
+            claim = min(needed, inventory_record.available_stock)
+            inventory_record.available_stock -= claim
+            inventory_record.reserved_stock += claim
+            inventory_record.current_stock = inventory_record.available_stock + inventory_record.reserved_stock
+            _claim_for_order(db, so.sales_order_id, item.material_id, claim)
+            recompute_inventory_status(inventory_record, db)
+
+    db.commit()
 
 
 def recommend_suppliers(material_id: str, required_qty: int, db: Session):

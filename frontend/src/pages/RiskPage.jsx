@@ -134,6 +134,7 @@ const RiskPage = ({ activeSOId }) => {
   const riskLevel = risk?.risk_level ?? null;
   const delayDays = risk?.delay_days ?? null;
   const rootCause = risk?.root_cause ?? null;
+  const revenueAtRisk = (totalRevenue != null && delayDays > 0) ? totalRevenue * (delayDays / 30) : null;
 
   // Helpers: compact K/L/Cr amounts so large revenue/cost figures stay readable
   const formatAmount = (val) => {
@@ -215,6 +216,7 @@ const RiskPage = ({ activeSOId }) => {
           riskLevel={riskLevel}
           delayDays={delayDays}
           rootCause={rootCause}
+          revenueAtRisk={revenueAtRisk}
         />
       )}
 

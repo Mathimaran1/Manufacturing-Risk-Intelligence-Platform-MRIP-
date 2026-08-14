@@ -32,6 +32,26 @@ def generate_risk_id() -> str:
     return f"RSK-{random_code}"
 
 
+_LEVEL_RANK = {"Low": 0, "Medium": 1, "High": 2, "Critical": 3}
+
+
+def apply_delay_severity_floor(risk_level: str, delay_days: int) -> str:
+    """
+    A delay that's severe on its own is a real operational problem even when
+    the composite score (which also weighs supply/production health) stays
+    low — a healthy supplier network can still mean a 7-day-late order reads
+    as "Low Risk" overall, which is technically correct but easy to miss.
+    Sets a floor using the same FMEA Occurrence bucket the delay-severity
+    badge on the ML Risk page shows (Severe = 6-10 days -> Medium floor,
+    Critical = >10 days -> High floor). Only ever raises the level the
+    numeric score already earned — never downgrades it.
+    """
+    floor = "High" if delay_days > 10 else "Medium" if delay_days >= 6 else None
+    if floor and _LEVEL_RANK[floor] > _LEVEL_RANK.get(risk_level, 0):
+        return floor
+    return risk_level
+
+
 def generate_ai_recommendation(
     sales_order_id: str,
     risk_level: str,
@@ -171,6 +191,9 @@ def evaluate_order_risk(sales_order_id: str, db: Session) -> RiskAssessment:
         risk_level = "Medium"
     else:
         risk_level = "Low"
+
+    # Same pattern as the counter-proposal rule above, but for delay severity.
+    risk_level = apply_delay_severity_floor(risk_level, delay_days)
 
     # Generate AI Recommendation
     recommendation = generate_ai_recommendation(

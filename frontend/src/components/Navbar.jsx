@@ -766,6 +766,42 @@ export const TopHeader = ({ activeTab, setActiveTab, user, onLogout, onOpenOrder
                       Factory manufacturing & QA finished. Order closed.
                     </span>
                   </div>
+
+                  <div style={{ marginTop: '0.4rem', paddingTop: '0.85rem', borderTop: '1px solid #F1F5F9' }}>
+                    <div style={{ fontSize: '0.8rem', fontWeight: 900, color: '#0F172A', textTransform: 'uppercase', letterSpacing: '0.03em', marginBottom: '0.6rem' }}>
+                      How the Bill of Materials financials are calculated
+                    </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                      <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '8px', padding: '0.6rem 0.8rem' }}>
+                        <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#0F172A' }}>Sales Revenue</div>
+                        <div style={{ fontFamily: 'Consolas, Monaco, monospace', fontSize: '0.76rem', color: '#334155', marginTop: '0.15rem' }}>
+                          Order Quantity × Product Unit Price
+                        </div>
+                      </div>
+                      <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '8px', padding: '0.6rem 0.8rem' }}>
+                        <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#0F172A' }}>Req / Unit &amp; Total Order Req</div>
+                        <div style={{ fontFamily: 'Consolas, Monaco, monospace', fontSize: '0.76rem', color: '#334155', marginTop: '0.15rem' }}>
+                          Req / Unit = quantity of this material needed per 1 finished product (from the recipe)<br />
+                          Total Order Req = Req / Unit × Order Quantity
+                        </div>
+                      </div>
+                      <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '8px', padding: '0.6rem 0.8rem' }}>
+                        <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#0F172A' }}>Unit Cost &amp; Total Cost (per material)</div>
+                        <div style={{ fontFamily: 'Consolas, Monaco, monospace', fontSize: '0.76rem', color: '#334155', marginTop: '0.15rem' }}>
+                          Unit Cost = live price from the cheapest qualified supplier for that quantity<br />
+                          Total Cost = Total Order Req × Unit Cost
+                        </div>
+                      </div>
+                      <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '8px', padding: '0.6rem 0.8rem' }}>
+                        <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#0F172A' }}>Total Material Cost, Net Profit &amp; Margin</div>
+                        <div style={{ fontFamily: 'Consolas, Monaco, monospace', fontSize: '0.76rem', color: '#334155', marginTop: '0.15rem' }}>
+                          Total Material Cost = sum of every material's Total Cost<br />
+                          Estimated Net Profit = Sales Revenue − Total Material Cost<br />
+                          Profit Margin = (Net Profit ÷ Sales Revenue) × 100
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </>
               ) : (
                 <>

@@ -130,7 +130,42 @@ def recommend_supplier(payload: RecommendSupplierRequest, db: Session = Depends(
     ).all()
 
     if not candidates:
-        return {"material_id": payload.material_id, "recommendations": [], "message": "No suitable suppliers found"}
+        # Nobody qualified — look up every supplier who lists this material at
+        # all (regardless of status/capacity) so the caller can show *why*
+        # each one was excluded, instead of a bare "no suppliers" dead end.
+        all_suppliers_for_material = db.execute(
+            select(SupplierMaterial, Supplier.status)
+            .join(Supplier, SupplierMaterial.supplier_id == Supplier.supplier_id)
+            .where(SupplierMaterial.material_id == payload.material_id)
+        ).all()
+
+        excluded = []
+        for sm, supplier_status in all_suppliers_for_material:
+            if supplier_status != "Active":
+                reason = f"Suspended (has {sm.maximum_capacity:,} units capacity)"
+            elif sm.maximum_capacity < payload.quantity:
+                reason = f"Insufficient capacity ({sm.maximum_capacity:,} available, {payload.quantity:,} needed)"
+            else:
+                reason = "Excluded"  # shouldn't happen — would have matched the query above
+            excluded.append({
+                "supplier_id": sm.supplier_id,
+                "supplier_name": sm.supplier_name,
+                "status": supplier_status,
+                "capacity": sm.maximum_capacity,
+                "reason": reason,
+            })
+
+        message = (
+            "No suitable suppliers found"
+            if not excluded
+            else "No supplier can currently fulfill this quantity — see excluded_suppliers for why"
+        )
+        return {
+            "material_id": payload.material_id,
+            "recommendations": [],
+            "message": message,
+            "excluded_suppliers": excluded,
+        }
 
     recommendations_list = []
     for idx, candidate in enumerate(candidates[:5]):

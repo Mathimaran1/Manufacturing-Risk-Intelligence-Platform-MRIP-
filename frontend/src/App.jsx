@@ -43,13 +43,20 @@ function App() {
     return () => window.removeEventListener('mrip-session-expired', handleSessionExpired);
   }, []);
 
+  // /products/search requires auth, and the token is cleared on every mount
+  // (line 28) so there's no token yet the instant this component first
+  // renders — fetching here with a [] dependency array meant this call
+  // always fired before login, always 401'd, and (since it never re-ran)
+  // left the product catalog permanently empty for the whole session even
+  // after logging in. Refetch whenever `user` actually becomes set instead.
   useEffect(() => {
+    if (!user) return;
     getProducts()
       .then((data) => {
         setProducts(Array.isArray(data) ? data : []);
       })
       .catch(() => setProducts([]));
-  }, []);
+  }, [user]);
 
   const handleLoginSuccess = (userData) => {
     setUser(userData);
